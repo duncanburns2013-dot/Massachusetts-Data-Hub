@@ -233,6 +233,8 @@ body{font-family:'DM Sans',system-ui,sans-serif !important;background:#E9EBEA !i
 .crd h3{font-size:0.85rem !important;font-weight:700 !important;color:#14558F !important}
 .cl{font-size:0.6875rem !important;color:#5A6467 !important;text-transform:uppercase !important;letter-spacing:0.1em !important}
 .cv{font-family:'DM Serif Display',Georgia,serif !important;font-size:2rem !important;font-weight:400 !important}
+/* Affordability growth cards: their headlines are short phrases, not single figures; at 2rem they wrapped over two or three lines */
+.growth-cards .cv{font-size:1.15rem !important;line-height:1.3 !important;white-space:nowrap}
 .comp{border-radius:14px !important;border:1px solid #CDD3D1 !important;background:#fff !important}
 .comp-t{font-size:0.85rem !important;color:#14558F !important;font-weight:700 !important}
 .comp-iv{font-family:'DM Serif Display',Georgia,serif !important;font-weight:400 !important}
@@ -473,7 +475,7 @@ td{border-bottom:1px solid #CDD3D1 !important}
 <div class="cb"><div class="ch"><div class="ct">Full Breakdown</div></div><div class="tw"><table>
 <thead id="af-head"></thead>
 <tbody id="af-body"></tbody></table></div></div>
-<div class="cards">
+<div class="cards growth-cards">
 <div class="card gl"><div class="cl">Condo vs. Local Median</div><div class="cv green" id="k-condo-head">—</div><p style="color:var(--mid);font-size:0.74rem;margin-top:4px;">At <span id="k-condo-price">—</span>, a Haverhill condo needs <span id="k-condo-income">—</span> against a local median of <span id="k-local-median">—</span>.</p></div>
 <div class="card rl"><div class="cl">Multi-Family Growth</div><div class="cv red" id="k-mf-chg">—</div><p style="color:var(--mid);font-size:0.74rem;margin-top:4px;">Multi-family is <span id="k-mf-mult">—</span> its <span class="yr-start">—</span> level — now <span id="k-mf-price">—</span>, requiring <span id="k-mf-income">—</span> income. Investor-driven market.</p></div>
 <div class="card bl"><div class="cl">vs. Essex County</div><div class="cv blue" id="k-vs-essex">—</div><p style="color:var(--mid);font-size:0.74rem;margin-top:4px;">Haverhill SF <span id="k-sf-price">—</span> vs. Essex <span id="k-es-price">—</span> — a discount within the same county.</p></div>
@@ -933,7 +935,7 @@ var MEDIAN_SRC = 'ACS 2024 (5-yr)';
   // "Condos remain affordable" and "nearly quadrupled" are live superlatives that go
   // false without anyone touching the file. Both are now stated as the figures they
   // were summarising, so they cannot invert.
-  setTxt('k-condo-head', money(byKey.co.income) + ' needed vs ' + money(LOCAL_MEDIAN) + ' median');
+  setTxt('k-condo-head', money(byKey.co.income) + ' vs ' + money(LOCAL_MEDIAN));   // label and sentence say what each is
   setTxt('k-condo-price', moneyFull(byKey.co.price));
   setTxt('k-condo-income', money(byKey.co.income));
   setTxt('k-local-median', moneyFull(LOCAL_MEDIAN));
