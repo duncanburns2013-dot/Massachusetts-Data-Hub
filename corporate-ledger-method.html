@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="data-checked" content="2026-10-12"><!-- bump when this page is reconciled against its publisher; scripts/check-freshness.py ages it -->
+<meta name="data-checked" content="2026-11-28"><!-- bump when this page is reconciled against its publisher; scripts/check-freshness.py ages it -->
   <!-- Open Graph / Social Cards -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Massachusetts Data Hub">
@@ -13,14 +13,14 @@
   <meta name="twitter:description" content="Sources, match rules, exclusions, coverage and reconciliation checks behind the Corporate Ledger.">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <link rel="canonical" href="https://massachusettsdatahub.com/corporate-ledger-method.html">
+<meta property="og:image" content="https://massachusettsdatahub.com/cards/corporate-ledger-method.jpg">
+<meta name="twitter:image" content="https://massachusettsdatahub.com/cards/corporate-ledger-method.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://massachusettsdatahub.com/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="https://massachusettsdatahub.com/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="https://massachusettsdatahub.com/favicon-16.png" sizes="16x16" type="image/png">
 <link rel="icon" href="https://massachusettsdatahub.com/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="https://massachusettsdatahub.com/apple-touch-icon.png">
-<meta property="og:image" content="https://massachusettsdatahub.com/cards/corporate-ledger-method.jpg">
-<meta name="twitter:image" content="https://massachusettsdatahub.com/cards/corporate-ledger-method.jpg">
-<meta name="twitter:card" content="summary_large_image">
 <title>Corporate Ledger: method notes | Massachusetts Data Hub</title>
 <meta name="description" content="Sources, match rules, exclusions, coverage and reconciliation checks behind the Corporate Ledger.">
 <style>
@@ -176,6 +176,7 @@ table.mt{width:100%;border-collapse:collapse;font-size:.875rem}
       <li><b>Confirmed.</b> The vendor name, the donor's reported employer, the lobbying client or the disclosed name equals an alias exactly after normalization, or a reviewer confirmed the name with a logged reason. Only confirmed records count toward any total.</li>
       <li><b>Probable.</b> A name that starts with an alias or matches it loosely. It goes to a review file and stays out of every total until a reviewer confirms it.</li>
       <li><b>Held.</b> A reviewed name that may be an affiliate, a parent or an unrelated business sharing a word, for example "General Electric Capital" against General Electric, or "State Street Global Advisors" as a donor's employer. It needs an ownership source before it counts, and until then it is out of every total.</li>
+      <li><b>Owned for part of the period.</b> A subsidiary, an affiliate or a hospital the company bought counts only once a primary document (an SEC subsidiary list or merger filing, a nonprofit's tax return or bond document, a court or regulator filing) shows the company owned it, and only for the fiscal years it owned it in full. The fiscal year of a purchase or a sale is left out, so a payment never counts for months before the company owned the payee. Each such name, its dates and its document are logged in the review files.</li>
       <li><b>Named individual.</b> A person is linked to a criminal case only when a primary document names them in that case and a donation under their name matches on name plus town or employer. These links are listed beside the company's records and never added into a company total.</li>
     </ul>
     <p>Donations are gifts by people who report the company as their employer. They are not company money. An employer bundle flag marks three or more matched donors giving to the same official within 30 days; it describes timing only.</p>
