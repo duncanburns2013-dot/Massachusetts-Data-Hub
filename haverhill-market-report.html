@@ -475,9 +475,9 @@ td{border-bottom:1px solid #CDD3D1 !important}
 <tbody id="af-body"></tbody></table></div></div>
 <div class="cards">
 <div class="card gl"><div class="cl">Condo vs. Local Median</div><div class="cv green" id="k-condo-head">—</div><p style="color:var(--mid);font-size:0.74rem;margin-top:4px;">At <span id="k-condo-price">—</span>, a Haverhill condo needs <span id="k-condo-income">—</span> against a local median of <span id="k-local-median">—</span>.</p></div>
-<div class="card rl"><div class="cl">Multi-Family Growth</div><div class="cv red" id="k-mf-chg">—</div><p style="color:var(--mid);font-size:0.74rem;margin-top:4px;">Multi-family is <span id="k-mf-mult">—</span> its <span class="yr-first">—</span> level — now <span id="k-mf-price">—</span>, requiring <span id="k-mf-income">—</span> income. Investor-driven market.</p></div>
+<div class="card rl"><div class="cl">Multi-Family Growth</div><div class="cv red" id="k-mf-chg">—</div><p style="color:var(--mid);font-size:0.74rem;margin-top:4px;">Multi-family is <span id="k-mf-mult">—</span> its <span class="yr-start">—</span> level — now <span id="k-mf-price">—</span>, requiring <span id="k-mf-income">—</span> income. Investor-driven market.</p></div>
 <div class="card bl"><div class="cl">vs. Essex County</div><div class="cv blue" id="k-vs-essex">—</div><p style="color:var(--mid);font-size:0.74rem;margin-top:4px;">Haverhill SF <span id="k-sf-price">—</span> vs. Essex <span id="k-es-price">—</span> — a discount within the same county.</p></div>
-<div class="card al"><div class="cl">13-Year Growth</div><div class="cv amber"><span id="k-sf-first">—</span> → <span id="k-sf-last">—</span></div><p style="color:var(--mid);font-size:0.74rem;margin-top:4px;">SF prices are <span id="k-sf-mult">—</span> their <span class="yr-first">—</span> level. Steepest jump: 2019→2022 during the pandemic boom.</p></div>
+<div class="card al"><div class="cl">13-Year Growth</div><div class="cv amber"><span id="k-sf-first">—</span> → <span id="k-sf-last">—</span></div><p style="color:var(--mid);font-size:0.74rem;margin-top:4px;">SF prices are <span id="k-sf-mult">—</span> their <span class="yr-start">—</span> level. Steepest jump: 2019→2022 during the pandemic boom.</p></div>
 </div>
 </div></div>
 
@@ -733,6 +733,7 @@ var MEDIAN_SRC = 'ACS 2024 (5-yr)';
   // The .yr-first spans label whichever baseline the card actually shows, and that
   // is now the prior year everywhere except the two long-run cards below.
   setAll('yr-first', yrPrev);
+  setAll('yr-start', yrFirst);   // the two long-run growth sentences: first year of the series
   setAll('yr-cur', yrCur);
   setAll('data-window', DATA_ASOF);
   setTxt('hist-prov', HIST_PROV);
