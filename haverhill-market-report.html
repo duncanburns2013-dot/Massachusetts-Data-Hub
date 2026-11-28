@@ -1300,6 +1300,15 @@ var BAND = /*@band@*/{"town":"Haverhill","headline":"Haverhill is the second-che
   if (bandBtn) bandBtn.addEventListener('click', function () { setTimeout(drawAll, 30); });
 })();
 </script>
+<style>
+/* Inventory figures (Months of Supply panel). Kept outside the method-link block,
+   which method_links.py rewrites and would delete. */
+.inv-now{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;padding:18px 4px 6px}
+.inv-pair{display:flex;flex-direction:column;gap:2px}
+.inv-val{font-size:2rem;font-weight:700;color:#14558F;line-height:1}
+.inv-lab{font-size:0.75rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#5A6467}
+.inv-note{flex:1 1 100%;font-size:0.72rem;color:#5A6467;margin-top:4px}
+</style>
 <!-- == method-link start == -->
 <style>
 /* Sourced-here strip. Uses the shared theme's own tokens so it reads as part of
@@ -1313,12 +1322,6 @@ var BAND = /*@band@*/{"town":"Haverhill","headline":"Haverhill is the second-che
   border-bottom:1px solid rgba(20,85,143,.35)}
 .msrc a:hover{border-bottom-color:var(--navy,#14558F)}
 .msrc a:focus-visible{outline:2px solid var(--navy,#14558F);outline-offset:3px}
-.inv-now{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;padding:18px 4px 6px}
-.inv-pair{display:flex;flex-direction:column;gap:2px}
-.inv-val{font-size:2rem;font-weight:700;color:#14558F;line-height:1}
-.inv-lab{font-size:0.75rem;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;color:#5A6467}
-.inv-note{flex:1 1 100%;font-size:0.72rem;color:#5A6467;margin-top:4px}
-
 </style>
 <p class="msrc">Every figure on this page is listed with its source in the <a href="method.html#housing-real-estate">Housing &amp; Real Estate section of the method</a>.</p>
 <!-- == method-link end == -->
