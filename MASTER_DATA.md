@@ -1330,6 +1330,10 @@ Figures on `pay-to-play-dashboard.html`. Three authorities: OpenSecrets for sect
 
 The SOS figures are the only ones here backed by a file in `data/`. They cannot be fetched by a workflow — the SOS blocks server-side requests — so they are collected from a browser session with `The-Peoples-Audit/userscripts/sos-lobbyist-detail-scraper.user.js` and land in `data/ma-lobbying-firms-latest.json`. `scripts/check-consistency.py` holds the dashboard to that file, and `scripts/check-freshness.py` ages it at 400 days. Everything else in this section is maintained by hand.
 
+Four scrapes are needed, not one: the Client, Lobbyist and Lobbyist Entity detail runs carry the money, and a fourth pass over Default.aspx with **Industry Type** selected carries the industry labels, which are grid columns and appear on no detail page. With all four in a folder, `python scripts/rebuild-lobbying-from-scrapes.py` regenerates the data file and asserts every leg of the ledger twice — page totals against line items, then against the other side of the ledger. `python scripts/lobbying-flow-svg.py --from-data` regenerates the Sankey on the pay-to-play dashboard. Both were proved by reproducing the committed 2026-11-25 output byte for byte. Dependent prose on `pay-to-play-dashboard.html` and in this file is still edited by hand, so grep for the old figures after a rebuild.
+
+Take the firm count from the union of firms named by clients and by lobbyists, which is what the rebuild script does, not from the number of entity pages scraped. The entity grid is alphabetical and the 2026-11-25 scrape began at its first captured row, missing the two firms whose names start with digits — 171 firms filed, 169 pages were read. The 2016–2025 counts in `series` came from scrapes taken the same way and are likely short for the same reason; correcting them needs a re-scrape per year.
+
 **Registration year 2026 — first-half filings.** MA lobbying disclosure is semi-annual (due Jul 15 and
 Jan 15), so these cover roughly January to June and are **not** comparable to the full-year totals for
 2016–2025. Collected 2026-11-25.
