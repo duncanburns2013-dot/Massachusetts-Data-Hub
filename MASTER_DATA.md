@@ -1332,7 +1332,9 @@ The SOS figures are the only ones here backed by a file in `data/`. They cannot 
 
 Four scrapes are needed, not one: the Client, Lobbyist and Lobbyist Entity detail runs carry the money, and a fourth pass over Default.aspx with **Industry Type** selected carries the industry labels, which are grid columns and appear on no detail page. With all four in a folder, `python scripts/rebuild-lobbying-from-scrapes.py` regenerates the data file and asserts every leg of the ledger twice — page totals against line items, then against the other side of the ledger. `python scripts/lobbying-flow-svg.py --from-data` regenerates the Sankey on the pay-to-play dashboard. Both were proved by reproducing the committed 2026-11-25 output byte for byte. Dependent prose on `pay-to-play-dashboard.html` and in this file is still edited by hand, so grep for the old figures after a rebuild.
 
-Take the firm count from the union of firms named by clients and by lobbyists, which is what the rebuild script does, not from the number of entity pages scraped. The entity grid is alphabetical and the 2026-11-25 scrape began at its first captured row, missing the two firms whose names start with digits — 171 firms filed, 169 pages were read. The 2016–2025 counts in `series` came from scrapes taken the same way and are likely short for the same reason; correcting them needs a re-scrape per year.
+Take the firm count from the union of firms named by clients and by lobbyists, which is what the rebuild script does, not from the number of entity pages scraped. The entity grid is alphabetical and the 2026-11-25 scrape began at its first captured row, missing the two firms whose names start with digits — 171 firms filed, 169 pages were read.
+
+The earlier years are sound, and that was checked rather than assumed. Every `series` row from 2016 to 2024 matches `The-Peoples-Audit/public/data/ma-lobbying-firm-details-<year>.json` exactly on both the firm count and the amount received, and each of those files holds its digit-named firms — four in 2016 through 2018, one or two thereafter, 21c and 27 South Strategies among them. So the lost pair is a fault in that one November run, not in the scraper. Comparing the two 2026 runs shows the same thing from the other side: the September scrape read 169 firms including both digit-named ones, the November scrape read 169 excluding them but including two new registrants, Health and Medicine Counsel LLC and Marty Walz and Associates Inc. Checked 2026-11-29.
 
 **Registration year 2026 — first-half filings.** MA lobbying disclosure is semi-annual (due Jul 15 and
 Jan 15), so these cover roughly January to June and are **not** comparable to the full-year totals for
@@ -1355,8 +1357,9 @@ whose names start with digits (21c; 27 South Strategies, LLC). Their own clients
 them, which is how the count of 171 firms is known while only 169 firm pages were read, and their
 $246,770 is the whole of the difference between $45,954,365 paid and $45,707,595 received. All 169
 captured firms agree with their clients to the cent. 1,761 clients filed. For reference, registration
-year 2025 — a full year — had 175 entities receiving $88,409,949, a count taken the same way and
-so likely short by however many digit-named firms filed that year.
+year 2025 — a full year — had 175 entities receiving $88,409,949 as that scrape read it. The missing
+pair is specific to this one run, not to the method: the 2016–2025 firm files each contain their
+digit-named firms, one to four a year, 21c and 27 South Strategies among them.
 
 ### Joining these files
 
