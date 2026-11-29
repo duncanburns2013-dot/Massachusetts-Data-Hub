@@ -199,7 +199,7 @@
   // How every penalty row was checked against its own source page (pipeline/authenticity.py).
   var VERDICT = {
     verified: 'the source page names the defendant and states the amount',
-    verified_near: 'the public release states only a rounded or "more than" amount (for example "over $5.7 million"); where the note names a filed agreement, order or judgment the exact figure comes from it, otherwise no document found states the amount to the dollar',
+    verified_near: 'not confirmed to the dollar: every document found states only a rounded or "more than" amount (for example "$6.14 million"), so the stored figure is the registry\'s or the release\'s',
     verified_manual: 'read by a person in a browser (the page blocks scripted readers); the page states the amount',
     registry_verified_by_doj: 'registry row; the Justice Department’s own release states the amount',
     registry_corrected_from_doj: 'registry row whose amount the Justice Department’s release corrects (listed in the corrections file)',
@@ -228,7 +228,7 @@
           (u ? '<a href="' + esc(u) + '" rel="noopener">' + esc(host(u)) + '</a>' : '<span class="muted">registry file</span>') + '</td></tr>';
       }).join('');
       box.innerHTML = '<h3 class="section-title" style="font-size:1.1rem">How every penalty row was checked against its source</h3>' +
-        '<p>Each of the <span class="mono">' + int0.format(total) + '</span> penalty rows was tested against the page it cites: does it name the defendant, and does it state the amount, or amounts that add up to it? Checked ' + esc(d.checked) + '.</p>' +
+        '<p>Each of the <span class="mono">' + int0.format(total) + '</span> penalty rows was tested against the page it cites: does it name the defendant, and does it state the amount to the cent, or amounts that add up to it exactly? Where a release gives only a rounded figure, the filed agreement, order or judgment was read for the exact one. Checked ' + esc(d.checked) + '.</p>' +
         '<ul>' + lis + '</ul>' +
         '<p>Rows that could not be confirmed this way stay in the ledger and are listed here, largest first, so a reader can check them by hand.</p>' +
         '<div class="table-card"><table class="xa"><thead><tr><th>Row</th><th>Date</th><th>Amount</th><th>Why not confirmed</th><th>Source</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
