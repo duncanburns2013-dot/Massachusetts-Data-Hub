@@ -199,6 +199,7 @@
   // How every penalty row was checked against its own source page (pipeline/authenticity.py).
   var VERDICT = {
     verified: 'the source page names the defendant and states the amount',
+    verified_near: 'the public release states only a rounded or "more than" amount (for example "over $5.7 million"); where the note names a filed agreement, order or judgment the exact figure comes from it, otherwise no document found states the amount to the dollar',
     verified_manual: 'read by a person in a browser (the page blocks scripted readers); the page states the amount',
     registry_verified_by_doj: 'registry row; the Justice Department’s own release states the amount',
     registry_corrected_from_doj: 'registry row whose amount the Justice Department’s release corrects (listed in the corrections file)',
