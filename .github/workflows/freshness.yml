@@ -21,7 +21,36 @@ name: Data Freshness
 # legitimately behind. Ageing stays on the schedule, where noise is the point.
 # What a data commit CAN do is make two published figures disagree, so the
 # agreement checks run every time.
+#
+# The push trigger alone does NOT cover the data jobs, which was the whole point.
+# A commit pushed with the default GITHUB_TOKEN does not fire push-event
+# workflows -- GitHub blocks that to stop workflows retriggering themselves --
+# so the 2026-12-02 employment commit fired only deploy-pages, via its own
+# workflow_run hook, and no freshness run. Hence the list below, which mirrors
+# how deploy-pages solves the same problem. scripts/test-freshness-covers-
+# committers.py fails if a workflow that pushes commits is missing from it.
 on:
+  workflow_run:
+    workflows:
+      - "Rebuild Generated Pages"
+      - "Refresh Loop"
+      - "SEO Re-stamp"
+      - "Update All Data Sources"
+      - "Update CBP Encounters"
+      - "Update Census Data (ACS)"
+      - "Update Cumulative CPI Data"
+      - "Update Domestic Migration"
+      - "Update Employment Dashboard"
+      - "Update Energy Data"
+      - "Update IRS SOI Migration"
+      - "Update MBTA Communities (s 3A)"
+      - "Update MCAS, absence and graduation (DESE)"
+      - "Update MLS Figures"
+      - "Update NH Figures"
+      - "Update PRIT Fund Figures"
+      - "Update Shelter & Immigrant Spending"
+      - "Update Treasury gold reserve"
+    types: [completed]
   push:
     branches: [main]
   schedule:
@@ -54,7 +83,7 @@ jobs:
         with:
           node-version: "20"
       - name: Check every published source against its expected cadence
-        if: github.event_name != 'push'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python scripts/check-freshness.py
 
       # The watchdog above only ages sources registered with it, which is exactly
