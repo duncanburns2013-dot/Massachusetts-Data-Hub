@@ -238,6 +238,26 @@ STAMPS = [
      "data exists so there is no observed cadence yet; tighten 240d once there is. "
      "The page's other input, data/mls-history.json, is deliberately unchecked "
      "below -- this does not override that"),
+
+    # Found stale on 2026-12-02: the page had neither a data-checked stamp nor an
+    # entry here, so nothing aged it, and a promise that the annual state JOLTS
+    # release was "expected July 2026" sat there until December. The figures were
+    # all current -- it was the prose that rotted, which is exactly what no check
+    # catches.
+    #
+    # Keyed on the BLS release date the updater writes into the source lines, NOT
+    # on a hand-stamped data-checked meta. A stamp records when someone looked;
+    # this records which release the page is actually showing, so it cannot read
+    # fresh while the data behind it stands still. BLS publishes State Employment
+    # and Unemployment monthly, on roughly the third Friday, so the gap between
+    # release dates is about 28 days. 45 fires about two weeks after a missed
+    # release without tripping on the normal lag.
+    ("employment-dashboard.html",
+     r'released ([A-Z][a-z]+ \d{1,2}, \d{4})', "%B %d, %Y", 45,
+     "BLS LAUS/CES state release date, written by update-employment. Monthly, "
+     "~3rd Friday, so ~28d between releases; 45d catches a stopped feed. Note "
+     "the MA JOLTS tile is deliberately frozen at Dec 2025 -- state JOLTS is "
+     "annual now, so it must not be aged on this monthly window"),
 ]
 
 
