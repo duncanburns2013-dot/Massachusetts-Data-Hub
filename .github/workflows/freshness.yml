@@ -8,13 +8,34 @@
 # figures older than the page implies, which is worth an email.
 name: Data Freshness
 
+# Also runs on every push to main, because the schedule alone left a window the
+# size of a day. On 2026-12-02 the scheduled run passed at 11:29, the employment
+# job committed at 11:32 and the IRS job at 12:00, and both left published
+# figures disagreeing -- US job openings had moved to 7.739M while MASTER_DATA.md
+# still said 7.523M. Every workflow was green and main was red, and it was found
+# only because someone asked about an unrelated page. No data workflow here uses
+# [skip ci], so a push trigger sees all of them.
+#
+# The age check is deliberately NOT run on push: a commit cannot make a feed
+# stale, and firing it here would paint every push red for as long as a feed is
+# legitimately behind. Ageing stays on the schedule, where noise is the point.
+# What a data commit CAN do is make two published figures disagree, so the
+# agreement checks run every time.
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "0 13 * * *"   # 09:00 ET, after the overnight data jobs have run
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# Keyed by event so a burst of data commits collapses to one run without a push
+# ever cancelling the scheduled ageing run.
+concurrency:
+  group: freshness-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   check:
@@ -33,6 +54,7 @@ jobs:
         with:
           node-version: "20"
       - name: Check every published source against its expected cadence
+        if: github.event_name != 'push'
         run: python scripts/check-freshness.py
 
       # The watchdog above only ages sources registered with it, which is exactly
