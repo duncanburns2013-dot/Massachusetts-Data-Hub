@@ -20,16 +20,31 @@ name: Deploy to GitHub Pages
 
 on:
   workflow_run:
+    # Every workflow that commits, not a subset. This list named nine of the
+    # eighteen until 2026-12-02, so PRIT, MBTA 3A, MCAS, the gold reserve,
+    # shelter spending, domestic migration and the three housekeeping jobs
+    # reached the site only on the three-hourly schedule -- up to three hours
+    # after they committed, with no sign anything was waiting.
+    # scripts/test-freshness-covers-committers.py fails if this falls behind.
     workflows:
+      - "Rebuild Generated Pages"
+      - "Refresh Loop"
+      - "SEO Re-stamp"
       - "Update All Data Sources"
       - "Update CBP Encounters"
       - "Update Census Data (ACS)"
       - "Update Cumulative CPI Data"
+      - "Update Domestic Migration"
       - "Update Employment Dashboard"
       - "Update Energy Data"
       - "Update IRS SOI Migration"
+      - "Update MBTA Communities (s 3A)"
+      - "Update MCAS, absence and graduation (DESE)"
       - "Update MLS Figures"
       - "Update NH Figures"
+      - "Update PRIT Fund Figures"
+      - "Update Shelter & Immigrant Spending"
+      - "Update Treasury gold reserve"
     types: [completed]
   schedule:
     - cron: "0 */3 * * *"
