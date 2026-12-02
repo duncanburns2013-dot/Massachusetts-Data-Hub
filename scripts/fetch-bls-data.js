@@ -107,6 +107,11 @@ const NATIVITY_SERIES = {
   NB_UR:     'LNU04073413',  // native-born unemployment rate
   FB_LFPR_T: 'LNU01373395', FB_LFPR_M: 'LNU01373396', FB_LFPR_W: 'LNU01373397',
   NB_LFPR_T: 'LNU01373413', NB_LFPR_M: 'LNU01373414', NB_LFPR_W: 'LNU01373415',
+  // Civilian labor force LEVELS, which drive the headline box. Added 2026-12-02:
+  // that box had been hand-typed at April 2025 -> April 2026 and no series behind
+  // it, so when the trend reversed in September nothing could notice.
+  FB_LF:     'LNU01073395',  // foreign-born civilian labor force (thousands)
+  NB_LF:     'LNU01073413',  // native-born civilian labor force (thousands)
 };
 
 // Gender / race / education (CPS, seasonally adjusted). Drives the
@@ -921,10 +926,97 @@ function updateJoltsChart(html, find) {
   return html;
 }
 
+/**
+ * The headline and body of the foreign-born vs native-born box, or null when no
+ * month can be compared at all.
+ *
+ * Two rules, both learned from what this box used to say. It was hand-typed at
+ * "April 2025 to April 2026" under the headline "Foreign-Born Labor Force Has
+ * Stopped Growing - and the Gap is Closing". The figures were exact, and the
+ * conclusion reversed underneath them: by September 2026 the foreign-born labor
+ * force was +206K year over year while native-born was -1,125K. So:
+ *
+ *  1. The DIRECTION is read off the data, never asserted. A headline welded to a
+ *     sign outlives the sign.
+ *  2. The month quoted is the newest one BOTH series can actually compare, which
+ *     is not always the newest month published -- October 2026's year-ago month
+ *     is the October 2025 CPS gap. When the two differ the body says so, so the
+ *     newest print cannot be mistaken for the newest comparison.
+ */
+function nativityHeadline(fbLF, nbLF) {
+  if (!fbLF.length || !nbLF.length) return null;
+  const pointAt = (arr, p) => arr.find(x => x.year === p.year && x.mon === p.mon);
+  const yoy = (arr, p) => {
+    const prev = arr.find(x => x.year === p.year - 1 && x.mon === p.mon);
+    return prev ? p.value - prev.value : null;
+  };
+
+  const cmp = [...fbLF].reverse().find(p => {
+    if (yoy(fbLF, p) === null) return false;
+    const n = pointAt(nbLF, p);
+    return n != null && yoy(nbLF, n) !== null;
+  });
+  if (!cmp) return null;
+
+  const nbPoint  = pointAt(nbLF, cmp);
+  const fbChange = yoy(fbLF, cmp);
+  const nbChange = yoy(nbLF, nbPoint);
+  const latest   = fbLF[fbLF.length - 1];
+
+  const when = (mon, year) => `${MON[mon]} ${year}`;
+  const k = (v) => `${v > 0 ? '+' : '−'}${Math.abs(Math.round(v)).toLocaleString('en-US')}K`;
+  const m = (v) => `${(v / 1000).toFixed(2)}M`;
+
+  const head = fbChange > 0
+    ? (nbChange < 0
+        ? 'Foreign-Born Labor Force Is Growing Again, While Native-Born Falls'
+        : 'Both Labor Forces Are Growing Again')
+    : (nbChange < fbChange
+        ? 'Both Labor Forces Are Shrinking — Native-Born Faster'
+        : 'Foreign-Born Labor Force Is Shrinking Faster Than Native-Born');
+
+  let body =
+    `In ${when(cmp.mon, cmp.year)}, the foreign-born civilian labor force was ${k(fbChange)} against ` +
+    `${when(cmp.mon, cmp.year - 1)} (${m(cmp.value - fbChange)} → ${m(cmp.value)}), while the ` +
+    `native-born labor force was ${k(nbChange)} ` +
+    `(${m(nbPoint.value - nbChange)} → ${m(nbPoint.value)}).`;
+
+  if (mkey(latest) !== mkey(cmp)) {
+    body += ` The newest foreign-born print is ${when(latest.mon, latest.year)} at ${m(latest.value)}, ` +
+            `which has no year-ago comparison: BLS published no CPS estimates for ` +
+            `${when(latest.mon, latest.year - 1)}.`;
+  }
+  body += ' Source: BLS CPS Table A-7, not seasonally adjusted, so each month is compared ' +
+          'with the same month a year earlier.';
+
+  const log = `${when(cmp.mon, cmp.year)} FB ${k(fbChange)}, NB ${k(nbChange)}` +
+              (mkey(latest) !== mkey(cmp) ? ` (newest print ${when(latest.mon, latest.year)}, no comparison)` : '');
+  return { head, body, log, cmp, latest, fbChange, nbChange };
+}
+
 // Foreign-Born vs Native tab — monthly NSA charts (CPS Table A-7).
 function updateNativity(html, find) {
   const fbEmp = monthsOf(find(NATIVITY_SERIES.FB_EMP));
   const nbEmp = monthsOf(find(NATIVITY_SERIES.NB_EMP));
+
+  // The headline box. Written from the newest month that HAS a year-ago
+  // comparison -- October 2026's year-ago month is the October 2025 CPS gap, so
+  // the newest month with a figure is not necessarily the newest month that can
+  // be compared, and quoting the former as a year-over-year change would invent
+  // one. The DIRECTION is read off the data rather than asserted, because the
+  // previous hand-written version said the foreign-born labor force "has stopped
+  // growing" for seven months after it started growing again.
+  {
+    const h = nativityHeadline(monthsOf(find(NATIVITY_SERIES.FB_LF)),
+                               monthsOf(find(NATIVITY_SERIES.NB_LF)));
+    if (h) {
+      html = html.replace(new RegExp('(data-field="nat-head">)[^<]*(<)', 'g'), `$1${h.head}$2`);
+      html = html.replace(new RegExp('(data-field="nat-body">)[^<]*(<)', 'g'), `$1${h.body}$2`);
+      console.log(`   ✅ nativity headline: ${h.log}`);
+    } else {
+      console.warn('   ⚠️  nativity headline: no month with a year-ago comparison — box left as-is');
+    }
+  }
 
   // c-fb-monthly — foreign-born employed (thousands), trailing 16 months
   if (fbEmp.length) {

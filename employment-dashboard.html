@@ -421,9 +421,19 @@ footer a:hover{color:var(--gold)}
   <div class="section-title">Foreign-Born vs Native-Born Labor Force</div>
   <div class="section-desc">BLS CPS Table A-7 (NSA) · <span data-field="nat-fb-month">Oct 2026</span> · Foreign-born now ~19.4% of US labor force · Northeast share ~23%</div>
 
-  <div class="alert blue">
-    <h4>🇺🇸 Foreign-Born Labor Force Has Stopped Growing — and the Gap is Closing</h4>
-    <p>From April 2025 to April 2026, the foreign-born civilian labor force fell <strong>−153K</strong> (33.0M → 32.85M) while the native-born labor force fell <strong>−949K</strong> (137.6M → 136.7M). It's the first year-over-year decline in foreign-born labor force since the 2020 COVID shock — a hot topic given immigration policy shifts. The native-born decline is 6× larger in absolute terms, but the foreign-born decline is the bigger narrative shift. Source: BLS CPS Table A-7 (May 8, 2026 release, NSA).</p>
+  <!-- Every figure and the headline itself are written by fetch-bls-data.js from
+       the newest month that HAS a year-ago comparison. This box used to read
+       "Foreign-Born Labor Force Has Stopped Growing - and the Gap is Closing"
+       over hand-typed April 2025 -> April 2026 numbers. The numbers were right
+       (-153K and -949K, both exact against LNU01073395 and LNU01073413) and the
+       conclusion had gone backwards: by September 2026 the foreign-born labor
+       force was UP 206K year over year while native-born was down 1,125K, and
+       October reached 33,121K, the highest month since March. A single
+       April-to-April snapshot with a conclusion welded to it cannot survive
+       seven months, so the direction is now read off the data each run. -->
+  <div class="alert blue" data-owned-by="fetch-bls-data.js">
+    <h4>🇺🇸 <span data-field="nat-head">Foreign-Born Labor Force Is Growing Again, While Native-Born Falls</span></h4>
+    <p><span data-field="nat-body">In Sep 2026, the foreign-born civilian labor force was +206K against Sep 2025 (32.07M → 32.28M), while the native-born labor force was −1,125K (139.14M → 138.02M). The newest foreign-born print is Oct 2026 at 33.12M, which has no year-ago comparison: BLS published no CPS estimates for Oct 2025. Source: BLS CPS Table A-7, not seasonally adjusted, so each month is compared with the same month a year earlier.</span></p>
   </div>
 
   <div class="stat-row">
