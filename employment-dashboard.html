@@ -453,7 +453,10 @@ footer a:hover{color:var(--gold)}
   <div class="chart-grid">
     <!-- Titles read their month range off the arrays they describe; both were
          hardcoded to "Apr 2026" while the arrays below already ran to Jun 2026. -->
-    <div class="chart-card"><h3>Labor Force Participation Rate — by Nativity &amp; Sex (<span id="natLfprMo">Oct 2026</span>)</h3><div class="chart-area"><canvas id="c-nat-lfpr"></canvas></div></div>
+    <!-- The comparison note is written by fetch-bls-data.js, not by hand: it only
+         appears when the year-ago month is genuinely unavailable, and it names
+         the month actually charted. Hand-written, it would outlive the gap. -->
+    <div class="chart-card"><h3>Labor Force Participation Rate — by Nativity &amp; Sex (<span id="natLfprMo">Oct 2026</span>)</h3><div class="chart-area"><canvas id="c-nat-lfpr"></canvas></div><div class="source" data-field="lfpr-gapnote">Compared against Sep 2025, not Oct 2025: BLS published no CPS estimates for Oct 2025, so the nearest month with a full set is shown and labelled as such.</div></div>
     <div class="chart-card"><h3>Foreign-Born Employment Level — Monthly (<span id="fbmRange">Jun 2025 → Oct 2026</span>)</h3><div class="chart-area"><canvas id="c-fb-monthly"></canvas></div></div>
   </div>
 
@@ -568,7 +571,7 @@ footer a:hover{color:var(--gold)}
 
   <div class="chart-grid">
     <div class="chart-card"><h3>Unemployment Rate — Men vs Women vs White Men (Monthly, SA)</h3><div class="chart-area"><canvas id="c-gr-ur"></canvas></div></div>
-    <div class="chart-card"><h3>Unemployment Rate by Race &amp; Sex — Latest vs Year-Ago</h3><div class="chart-area"><canvas id="c-gr-bar"></canvas></div></div>
+    <div class="chart-card"><h3>Unemployment Rate by Race &amp; Sex — Latest vs Year-Ago</h3><div class="chart-area"><canvas id="c-gr-bar"></canvas></div><div class="source" data-field="gr-bar-gapnote">Compared against Sep 2025, not Oct 2025: BLS published no CPS estimates for Oct 2025, so the nearest month with a full set is shown and labelled as such.</div></div>
   </div>
 
   <div class="chart-grid">
@@ -1090,7 +1093,7 @@ var lfprCurLab=/*@lfpr-curlab*/'Oct 2026'/*@*/;
 // these; they used to hold their own hardcoded copies under captions promising
 // they auto-updated.
 var grBarCur=[/*@gr-bar-cur*/3.5,3.1,4.1,6.6,4.7/*@*/];
-var grBarPrev=[/*@gr-bar-prev*/null,null,null,null,null/*@*/];
+var grBarPrev=[/*@gr-bar-prev*/3.5,3.4,4.4,7.6,5.5/*@*/];
 var grUrLab=[/*@gr-ur-lab*/'Apr 25','May','Jun','Jul','Aug','Sep','Nov','Dec','Jan 26','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct 26'/*@*/];
 var grUrMen=[/*@gr-ur-men*/4.4,4.3,4.3,4.4,4.4,4.4,4.5,4.4,4.3,4.4,4.2,4.4,4.4,4.3,4.2,4.4,4.3,4.3/*@*/];
 var grUrWomen=[/*@gr-ur-women*/4,4.2,3.9,4.1,4.3,4.4,4.5,4.4,4.3,4.5,4.3,4.2,4.1,4,3.9,3.9,4,4/*@*/];
@@ -1787,7 +1790,7 @@ function initCharts(tab){
         labels:['FB Total','FB Men','FB Women','NB Total','NB Men','NB Women'],
         datasets:[
           {label:lfprCurLab,data:[/*@lfpr-cur*/66.5,77.0,56.8,61.0,65.2,57.1/*@*/],backgroundColor:B+'cc',borderColor:B,borderWidth:1.5,borderRadius:5},
-          {label:/*@lfpr-prevlab*/'Oct 2025'/*@*/,data:[/*@lfpr-prev*/null,null,null,null,null,null/*@*/],backgroundColor:Y+'aa',borderColor:Y,borderWidth:1.5,borderRadius:5}
+          {label:/*@lfpr-prevlab*/'Sep 2025'/*@*/,data:[/*@lfpr-prev*/66.3,77.1,56.0,61.6,65.8,57.7/*@*/],backgroundColor:Y+'aa',borderColor:Y,borderWidth:1.5,borderRadius:5}
         ]},
         options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11}}},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+c.raw+'%'}}}},scales:{y:{min:45,max:85,ticks:{callback:function(v){return v+'%'}},grid:{color:'rgba(0,0,0,0.04)'}},x:{grid:{display:false}}}}});
       sc('c-fb-monthly',{type:'line',data:{
@@ -1820,7 +1823,7 @@ function initCharts(tab){
         labels:['White Men','White Women','All','Black','Hispanic'],
         datasets:[
           {label:/*@gr-bar-curlab*/'Oct 2026'/*@*/,data:grBarCur,backgroundColor:B+'cc',borderColor:B,borderWidth:1.5,borderRadius:5},
-          {label:/*@gr-bar-prevlab*/'Oct 2025'/*@*/,data:grBarPrev,backgroundColor:Y+'aa',borderColor:Y,borderWidth:1.5,borderRadius:5}
+          {label:/*@gr-bar-prevlab*/'Sep 2025'/*@*/,data:grBarPrev,backgroundColor:Y+'aa',borderColor:Y,borderWidth:1.5,borderRadius:5}
         ]},
         options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11}}},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+c.raw+'%'}}}},scales:{y:{min:0,ticks:{callback:function(v){return v+'%'}},grid:{color:'rgba(0,0,0,0.04)'}},x:{grid:{display:false}}}}});
       sc('c-gr-lfpr',{type:'line',data:{

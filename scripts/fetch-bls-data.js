@@ -474,6 +474,75 @@ function monthsOf(series) {
 
 const mkey = p => p.year * 100 + p.mon;
 
+/**
+ * The year-ago column for a side-by-side bar chart, as { label, values }.
+ *
+ * Normally this is simply the same calendar month a year earlier. It is not
+ * always available: the CPS has no October 2025 at all -- BLS returns "-" for
+ * every CPS series that month, national U-3 included, because the household
+ * survey was not conducted -- and monthsOf drops a non-numeric value, so the
+ * lookup silently produced six nulls. The chart then rendered a legend entry
+ * with no bars behind it, which reads as a broken page rather than a missing
+ * survey.
+ *
+ * So: fall back to the nearest month either side that has a figure for EVERY
+ * series in the group, and report which month that was. All of them or none --
+ * a partial column would put different months in the same bar group. The label
+ * is derived from the month actually used, never from the month asked for,
+ * because a substituted figure under the asked-for label is worse than a gap.
+ * Returns an empty-valued column when nothing within reach is complete, which
+ * keeps the old behaviour for a genuinely absent year.
+ */
+function yearAgoColumn(order, cur, maxDriftMonths = 3) {
+  const at = (arr, yr, mo) => arr.find(x => x.year === yr && x.mon === mo);
+  const complete = (yr, mo) => order.every(a => at(a, yr, mo));
+  const shifted = (n) => {
+    const total = (cur.year - 1) * 12 + cur.mon + n;
+    return { year: Math.floor(total / 12), mon: ((total % 12) + 12) % 12 };
+  };
+
+  // 0 first, so an exact match always wins. On a tie, the EARLIER month is
+  // taken: drifting forward would shorten the interval the chart calls "a year"
+  // and so flatter the change, while drifting back only lengthens it.
+  const offsets = [0];
+  for (let i = 1; i <= maxDriftMonths; i++) offsets.push(-i, i);
+
+  for (const off of offsets) {
+    const { year, mon } = shifted(off);
+    // Never drift forward past the latest month we actually hold.
+    if (year * 100 + mon >= cur.year * 100 + cur.mon) continue;
+    if (!complete(year, mon)) continue;
+    return {
+      year, mon, drifted: off !== 0,
+      values: order.map(a => at(a, year, mon).value.toFixed(1)).join(','),
+    };
+  }
+  return { year: cur.year - 1, mon: cur.mon, drifted: false, missing: true,
+           values: order.map(() => 'null').join(',') };
+}
+
+/**
+ * Writes the one-line explanation under a year-ago bar chart, and clears it when
+ * there is nothing to explain. The note is generated rather than typed because a
+ * hand-written one outlives the gap it describes: the October 2025 hole will be
+ * a year-ago month only until October 2027, and nobody would come back for it.
+ */
+function withGapNote(html, field, cur, prev) {
+  const when = (p) => `${MON[p.mon]} ${p.year}`;
+  const asked = when({ mon: cur.mon, year: cur.year - 1 });
+  let note = '';
+  if (prev.missing) {
+    note = `No ${asked} comparison: BLS published no CPS estimates for that month.`;
+  } else if (prev.drifted) {
+    note = `Compared against ${when(prev)}, not ${asked}: BLS published no CPS estimates for ` +
+           `${asked}, so the nearest month with a full set is shown and labelled as such.`;
+  }
+  return html.replace(
+    new RegExp(`(data-field="${field}">)[^<]*(<)`, 'g'),
+    `$1${note}$2`
+  );
+}
+
 // Monotonic month ordinal — unlike mkey, consecutive months always differ by 1,
 // so it can test whether two points are genuinely adjacent across a year end.
 const ordOf = p => p.year * 12 + p.mon;
@@ -890,10 +959,14 @@ function updateNativity(html, find) {
     const cur = order[0][order[0].length - 1];
     const at = (arr, yr, mo) => { const p = arr.find(x => x.year === yr && x.mon === mo); return p ? p.value.toFixed(1) : 'null'; };
     const label = (yr) => `'${MON[cur.mon]} ${yr}'`;
+    const prev = yearAgoColumn(order, cur);
     html = inject(html, 'lfpr-curlab',  label(cur.year));
     html = inject(html, 'lfpr-cur',     order.map(a => at(a, cur.year, cur.mon)).join(','));
-    html = inject(html, 'lfpr-prevlab', label(cur.year - 1));
-    html = inject(html, 'lfpr-prev',    order.map(a => at(a, cur.year - 1, cur.mon)).join(','));
+    html = inject(html, 'lfpr-prevlab', `'${MON[prev.mon]} ${prev.year}'`);
+    html = inject(html, 'lfpr-prev',    prev.values);
+    html = withGapNote(html, 'lfpr-gapnote', cur, prev);
+    if (prev.missing) console.warn(`   ⚠️  nativity LFPR: no complete ${MON[cur.mon]} ${cur.year - 1} comparison`);
+    else if (prev.drifted) console.log(`   ℹ️  nativity LFPR: ${MON[cur.mon]} ${cur.year - 1} unavailable, compared against ${MON[prev.mon]} ${prev.year}`);
   }
 
   return html;
@@ -928,10 +1001,14 @@ function updateGenderRace(html, find) {
     const cur = order[0][order[0].length - 1];
     const at = (arr, yr, mo) => { const p = arr.find(x => x.year === yr && x.mon === mo); return p ? p.value.toFixed(1) : 'null'; };
     const label = (yr) => `'${MON[cur.mon]} ${yr}'`;
+    const prev = yearAgoColumn(order, cur);
     html = inject(html, 'gr-bar-curlab',  label(cur.year));
     html = inject(html, 'gr-bar-cur',     order.map(a => at(a, cur.year, cur.mon)).join(','));
-    html = inject(html, 'gr-bar-prevlab', label(cur.year - 1));
-    html = inject(html, 'gr-bar-prev',    order.map(a => at(a, cur.year - 1, cur.mon)).join(','));
+    html = inject(html, 'gr-bar-prevlab', `'${MON[prev.mon]} ${prev.year}'`);
+    html = inject(html, 'gr-bar-prev',    prev.values);
+    html = withGapNote(html, 'gr-bar-gapnote', cur, prev);
+    if (prev.missing) console.warn(`   ⚠️  race/sex UR: no complete ${MON[cur.mon]} ${cur.year - 1} comparison`);
+    else if (prev.drifted) console.log(`   ℹ️  race/sex UR: ${MON[cur.mon]} ${cur.year - 1} unavailable, compared against ${MON[prev.mon]} ${prev.year}`);
   }
 
   return html;
