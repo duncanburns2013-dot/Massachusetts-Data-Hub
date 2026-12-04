@@ -103,7 +103,7 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           git diff --quiet employment-dashboard.html data/employment-latest.json \
-              data/national-payroll-vintages.json data/u6-latest.json \
+              data/national-payroll-vintages.json data/u6-latest.json MASTER_DATA.md \
             && echo "changed=false" >> $GITHUB_OUTPUT \
             || echo "changed=true"  >> $GITHUB_OUTPUT
 
@@ -119,6 +119,17 @@ jobs:
           # serves only the current vintage, so a first print not committed here
           # on release day is gone for good and its revision can never be shown.
           git add data/national-payroll-vintages.json
+          # fetch-bls-data.js stamps the employment rows in MASTER_DATA.md
+          # (stampMasterData), and until 2026-12-04 this step did not stage the
+          # file, so every run rewrote it on the runner and threw the change
+          # away. The rows could never advance: on 2026-12-02 US job openings
+          # sat at 7.523M against a feed saying 7.739M, and on 2026-12-04 the
+          # US unemployment rate sat at 4.1%/October against 4.0%/November.
+          # Both looked like one-off drift and were the same missing line.
+          # The other seven workflows that write MASTER_DATA.md all stage it;
+          # this one was the outlier. method.html is regenerated from it by
+          # "Rebuild Generated Pages", which is why it is not staged here.
+          git add MASTER_DATA.md
           git commit -m "Auto-update: Employment data $(date +'%B %Y')"
           for attempt in 1 2 3 4 5; do
             if git push; then
