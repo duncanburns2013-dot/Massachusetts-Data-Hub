@@ -183,12 +183,24 @@ STAMPS = [
     ("tax-burden-nh-comparison.html",
      r'name="data-checked" content="([^"]+)"', "%Y-%m-%d", 400,
      "annual sources; hand-maintained, no updater exists"),
+    # Corrected 2026-12-05. These two said "ingest is by hand, no API", and both
+    # halves were false: update-mcas.py pulls DESE from the Socrata API at
+    # educationtocareer.data.mass.gov (MCAS i9w6-niyt, absence ak6h-9k7x,
+    # graduation n2xa-p822) and update-mcas.yml stages both pages monthly. The
+    # note sent a search for "what here could be automated" straight past three
+    # pages that already were. What IS still by hand is the data-checked stamp
+    # below: update-mcas.py rewrites the figures and does not touch it, so this
+    # window ages a human's last look, not the feed.
     ("education-statewide.html",
      r'name="data-checked" content="([^"]+)"', "%Y-%m-%d", 400,
-     "DESE publishes annually; ingest is by hand, no API"),
+     "DESE via Socrata (educationtocareer.data.mass.gov), written by "
+     "update-mcas.py monthly; DESE publishes annually. The stamp itself is "
+     "hand-set -- the updater writes the figures, not this date"),
     ("education-merrimack-valley.html",
      r'name="data-checked" content="([^"]+)"', "%Y-%m-%d", 400,
-     "DESE publishes annually; ingest is by hand, no API"),
+     "DESE via Socrata, written by update-mcas.py monthly; DESE publishes "
+     "annually. The stamp itself is hand-set -- the updater writes the "
+     "figures, not this date"),
 
     # Four more that had neither a feed nor a stamp, so nothing aged them at all
     # and they could not show up here even as a warning. Each opening date is the
@@ -206,20 +218,37 @@ STAMPS = [
      "agency releases, CTHRU, OCPF, FEC and the lobbying search; built in a research project and copied by hand, no updater"),
     ("all-things-boston.html",
      r'name="data-checked" content="([^"]+)"', "%Y-%m-%d", 200,
-     "City of Boston ACFR and data.boston.gov; hand-maintained. 200d, not 400d: this page has FOUR annual sources landing in different months -- ACFR and the classified tax rates in Dec/Jan, Employee Earnings in Feb/Mar, MCAS in the autumn, FBI UCR in the autumn -- so one annual window cannot cover it"),
+     "City of Boston ACFR and data.boston.gov, hand-ingested -- EXCEPT the MCAS "
+     "block, which update-mcas.py writes from Socrata and update-mcas.yml stages "
+     "(corrected 2026-12-05: this said plain 'hand-maintained'). 200d, not 400d: "
+     "this page has FOUR annual sources landing in different months -- ACFR and "
+     "the classified tax rates in Dec/Jan, Employee Earnings in Feb/Mar, MCAS in "
+     "the autumn, FBI UCR in the autumn -- so one annual window cannot cover it"),
     ("commercial-re-dashboard.html",
      r'name="data-checked" content="([^"]+)"', "%Y-%m-%d", 150,
      "quarterly brokerage reports; hand-maintained, no updater. 150d, not 400d: the note always said quarterly while the limit was annual, so this page could sit THREE releases behind and stay green. One quarter plus six weeks for the brokerages to publish"),
     ("pension-dashboard.html",
      r'name="data-checked" content="([^"]+)"', "%Y-%m-%d", 400,
-     "PERAC/ACFR/PPD publish annually; hand-maintained, no updater"),
+     # Corrected 2026-12-05: "no updater" was wrong -- update-prit.py writes the
+     # PRIT fund figures here and update-prit.yml stages them monthly. The rest
+     # genuinely is by hand, and checked before saying so: the Public Plans
+     # Database API carries 3 Massachusetts plans against this page's 99
+     # municipal systems and returns blank funded ratios for FY2025, PERAC
+     # publishes per-system PDFs with no data feed behind its own map, and the
+     # ACFR is a PDF. Automating the 99 means parsing ~99 PDFs a year.
+     "PERAC/ACFR publish annually and are ingested by hand; the PRIT figures "
+     "come from update-prit.py monthly. 400d covers the annual sources"),
     # Three pages were aged by NOTHING until 2026-11-12: no stamp this script
     # read, and no feed in DATA above. They were green because they were
     # invisible, which is the same failure this file was written to stop.
     ("affordability-dashboard.html",
      r'name="data-checked" content="([^"]+)"', "%Y-%m-%d", 35,
+     # Corrected 2026-12-05: "no updater" was wrong. update-census.yml runs
+     # update-census-data.py and update-cost-of-living.py and stages this page;
+     # what stays by hand is BEA RPP and MIT Living Wage, which have no feed.
      "BEA RPP + BEA per-capita income via FRED + ACS 1-year + MIT Living Wage; "
-     "all annual, hand-maintained, no updater. ACS moved to 1-year 2025 and was "
+     "all annual. ACS and cost-of-living are written by update-census.yml; RPP "
+     "and the Living Wage are ingested by hand. ACS moved to 1-year 2025 and was "
      "verified against the Census API on 2026-11-12; the page carries a currency "
      "block saying what else was not. 35d, not 400d, ON PURPOSE: BEA publishes "
      "2025 RPP on 10 Dec 2026, which puts this page a release behind that day, and "
@@ -326,6 +355,13 @@ COLLECTED_RE = re.compile(
     r'(\d{4}-\d{2}-\d{2})')
 
 REVIEW_DAYS = 180
+# Pages whose data-checked STAMP a human sets. Not "pages nothing updates":
+# update-mcas.py, update-prit.py and update-census.yml all write figures into
+# members of this set and none of them touches the stamp. The distinction is
+# the whole point of the two rules below -- they ask whether a person has
+# looked lately, which an updater cannot answer. Read as "nothing automates
+# these", the name sent a 2026-12-05 review of what could be automated past
+# three pages that already were.
 HAND_MAINTAINED = {
     "tax-burden-dashboard.html", "tax-burden-nh-comparison.html",
     "education-statewide.html", "education-merrimack-valley.html",
