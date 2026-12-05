@@ -139,7 +139,7 @@ STAMPS = [
      r'data-field="hub-updated">([^<]+)<', "%d %b %Y", 5,
      "newest data/ commit, written daily by update-homepage-stats.py"),
     ("ma-housing-dashboard.html", r"DATA_ASOF\s*=\s*'([^']+)'", "%B %d, %Y", 5,
-     "MLS tail is refetched nightly"),
+     "MLS tail is refetched nightly by update-mls-figures.py (update-mls.yml)"),
     # 14 days, not 45. This stamp is FUEL_NOW, the weekly EIA pump-price survey,
     # and 45 was inherited from when the only job touching it ran twice a month -
     # a limit set to the job's cadence rather than the data's. It let the page
@@ -167,10 +167,13 @@ STAMPS = [
     # past 155, still trips it.
     ("tax-budget-dashboard.html",
      r'name="data-checked" content="([^"]+)"', "%Y-%m-%d", 140,
-     "EIA electricity + BLS CPI; stamp is the covered month, EIA lands end of M+2"),
+     "EIA electricity + BLS CPI; the CPI block is written by "
+     "update_cumulative_inflation.py (update-cpi.yml). Stamp is the covered "
+     "month, EIA lands end of M+2"),
 
     # --- Hand-maintained pages ------------------------------------------------
-    # These have no updater. They cannot go stale "quietly" any more, but they can
+    # Most have no updater; a few are automated for SOME blocks only, and each
+    # note below says which. They cannot go stale "quietly" any more, but they can
     # still go stale -- so they are aged by an explicit stamp rather than by their
     # git date, which is worthless here: the last commit touching all four was a
     # cosmetic social-card pass that changed no data at all.
@@ -256,7 +259,8 @@ STAMPS = [
     ("mbta-3a-dashboard.html",
      r'name="data-checked" content="([^"]+)"', "%Y-%m-%d", 120,
      "EOHLC reissues the 3A compliance and capacity tables every few weeks, and "
-     "data/mbta-3a-latest.json is aged at 60d above -- but that feed ages the FILE, "
+     "data/mbta-3a-latest.json is aged at 60d above, and update-mbta-3a.py "
+     "(update-mbta-3a.yml) writes this page from it -- but that feed ages the FILE, "
      "and this page does not read it, so the page can freeze while the feed stays "
      "green. 120d is two feed cycles"),
     # Reads the town-band blob's own generated date rather than a hand stamp,
@@ -283,7 +287,8 @@ STAMPS = [
     # release without tripping on the normal lag.
     ("employment-dashboard.html",
      r'released ([A-Z][a-z]+ \d{1,2}, \d{4})', "%B %d, %Y", 45,
-     "BLS LAUS/CES state release date, written by update-employment. Monthly, "
+     "BLS LAUS/CES state release date, written by fetch-bls-data.js "
+     "(update-employment.yml). Monthly, "
      "~3rd Friday, so ~28d between releases; 45d catches a stopped feed. Note "
      "the MA JOLTS tile is deliberately frozen at Dec 2025 -- state JOLTS is "
      "annual now, so it must not be aged on this monthly window"),
