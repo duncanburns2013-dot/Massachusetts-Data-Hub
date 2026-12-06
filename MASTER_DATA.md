@@ -753,11 +753,11 @@ FY2026 full year not yet published (checked 30 Sep 2026).
 
 | Metric | Value | Source | How it is held up |
 |--------|-------|--------|----------|
-| Total holdings | 261.5M fine troy oz | Treasury Status Report of U.S. Government Gold Reserve, 2026-09-30, via the Fiscal Data API | 🔄 written by `update-gold-reserve.py` |
-| Holdings change since the earliest report | Flat — +27 oz (+0.000%) since 2012-01-31 | Treasury Status Report of U.S. Government Gold Reserve, 2026-09-30, via the Fiscal Data API | 🔄 written by `update-gold-reserve.py` |
-| Fort Knox | 147.3M oz | Treasury Status Report of U.S. Government Gold Reserve, 2026-09-30, via the Fiscal Data API | 🔄 written by `update-gold-reserve.py` |
-| West Point | 54.1M oz | Treasury Status Report of U.S. Government Gold Reserve, 2026-09-30, via the Fiscal Data API | 🔄 written by `update-gold-reserve.py` |
-| Denver | 43.9M oz | Treasury Status Report of U.S. Government Gold Reserve, 2026-09-30, via the Fiscal Data API | 🔄 written by `update-gold-reserve.py` |
+| Total holdings | 261.5M fine troy oz | Treasury Status Report of U.S. Government Gold Reserve, 2026-11-30, via the Fiscal Data API | 🔄 written by `update-gold-reserve.py` |
+| Holdings change since the earliest report | Flat — +27 oz (+0.000%) since 2012-01-31 | Treasury Status Report of U.S. Government Gold Reserve, 2026-11-30, via the Fiscal Data API | 🔄 written by `update-gold-reserve.py` |
+| Fort Knox | 147.3M oz | Treasury Status Report of U.S. Government Gold Reserve, 2026-11-30, via the Fiscal Data API | 🔄 written by `update-gold-reserve.py` |
+| West Point | 54.1M oz | Treasury Status Report of U.S. Government Gold Reserve, 2026-11-30, via the Fiscal Data API | 🔄 written by `update-gold-reserve.py` |
+| Denver | 43.9M oz | Treasury Status Report of U.S. Government Gold Reserve, 2026-11-30, via the Fiscal Data API | 🔄 written by `update-gold-reserve.py` |
 
 ### Global Central Bank Buying
 
