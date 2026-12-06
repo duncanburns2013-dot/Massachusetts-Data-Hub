@@ -251,7 +251,7 @@ price here or there. Values below are the cache as of its 2026-07-17 generation.
 | 2023 | $755,209 | $813,741 | $1,082,495 | $1,113,346 |
 | 2024 | $809,407 | $870,718 | $1,132,849 | $1,234,212 |
 | 2025 | $853,462 | $896,083 | $1,299,708 | $1,325,883 |
-| 2026 | $867,549 | $912,515 | $1,324,922 | $1,333,929 |
+| 2026 | $868,230 | $913,310 | $1,324,692 | $1,333,929 |
 
 - **5-Year Growth (2021→2025):** MA +28.8%, Newburyport +40.8%, Essex +25.6%, Boston +19.6%
 - **Note:** These are AVERAGES (skewed by luxury); Warren Group MEDIANS used for affordability analysis
@@ -259,16 +259,16 @@ price here or there. Values below are the cache as of its 2026-07-17 generation.
 #### Live trailing-12-month window (changes daily — do not transcribe)
 
 The dashboards' last column is **not calendar 2026** — it is a rolling trailing-12-month
-window rewritten every day. As of **December 05, 2026**: MA $867,549 · Essex $912,515 ·
-Boston $1,324,922. Quote it with its as-of date or not at all.
+window rewritten every day. As of **December 06, 2026**: MA $868,230 · Essex $913,310 ·
+Boston $1,324,692. Quote it with its as-of date or not at all.
 
 ### Massachusetts — Market Indicators
 
-| Metric | Calendar 2025 | Trailing 12mo (as of 2026-12-05) | Source |
+| Metric | Calendar 2025 | Trailing 12mo (as of 2026-12-06) | Source |
 |--------|--------------|----------------------------------|--------|
 | Avg DOM | 35.6 days | 38 days | MLS PIN 🔄 — written into this file by `update-mls-figures.py`; the row is matched on the metric name and rewritten with the figure it puts on the page. |
 | SP/LP Ratio | 101.18% | 100.89% | MLS PIN 🔄 — written into this file by `update-mls-figures.py`; the row is matched on the metric name and rewritten with the figure it puts on the page. |
-| Units Sold | 38,870 | 38,092 | MLS PIN 🔄 — written into this file by `update-mls-figures.py`; the row is matched on the metric name and rewritten with the figure it puts on the page. |
+| Units Sold | 38,870 | 37,903 | MLS PIN 🔄 — written into this file by `update-mls-figures.py`; the row is matched on the metric name and rewritten with the figure it puts on the page. |
 | Median Price | $670,000 | $680,000 | MLS PIN 🔄 — written into this file by `update-mls-figures.py`; the row is matched on the metric name and rewritten with the figure it puts on the page. |
 
 > Earlier revisions listed the trailing-12-month figures under a "2025" heading —
