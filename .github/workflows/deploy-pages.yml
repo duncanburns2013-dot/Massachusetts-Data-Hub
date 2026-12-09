@@ -7,7 +7,13 @@ name: Deploy to GitHub Pages
 #     primary trigger, because those workflows commit with the default
 #     GITHUB_TOKEN and GitHub does NOT run `on: push` workflows for GITHUB_TOKEN
 #     commits (anti-recursion rule). workflow_run fires regardless of token.
-#   - schedule: every 3h safety net so any missed/failed deploy self-heals fast.
+#   - schedule: hourly safety net so any missed/failed deploy self-heals fast.
+#     Hourly and not three-hourly because a cron time is not when GitHub runs
+#     it: across 90 days of this repo about a third of scheduled firings
+#     landed more than six hours late, worst 22 hours. At a 3h cadence that
+#     is several slots of drift with nothing behind them, and 518 of 720
+#     firings produced a run at all. Hourly makes a late or absent firing
+#     something the next one covers rather than a three-hour hole.
 #   - push: human commits to main (e.g. content or OG-image edits).
 #   - workflow_dispatch: manual.
 #
@@ -23,8 +29,8 @@ on:
     # Every workflow that commits, not a subset. This list named nine of the
     # eighteen until 2026-12-02, so PRIT, MBTA 3A, MCAS, the gold reserve,
     # shelter spending, domestic migration and the three housekeeping jobs
-    # reached the site only on the three-hourly schedule -- up to three hours
-    # after they committed, with no sign anything was waiting.
+    # reached the site only on the safety-net schedule -- hours after they
+    # committed, with no sign anything was waiting.
     # scripts/test-freshness-covers-committers.py fails if this falls behind.
     workflows:
       - "Rebuild Generated Pages"
@@ -47,7 +53,12 @@ on:
       - "Update Treasury gold reserve"
     types: [completed]
   schedule:
-    - cron: "0 */3 * * *"
+    # Hourly. The reasoning is in the header: scheduled firings routinely land
+    # hours late, so the gap between slots has to be small enough that a late
+    # one is absorbed by the next. Deploys are idempotent and serialized by the
+    # "pages" concurrency group, so an hour that changed nothing costs one
+    # short run and republishes the same tree.
+    - cron: "0 * * * *"
   push:
     branches: [main]
   workflow_dispatch:
