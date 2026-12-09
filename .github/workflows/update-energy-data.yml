@@ -33,15 +33,33 @@ name: Update Energy Data
 # finds nothing new costs nothing.
 on:
   schedule:
-    # Gasoline and diesel are WEEKLY EIA series; electricity and natural gas are
-    # monthly. Running only on the 2nd and 28th meant the pump price could sit
-    # two EIA releases behind what the page claimed - it read $4.24 from 31 Aug
-    # on 18 Sep. The monthly runs stay; this adds the weekly one the fuel series
-    # actually needs. EIA posts the weekly survey Monday afternoon ET, so Tuesday
-    # morning is clear of it, and the job commits only when a number moved.
-    - cron: "0 15 * * 2"
-    - cron: "0 10 28 * *"
-    - cron: "0 10 2 * *"
+    # DAILY, and the monthly runs are gone because a daily run supersets them.
+    #
+    # This was "0 15 * * 2" plus the 2nd and the 28th. The weekly Tuesday run fed
+    # FUEL_NOW, whose freshness limit is 14 days, so the page tolerated exactly
+    # ONE dropped run. GitHub drops scheduled runs: it silently skipped Tuesday
+    # 2026-12-01 and Tuesday 2026-12-08 -- no run, not even a cancelled one --
+    # and the page sat on the 23 Nov pump price for 15 days showing $3.905 while
+    # MA paid $3.634. Every earlier fix here re-timed the cron (the 15th, the
+    # 26th, the 28th, then adding Tuesdays); none of them changed the fact that
+    # one missed firing was most of the budget.
+    #
+    # A cadence cannot be made reliable by choosing a better day. It is made
+    # reliable by running often enough that losing a run does not matter. Daily
+    # against a 14-day limit means thirteen consecutive drops before a reader
+    # sees anything wrong.
+    #
+    # It is free to do this. Every updater here rewrites the same values when
+    # nothing moved and the commit step is a no-op on an unchanged tree, so a
+    # day with no new EIA release costs one ~30s run and produces no commit.
+    # The monthly electricity and natural-gas series simply get picked up on the
+    # day they land instead of waiting for the 2nd or the 28th.
+    #
+    # Kept for the record, since it was measured rather than assumed: EIA
+    # publishes month M's electricity at the very end of M+2 (May appeared
+    # between Jul 16 and Aug 1, June between Aug 26 and Sep 2), and posts the
+    # weekly retail fuel survey Monday afternoon ET.
+    - cron: "0 15 * * *"
   workflow_dispatch:
 
 permissions:

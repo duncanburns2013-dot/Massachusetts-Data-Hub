@@ -8,8 +8,21 @@ name: Update Census Data (ACS)
 
 on:
   schedule:
-    # 10:00 UTC on the 20th of each month
-    - cron: "0 10 20 * *"
+    # WEEKLY, not monthly on the 20th.
+    #
+    # This job writes affordability-dashboard.html, whose freshness limit is 35
+    # days. Firing once a month put two firings inside that limit, so a single
+    # dropped run -- GitHub drops them silently, with no record that it did --
+    # left the page stale. Same arithmetic that put energy-dashboard.html 15 days
+    # behind on 2026-12-08; found here by
+    # scripts/test-freshness-cadence-survivable.py, which now fails on any
+    # limit/cadence pairing that cannot lose one run.
+    #
+    # Weekly costs nothing: Census ACS, BEA and DESE all publish far slower than
+    # this, the updaters rewrite identical values when nothing moved, and the
+    # commit step below already no-ops on an unchanged tree. The releases now
+    # land on the site within a week instead of waiting for the 20th.
+    - cron: "0 10 * * 1"
   push:
     paths:
       - "update-census-data.py"

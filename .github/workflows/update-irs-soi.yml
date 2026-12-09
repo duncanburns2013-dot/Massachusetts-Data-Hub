@@ -14,8 +14,20 @@ name: Update IRS SOI Migration
 
 on:
   schedule:
-    # 14:00 UTC on the 1st of each month
-    - cron: "0 14 1 * *"
+    # WEEKLY, not monthly on the 1st.
+    #
+    # data/irs-soi-migration-latest.json carries a 75-day limit against what was
+    # a ~31-day cadence: two firings inside the limit, so two dropped runs put
+    # the feed past it. GitHub dropped two consecutive runs of
+    # update-energy-data.yml on 2026-12-01 and 2026-12-08 with no record that it
+    # had, which is what makes that a real path and not a hypothetical.
+    # scripts/test-freshness-cadence-survivable.py fails on the pairing.
+    #
+    # IRS SoI migration is annual data, so a weekly run finds nothing new almost
+    # every time -- and that is free: the updater rewrites identical values and
+    # the commit step no-ops on an unchanged tree. What weekly buys is that the
+    # once-a-year release lands within a week, and that losing a run is nothing.
+    - cron: "0 14 * * 1"
   push:
     paths:
       - "update-irs-soi-migration.py"
