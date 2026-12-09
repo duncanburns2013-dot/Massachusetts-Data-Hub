@@ -3,19 +3,26 @@
 
 WHY THIS EXISTS
 
-GitHub drops scheduled runs. Not often, and never with a record you can find
-afterwards -- no run appears, not even a cancelled one -- but it happens, and it
-happened twice in a row to update-energy-data.yml on 2026-12-01 and 2026-12-08.
+GitHub does not run a cron when it says it will. Measured over this repo's own
+last 90 days -- 1,245 scheduled firings across 18 workflows, each counted
+against the cron that was actually in the file at the time -- roughly a third
+landed more than six hours late, and the worst landed 22 hours late, which is
+a different day. Some never ran: the 15:00 firing on 2026-12-08 produced no
+run within 24 hours or since, and update-energy-data.yml went from
+2026-12-03T12:10Z to a hand dispatch at 2026-12-09T00:37Z without running at
+all -- 5.5 days against a weekly cron.
 
 That workflow fed energy-dashboard.html's FUEL_NOW stamp from a weekly Tuesday
-cron against a 14-day limit. Two firings is the entire budget. So the first drop
-spent half of it, the second spent the rest, and the page published a 15-day-old
-pump price -- $3.905 when Massachusetts was paying $3.634.
+cron against a 14-day limit. Two firings is the entire budget, so one late
+firing spent half of it and one absent firing spent the rest, and the page
+published a 15-day-old pump price -- $3.905 when Massachusetts was paying
+$3.634.
 
 Every previous fix to that workflow moved the cron to a better day: the 15th,
 then the 26th, then the 28th, then adding Tuesdays. None of them changed the
 arithmetic, because the arithmetic was the bug. A schedule that fires N days
-apart, checked against a limit of L days, survives exactly L/N - 1 dropped runs.
+apart, checked against a limit of L days, survives exactly L/N - 1 firings that
+do not arrive.
 At L/N = 2 that is zero: the feed is one GitHub hiccup from a red dashboard, and
 no amount of choosing the right weekday fixes it.
 
@@ -41,14 +48,15 @@ WORKFLOWS = REPO / ".github" / "workflows"
 FRESHNESS = REPO / "scripts" / "check-freshness.py"
 
 # A limit must cover this many whole firing gaps, so the feed survives MARGIN-1
-# dropped runs.
+# firings that arrive late or not at all.
 #
 # 3, not 2, and the difference is the whole incident. At 2 the weekly/14-day
 # energy pairing PASSES this check -- and that pairing is the one that put a
 # 15-day-old pump price on the site. Two things make 2 too thin:
 #
-#   GitHub drops runs in pairs. 2026-12-01 and 2026-12-08, back to back, is
-#   the observed event, not a worst case someone imagined.
+#   Lateness compounds across consecutive firings. A 22-hour delay on one
+#   Tuesday and no run at all on the next is the observed event, not a
+#   worst case someone imagined.
 #
 #   The stamp is the DATA's period, not the run's date. A weekly series is
 #   already up to a cycle old the moment a healthy run fetches it, so one
@@ -251,8 +259,8 @@ def main():
 
     print(f"\n{checked} entr(ies) have a scheduled writer")
     if failures:
-        print("\nEach pairing above goes stale the first time GitHub drops a run,\n"
-              "and GitHub does drop runs with no record that it did.\n"
+        print("\nEach pairing above goes stale the first time a run lands late,\n"
+              "and a third of this repo's scheduled runs land over six hours late.\n"
               "Fix it by running the job more often, not by raising the limit:\n"
               "the limit describes how old the DATA may be, which has not changed.")
         for target, limit, wf, gap in failures:

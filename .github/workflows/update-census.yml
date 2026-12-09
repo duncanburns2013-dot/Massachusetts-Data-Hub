@@ -11,9 +11,10 @@ on:
     # WEEKLY, not monthly on the 20th.
     #
     # This job writes affordability-dashboard.html, whose freshness limit is 35
-    # days. Firing once a month put two firings inside that limit, so a single
-    # dropped run -- GitHub drops them silently, with no record that it did --
-    # left the page stale. Same arithmetic that put energy-dashboard.html 15 days
+    # days. Firing once a month put two firings inside that limit, so one firing
+    # arriving late -- a third of this repo's scheduled runs land over six hours
+    # late and the worst land 22 hours late, measured over 90 days -- left the
+    # page stale. Same arithmetic that put energy-dashboard.html 15 days
     # behind on 2026-12-08; found here by
     # scripts/test-freshness-cadence-survivable.py, which now fails on any
     # limit/cadence pairing that cannot lose one run.

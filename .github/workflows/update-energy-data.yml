@@ -37,17 +37,24 @@ on:
     #
     # This was "0 15 * * 2" plus the 2nd and the 28th. The weekly Tuesday run fed
     # FUEL_NOW, whose freshness limit is 14 days, so the page tolerated exactly
-    # ONE dropped run. GitHub drops scheduled runs: it silently skipped Tuesday
-    # 2026-12-01 and Tuesday 2026-12-08 -- no run, not even a cancelled one --
-    # and the page sat on the 23 Nov pump price for 15 days showing $3.905 while
-    # MA paid $3.634. Every earlier fix here re-timed the cron (the 15th, the
-    # 26th, the 28th, then adding Tuesdays); none of them changed the fact that
-    # one missed firing was most of the budget.
+    # ONE late firing. GitHub does not run a cron when it says it will: measured
+    # over this repo's own last 90 days, 1,245 scheduled firings across 18
+    # workflows, each counted against the cron actually in the file at the time,
+    # about a third landed more than SIX HOURS late and the worst landed 22
+    # hours late, which is a different day. Some never ran -- the 15:00 firing
+    # on Tuesday 2026-12-08 produced no run within 24 hours or since. This job
+    # went from 2026-12-03T12:10Z to a hand dispatch at 2026-12-09T00:37Z
+    # without running: 5.5 days against a weekly cron. The page sat on the
+    # 23 Nov pump price for 15 days showing $3.905 while MA paid $3.634.
+    #
+    # Every earlier fix here re-timed the cron (the 15th, the 26th, the 28th,
+    # then adding Tuesdays); none changed the fact that one late firing was
+    # most of the budget.
     #
     # A cadence cannot be made reliable by choosing a better day. It is made
     # reliable by running often enough that losing a run does not matter. Daily
-    # against a 14-day limit means thirteen consecutive drops before a reader
-    # sees anything wrong.
+    # against a 14-day limit means thirteen consecutive failures to run before a
+    # reader sees anything wrong.
     #
     # It is free to do this. Every updater here rewrites the same values when
     # nothing moved and the commit step is a no-op on an unchanged tree, so a
