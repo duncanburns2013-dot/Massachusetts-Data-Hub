@@ -430,6 +430,20 @@ def main():
     if not pat.search(html):
         raise SystemExit("affordability-dashboard.html: no <script id=\"col-data\"> block to fill")
     new = pat.sub(lambda m: m.group(1) + blob + m.group(3), html, count=1)
+
+    # Bump the page's own data-checked stamp to the collection date. Without
+    # this the page carried fresh BEA figures under a stale provenance line,
+    # and check-freshness.py aged it on the stamp -- so the feed could run,
+    # succeed, publish the newest vintage, and still be reported stale. That
+    # is what happened on 2026-12-11 with RPP 2025. Fatal on no-match, same
+    # rule as the col-data anchor above: a silent miss is how this page sat on
+    # 2024 figures in the first place.
+    today = payload["meta"]["generated"][:10]
+    stamp = re.compile(r'(<meta name="data-checked" content=")([^"]+)(")')
+    if not stamp.search(new):
+        raise SystemExit('affordability-dashboard.html: no data-checked meta tag to bump')
+    new = stamp.sub(lambda m: m.group(1) + today + m.group(3), new, count=1)
+
     if new != html:
         open(HTML, "w", encoding="utf-8", newline="\n").write(new)
         print(f"updated affordability-dashboard.html (RPP vintage {year})")

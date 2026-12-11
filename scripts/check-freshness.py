@@ -239,16 +239,20 @@ STAMPS = [
     # invisible, which is the same failure this file was written to stop.
     ("affordability-dashboard.html",
      r'name="data-checked" content="([^"]+)"', "%Y-%m-%d", 35,
-     # Corrected 2026-12-05: "no updater" was wrong. update-census.yml runs
-     # update-census-data.py and update-cost-of-living.py and stages this page;
-     # what stays by hand is BEA RPP and MIT Living Wage, which have no feed.
-     "BEA RPP + BEA per-capita income via FRED + ACS 1-year + MIT Living Wage; "
-     "all annual. ACS and cost-of-living are written by update-census.yml; RPP "
-     "and the Living Wage are ingested by hand. ACS moved to 1-year 2025 and was "
-     "verified against the Census API on 2026-11-12; the page carries a currency "
-     "block saying what else was not. 35d, not 400d, ON PURPOSE: BEA publishes "
-     "2025 RPP on 10 Dec 2026, which puts this page a release behind that day, and "
-     "a 400d limit would hide it until 2028. Widen to 400 once RPP 2025 is in"),
+     # Corrected twice. 2026-12-05: "no updater" was wrong. 2026-12-11: "RPP and
+     # the Living Wage are ingested by hand" was ALSO wrong -- update-cost-of-
+     # living.py fetches both, from BEA's key-free regional zips and MIT, and
+     # update-census.yml has run it all along. The claim survived because it was
+     # checked by grepping scripts/ while that updater sits at the repo root.
+     # Nothing on this page is hand-fed.
+     "BEA RPP (SARPP/MARPP) + BEA real per-capita income (SARPI) + per-capita "
+     "income via FRED + ACS 1-year + MIT Living Wage, all written by "
+     "update-cost-of-living.py and update-census-data.py under update-census.yml. "
+     "Kept at 35d, NOT widened to 400d: until 2026-12-11 the data-checked stamp "
+     "was bumped by hand once a year, so a tight limit was noise. The updater now "
+     "bumps it on every run, which makes 35d a dead-man's switch on a stopped "
+     "feed -- 400d would hide one for over a year. The annual release itself is "
+     "caught by the due-date below, not by the limit"),
     ("mbta-3a-dashboard.html",
      r'name="data-checked" content="([^"]+)"', "%Y-%m-%d", 120,
      "EOHLC reissues the 3A compliance and capacity tables every few weeks, and "
