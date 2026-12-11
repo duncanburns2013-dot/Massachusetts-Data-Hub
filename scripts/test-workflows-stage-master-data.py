@@ -42,9 +42,9 @@ BINDS_PATH = re.compile(
     r"^\s*(?:const|let|var)?\s*[A-Za-z_][\w.]*\s*=\s*[^\n]*MASTER_DATA\.md", re.M)
 WRITES = re.compile(r"write_text\(|writeFile|\.write\(|open\([^)]*['\"][wa]")
 # Some scripts never name the file: they call scripts/register.py, which holds
-# the path and does the writing. update-mbta-3a.py and update-gold-reserve.py
-# both write rows that way, and a detector that only looked for the filename
-# missed them -- under-reporting, which in a guard is the dangerous direction.
+# the path and does the writing. update-mbta-3a.py writes rows that way, and a
+# detector that only looked for the filename missed it -- under-reporting,
+# which in a guard is the dangerous direction.
 WRITES_VIA_HELPER = re.compile(r"\bwrite_rows\s*\(")
 # Staging it: an explicit `git add MASTER_DATA.md`, or a glob that covers it.
 STAGES = re.compile(r"git add[^\n]*(?:MASTER_DATA\.md|'\*\.md'|\"\*\.md\"|\s\.\s*$|\s-A\b)")

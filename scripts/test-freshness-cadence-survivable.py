@@ -41,7 +41,7 @@ import ast
 import re
 import sys
 from datetime import date, datetime, timedelta
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 REPO = Path(__file__).resolve().parent.parent
 WORKFLOWS = REPO / ".github" / "workflows"
@@ -63,6 +63,22 @@ FRESHNESS = REPO / "scripts" / "check-freshness.py"
 #   missed firing spends two gaps of the budget, not one.
 #
 # 3 makes the check fail on the configuration that actually broke.
+# Entries with no scheduled writer in this repo. Listing one here is a claim
+# that a human refreshes it, and the only thing holding it up is that human.
+# An entry that is NOT here and has no writer FAILS, because that is how 14 of
+# 37 entries stayed invisible until 2026-12-11.
+HAND_MAINTAINED = {
+    "commercial-re-dashboard.html":          "Trepp CMBS delinquency, read by hand",
+    "corporate-ledger.html":                 "assembled by hand from filings",
+    "data/cbp-encounters-latest.json":       "self-hosted runner on the PC, not a "
+                                             "GitHub cron -- Akamai refuses Python's "
+                                             "HTTP client from Actions",
+    "data/lobbying-immigration-latest.json": "SoS lobbying scrape, run by hand",
+    "data/ma-lobbying-firms-latest.json":    "SoS lobbying scrape, run by hand",
+    "pay-to-play-dashboard.html":            "written from the lobbying scrapes above",
+    "tax-burden-nh-comparison.html":         "NH comparison, refreshed by hand",
+}
+
 MARGIN = 3
 
 # Window to measure cron gaps over. Long enough that a monthly or day-of-month
@@ -191,10 +207,28 @@ def script_sources():
             if path.name.startswith(("check-", "test-")):
                 continue
             try:
-                out[path.name] = path.read_text(encoding="utf-8", errors="ignore")
+                # Keyed by repo-relative path, NOT basename. Keying by basename
+                # threw away the directory, so the `python -m pkg.mod` fallback
+                # below compared "scripts/refresh/runner" against "runner.py"
+                # and never matched once -- refresh-loop.yml owned four entries
+                # it was never credited with.
+                out[path.relative_to(REPO).as_posix()] = path.read_text(
+                    encoding="utf-8", errors="ignore")
             except OSError:
                 pass
     return out
+
+
+def _names(target):
+    """Both ways a script can name its output: the repo path, or just the file.
+
+    `target in source` alone is not enough. update-gold-reserve.py wrote
+    data/gold-reserve-latest.json as os.path.join(ROOT, "data", "<name>.json"),
+    so the joined path never appears as a literal, no owner resolved, and the
+    entry was dropped in silence -- the exact failure check-freshness.py's own
+    header warns about. Match the basename too.
+    """
+    return (target, PurePosixPath(target).name)
 
 
 def owners_of(target, wfs, sources):
@@ -204,18 +238,21 @@ def owners_of(target, wfs, sources):
     `git add '*.html'`, so a stage-based reading finds no owner for exactly the
     page that prompted this file. What a script's own source names is the fact.
     """
+    wanted = _names(target)
+    names_target = lambda src: any(w in src for w in wanted)
     found = {}
     for name, (body, crons, scripts, mods) in wfs.items():
         if not crons:
             continue
-        hit = any(target in sources.get(s, "") for s in scripts)
+        hit = any(names_target(src) for p, src in sources.items()
+                  if PurePosixPath(p).name in scripts)
         if not hit and mods:
             # `python -m scripts.refresh.runner` and friends: fall back to any
             # script under the named package directory.
             for mod in mods:
-                pkg = REPO / Path(*mod.split("."))
-                for s, src in sources.items():
-                    if target in src and pkg.as_posix() in (REPO / s).as_posix():
+                pkg = "/".join(mod.split("."))        # scripts.refresh.runner
+                for p, src in sources.items():
+                    if names_target(src) and p.startswith(pkg.rsplit("/", 1)[0]):
                         hit = True
                         break
         if hit:
@@ -234,18 +271,27 @@ def main():
     print(f"{len(entries)} freshness entr(ies); "
           f"{sum(1 for _, (_, c, _, _) in wfs.items() if c)} scheduled workflow(s)")
 
-    failures, checked = [], 0
+    failures, unowned, checked = [], [], 0
     for target, limit in sorted(entries):
         owners = owners_of(target, wfs, sources)
-        if not owners:
-            continue                      # hand-maintained: nothing to schedule
-        best, best_gap = None, None
-        for name, crons in owners.items():
-            gap = worst_gap_days(crons)
-            if gap is not None and (best_gap is None or gap < best_gap):
-                best, best_gap = name, gap
-        if best_gap is None:
+        gaps = {n: worst_gap_days(c) for n, c in owners.items()}
+        gaps = {n: g for n, g in gaps.items() if g is not None}
+        if not gaps:
+            # NOT `continue`. An entry with no resolvable scheduled writer is
+            # either hand-maintained (fine, but say so out loud) or a writer
+            # this reader failed to resolve (not fine, and invisible until
+            # something goes stale). 14 of 37 entries sat here in silence
+            # until 2026-12-11. Silence is how this class of bug survives.
+            if target not in HAND_MAINTAINED:
+                unowned.append((target, limit))
             continue
+        # The SLOWEST writer, not the fastest. A page can have several owners --
+        # tax-budget-dashboard.html is rewritten daily by update-tax-budget-
+        # dashboard.py and monthly-ish by the CPI updater -- and scoring it on
+        # the fastest one certifies a page whose CPI figures refresh every 25
+        # days as safe at a 1-day cadence.
+        best = max(gaps, key=gaps.get)
+        best_gap = gaps[best]
         checked += 1
         need = MARGIN * best_gap
         survives = int(limit // best_gap) - 1 if best_gap else 0
@@ -258,6 +304,15 @@ def main():
             failures.append((target, limit, best, best_gap))
 
     print(f"\n{checked} entr(ies) have a scheduled writer")
+    print(f"{len(HAND_MAINTAINED)} entr(ies) are declared hand-maintained")
+    if unowned:
+        print(f"\n{len(unowned)} entr(ies) have NO scheduled writer and are NOT "
+              f"declared hand-maintained:")
+        for target, limit in unowned:
+            print(f"  FAIL  {target}: limit {limit}d -- nothing scheduled writes this")
+        print("\nEither wire a scheduled workflow to it, or add it to\n"
+              "HAND_MAINTAINED at the top of this file with the reason.\n"
+              "Do not leave it silent: silence is what this check exists to end.")
     if failures:
         print("\nEach pairing above goes stale the first time a run lands late,\n"
               "and a third of this repo's scheduled runs land over six hours late.\n"
@@ -271,7 +326,11 @@ def main():
                   f"at its {limit}d limit")
         return 1
 
-    print("every scheduled feed can lose a run without going stale")
+    if unowned:
+        return 1
+
+    print("every scheduled feed can lose a run without going stale, "
+          "and every entry has a writer or a declared owner")
     return 0
 
 

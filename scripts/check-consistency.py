@@ -115,7 +115,6 @@ def checks():
         ('3A required capacity', 'required_capacity'),
     ) if k in m3a]
 
-    # Treasury gold, written in millions of fine troy ounces to one decimal.
     # PRIT and BEA RPP. Both were printed on a dashboard with no register row until
     # 2026-11-22, so nothing documented them and nothing compared them with the feed
     # they came from. Now registered, so the comparison can exist.
@@ -138,11 +137,6 @@ def checks():
     if _ma:
         out.append(('MA price level, all items, 2024', str(_ma),
                     'cost-of-living-latest.json'))
-
-    gold = load('gold-reserve-latest.json')
-    if gold.get('total_fine_troy_oz'):
-        out.append(('gold total fine troy oz',
-                    f"{gold['total_fine_troy_oz'] / 1e6:.1f}M", 'gold-reserve-latest.json'))
 
     # BLS levels. The feed stores these in THOUSANDS (3711, 7523) and the register
     # writes them out, which is why a raw string comparison missed them: the figures
