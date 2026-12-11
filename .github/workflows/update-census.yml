@@ -21,9 +21,35 @@ on:
     #
     # Weekly costs nothing: Census ACS, BEA and DESE all publish far slower than
     # this, the updaters rewrite identical values when nothing moved, and the
-    # commit step below already no-ops on an unchanged tree. The releases now
-    # land on the site within a week instead of waiting for the 20th.
+    # commit step below already no-ops on an unchanged tree.
+    #
+    # Weekly alone still answers a release up to six days late, which is how
+    # RPP 2025 sat unfetched from 10 to 11 December 2026. So: daily through each
+    # publisher's release season, weekly the rest of the year. Dates below are
+    # read off the publishers, not inferred from last year.
+    #
+    # Mondays, all year. The heartbeat, not the mechanism: the updater bumps
+    # affordability-dashboard.html's data-checked stamp on every run, and that
+    # page's 35-day limit is a dead-man's switch on a stopped feed. Drop this
+    # and the page trips its own limit every February.
     - cron: "0 10 * * 1"
+
+    # 1 September - 15 November, daily. Census ACS 1-year.
+    # The 2025 estimates landed 29 October 2026 (census.gov ACS release
+    # schedule, read 2026-12-11); earlier years landed in September. Census does
+    # NOT publish the date a year ahead -- the 2025 date was announced on
+    # 13 October 2026, sixteen days before the release -- so there is no single
+    # day to aim at and the window has to cover the whole season.
+    - cron: "0 10 1-30 9 *"
+    - cron: "0 10 1-31 10 *"
+    - cron: "0 10 1-15 11 *"
+
+    # 8-20 December, daily. BEA Regional Price Parities.
+    # BEA does publish a year ahead: the 2025 vintage came out 10 December 2026
+    # and bea.gov gives 15 December 2027 as the next one (read 2026-12-11). The
+    # window spans both rather than pinning one day, because a cron pinned to a
+    # single slot is what this repo keeps getting burned by.
+    - cron: "0 10 8-20 12 *"
   push:
     paths:
       - "update-census-data.py"

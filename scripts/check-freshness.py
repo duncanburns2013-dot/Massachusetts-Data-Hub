@@ -313,10 +313,14 @@ STAMPS = [
 # teaches everyone to ignore the check.
 NEXT_RELEASE = {
     "affordability-dashboard.html": (
-        "2026-12-10",
+        "2027-12-15",
         "BEA Real Personal Consumption Expenditures by State and Real Personal "
-        "Income by State, 2025 -- the release that carries RPP 2025. Date read "
-        "off bea.gov/news/schedule on 2026-11-22, not inferred from last year."),
+        "Income by State, 2026 -- the release that will carry RPP 2026. BEA gives "
+        "15 December 2027 as the next release on its own regional-price-parities "
+        "page, read 2026-12-11. Rolled forward from 2026-12-10, which fired "
+        "correctly on 2026-12-11 and was satisfied the same day: RPP 2025 is on "
+        "the page at MA 106.732. update-census.yml now fires daily 8-20 December "
+        "so the next one is caught without this having to be the alarm."),
     "all-things-boston.html": (
         "2027-01-31",
         "City of Boston ACFR for FY2026 (year ended 30 June 2026) and the FY2027 "
