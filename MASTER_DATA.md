@@ -778,8 +778,8 @@ them had no register row.
 
 | Figure | Value | Source | How it is held up |
 |--------|-------|--------|----------|
-| **MA price level, all items, 2024** | **105.8** (US = 100) | BEA Regional Price Parities (SARPP), MA all items = **105.757**; held in `data/cost-of-living-latest.json` as `rpp.MA.all`, and as the last point of `ma_history.all` (2022 109.431, 2023 107.675, 2024 105.757). Probed by `data/sources.json` id `bea_rpp_state`, retrieved 2026-11-12 | ⏳ re-read by 2026-12-31 — BEA publishes 2025 RPP on 10 December 2026, confirmed on bea.gov/news/schedule 2026-11-22. |
-| **$100 buys** | **$94.56** in real purchasing power | derived: 100 ÷ 1.05757 = 94.556. Computed from the UNROUNDED 105.757, which is why it is $94.56 and not the $94.52 that 105.8 would give — worth knowing before anyone "corrects" it | ⏳ re-read by 2026-12-31 — moves with the row above. |
+| **MA price level, all items, 2025** | **106.7** (US = 100) | BEA Regional Price Parities (SARPP), MA all items = **106.732**; held in `data/cost-of-living-latest.json` as `rpp.MA.all`, and as the last point of `ma_history.all` (2023 107.438, 2024 105.735, 2025 106.732). Written by `update-cost-of-living.py`, retrieved 2026-12-11 from release BEA 26-54 of 10 December 2026. That release also revised the back-history down: 2022 109.431 → 109.279, 2023 107.675 → 107.438, 2024 105.757 → 105.735, so earlier printings of those three figures are superseded, not wrong. | ⏳ re-read by 2027-12-31 — BEA gives 15 December 2027 as the next RPP release on its own regional-price-parities page, read 2026-12-11. |
+| **$100 buys** | **$93.69** in real purchasing power | derived: 100 ÷ 1.06732 = 93.693. Computed from the UNROUNDED 106.732, which is why it is $93.69 and not the $93.72 that a rounded 106.7 would give — worth knowing before anyone "corrects" it. Was $94.56 on the 2024 vintage; MA got relatively more expensive, it did not get cheaper | ⏳ re-read by 2027-12-31 — moves with the row above. |
 
 | Figure | Value | Source | URL | How it is held up |
 |---|---|---|---|---|

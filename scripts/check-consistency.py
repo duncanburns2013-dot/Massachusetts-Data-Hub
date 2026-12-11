@@ -135,7 +135,12 @@ def checks():
     col = load('cost-of-living-latest.json')
     _ma = ((col.get('rpp') or {}).get('MA') or {}).get('all')
     if _ma:
-        out.append(('MA price level, all items, 2024', str(_ma),
+        # Year from the feed, never typed. Hardcoding '2024' here meant the
+        # label stopped matching MASTER_DATA.md the moment BEA published the
+        # 2025 vintage on 2026-12-10 -- a register row that goes stale on the
+        # exact day its data is refreshed is worse than no row.
+        _yr = (col.get('meta') or {}).get('rpp_year', '')
+        out.append((f'MA price level, all items, {_yr}'.rstrip(), str(_ma),
                     'cost-of-living-latest.json'))
 
     # BLS levels. The feed stores these in THOUSANDS (3711, 7523) and the register
