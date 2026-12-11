@@ -9,6 +9,10 @@ from scripts.refresh.probes import probe, ProbeError, NotFound, Probe
 
 by_id = {s.id: s for s in load_sources(REPO / "data" / "sources.json")}
 acs, bea, doi = (by_id[k] for k in ("census_acs1_ma_income", "bea_rpp_state", "doi_merged_market_rates"))
+# The BEA fixtures below are written about the 2024 vintage. Pin it, or every
+# annual bump of held_period in sources.json breaks this test (it did on 2026-12-11).
+import dataclasses
+bea = dataclasses.replace(bea, held_period="2024")
 
 OK = json.dumps([["NAME", "B19113_001E", "B19013_001E", "state"],
                  ["Massachusetts", "120000", "99000", "25"]])

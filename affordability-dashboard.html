@@ -17,8 +17,10 @@
   <meta name="twitter:image" content="https://massachusettsdatahub.com/cards/affordability-dashboard.jpg">
   <meta name="description" content="What is actually expensive in Massachusetts, where in the state it is expensive, and what a household needs to earn — from BEA Regional Price Parities and the MIT Living Wage Calculator.">
 <meta name="data-checked" content="2026-12-11"><!-- bump when this page is reconciled against its publisher; scripts/check-freshness.py ages it -->
-<!-- meta.currency, checked 2026-11-12. Says what was ACTUALLY reconciled, because
-     the stamp above covers the page and this visit only covered one of its sources.
+<!-- meta.currency, checked 2026-11-12, extended 2026-12-11. Says what was ACTUALLY
+     reconciled, because the stamp above covers the page and a visit may cover only
+     some of its sources. The 2026-12-11 visit read BEA RPP, FRED and MIT; ACS was not
+     re-read (ACS 1-year 2026 is not due until late 2027).
      ACS 1-year      2025. VERIFIED today against api.census.gov/data/2025/acs/acs1
                      (B19113 family 138434, B19013 household 106539, state:25). Was
                      2024; the 2025 release landed 29 Oct 2026, later than the usual
@@ -27,9 +29,16 @@
                      10 Dec 2026 (release BEA 26-54) and update-cost-of-living.py
                      picked it up on 11 Dec. That release also revised 2022-2024
                      down by roughly a tenth to a quarter point each, so the whole
-                     ma_history series moved, not just the new point.
-     BEA per-capita income via FRED   NOT verified on this visit.
-     MIT Living Wage                  NOT verified on this visit.
+                     ma_history series moved, not just the new point. VERIFIED
+                     2026-12-11 against apps.bea.gov/regional/zip/SARPP.zip
+                     (SARPP_STATE_2008_2025.csv, MA line 1): 2025 106.732, 2024
+                     105.735, 2023 107.438, 2022 109.279; lines 2-5 match the feed.
+     BEA per-capita income via FRED   2025. VERIFIED 2026-12-11: MAPCPI 2025 =
+                     98700 on fredgraph.csv, matches nominal_income.MA. NEWEST.
+     MIT Living Wage  VERIFIED 2026-12-11 against livingwage.mit.edu/states/25
+                     (site "last updated on February 15, 2026"): hourly row
+                     30.58 / 58.26 / 76.55 ... 47.48 and before-tax row 63610 ...
+                     197514 match living_wage in the feed. NEWEST.
      ACS by state     Household income by state pulled from
                       api.census.gov/data/2025/acs/acs1 (B19013_001E, state:*) on
                       2026-11-20, eight days after this reconciliation; the col-data
