@@ -560,12 +560,12 @@ footer a:hover{color:var(--gold)}
   <!-- ===== LIVE COST TRACKER (auto-updated) ===== -->
   <div class="data-card" style="border-left:4px solid var(--red);margin-bottom:26px">
     <h3>&#x1F4E1; Live Cost Tracker &#x2014; Boston vs. National (BLS CPI) <span style="font-size:0.75rem;font-weight:400;color:var(--green)">&#x2713; Updated <span data-field="page-updated">Sep 2026</span></span></h3>
-    <p style="font-size:0.78rem;color:var(--muted);margin-bottom:16px">Year-over-year inflation by category, Boston/NE against the national average, both for <span data-field="cpi-month">Sep 2026</span> and both from the same BLS pull. Electricity carries its own month, on its own chart.</p>
+    <p style="font-size:0.78rem;color:var(--muted);margin-bottom:16px">Year-over-year inflation by category, Boston/NE against the national average, both for <span data-field="cpi-month">Nov 2026</span> and both from the same BLS pull. Electricity carries its own month, on its own chart.</p>
     <table class="data-table">
       <thead><tr><th>Category</th><th>Boston / NE</th><th>US Average</th><th>MA Premium</th><th>Source</th></tr></thead>
       <tbody>
-        <tr><td><strong>All Items (CPI-U)</strong></td><td class="highlight">+4.2%</td><td>+3.7%</td><td class="highlight">+0.5pp</td><td>BLS CPI (Sep 2026)</td></tr>
-        <tr><td><strong>Shelter / Housing</strong></td><td>+4.1%</td><td>+3.2%</td><td class="highlight">+0.9pp</td><td>BLS CPI (Sep 2026)</td></tr>
+        <tr><td><strong>All Items (CPI-U)</strong></td><td class="highlight">+4.6%</td><td>+3.7%</td><td class="highlight">+0.9pp</td><td>BLS CPI (Nov 2026)</td></tr>
+        <tr><td><strong>Shelter / Housing</strong></td><td>+4.5%</td><td>+3.7%</td><td class="highlight">+0.8pp</td><td>BLS CPI (Nov 2026)</td></tr>
         <tr><td><strong>Electricity</strong></td><td class="highlight">30.97¢/kWh</td><td>18.17¢/kWh</td><td class="highlight">~70%</td><td>EIA (Sep 2026)</td></tr>
         <tr><td><strong>Overall Price Level</strong></td><td class="highlight" id="rppLvl">—</td><td>100.0</td><td class="highlight" id="rppPrem">—</td><td>BEA RPP (2024)</td></tr>
         <tr><td><strong>Purchasing Power of $100</strong></td><td class="highlight" id="rppPP">—</td><td>$100.00</td><td class="highlight" id="rppPPd">—</td><td>BEA RPP (2024)</td></tr>
@@ -2171,8 +2171,8 @@ function initCharts(tab) {
         data: {
           labels: ['All Items', 'Shelter', 'Food', 'Energy', 'Medical'],
           datasets: [
-            { label: 'Boston / NE (Sep 2026)', data: [4.2,4.1,2.3,23.1,1.0], backgroundColor: '#A81733', borderRadius: 6 },
-            { label: 'US Average', data: [3.7,3.2,2.5,20.4,1.5], backgroundColor: '#d4d0ca', borderRadius: 6 }
+            { label: 'Boston / NE (Nov 2026)', data: [4.6,4.5,3.2,17.8,1.4], backgroundColor: '#A81733', borderRadius: 6 },
+            { label: 'US Average', data: [3.7,3.7,3.4,14.1,1.6], backgroundColor: '#d4d0ca', borderRadius: 6 }
           ]
         },
         options: {
