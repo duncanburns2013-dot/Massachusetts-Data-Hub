@@ -94,6 +94,7 @@ COVERAGE = {
     'tax-burden-dashboard.html':  ['Massachusetts', 'New Hampshire'],
     'all-things-boston.html':     ['Boston, Massachusetts'],
     'haverhill-market-report.html': ['Haverhill, Massachusetts'],
+    'all-things-haverhill.html':  ['Haverhill, Massachusetts'],
     'education-merrimack-valley.html': ['Merrimack Valley, Massachusetts'],
 }
 
