@@ -130,10 +130,10 @@ th.r,td.r{text-align:right}td{padding:7px 10px;border-bottom:1px solid var(--bor
 <!-- SHELTER -->
 <div class="tab" id="shelter">
 <div class="co red"><strong>Key finding:</strong> The state's shelter count fell 64% from April 2024 to September 2025. Haverhill's held between 64 and 80 families in every one of the 13 reports read. On 18 Sep 2025 the state stopped listing towns, and more than half of families leaving shelter now move into private rentals, many paid for with HomeBASE. The state doesn't report which town they move to.</div>
-<div class="kg"><div class="kpi blue"><div class="v">64–80</div><div class="lb">Haverhill shelter families</div></div><div class="kpi red"><div class="v">−64%</div><div class="lb">State shelter count</div></div><div class="kpi amber"><div class="v">56%</div><div class="lb">Exits to private rentals*</div></div><div class="kpi green"><div class="v">11% → 58%</div><div class="lb">Exits' share of spending</div></div></div>
+<div class="kg"><div class="kpi blue"><div class="v">64–80</div><div class="lb">Haverhill shelter families</div></div><div class="kpi red"><div class="v">−64%</div><div class="lb">State shelter count</div></div><div class="kpi amber"><div class="v">56%</div><div class="lb">Exits to private rentals*</div></div><div class="kpi green"><div class="v">11% → 58%</div><div class="lb">Rehousing share of shelter spending</div></div></div>
 <div class="g g2"><div class="cd full"><h3>Shelter families, Haverhill vs. the state (18 Apr 2024 = 100)</h3><p class="cs">Each point is one bi-weekly state report. Haverhill 71 → 64 families; state 7,495 → 2,709.</p><div class="cw tall"><canvas id="s1"></canvas></div>
 <p class="src">Source: A&amp;F/EOHLC bi-weekly Emergency Assistance reports to House and Senate Ways and Means, municipal appendix, 13 reports from 18 Apr 2024 to 4 Sep 2025 (incl. SD.3359, SD.2694, SD.3060, SD.3158, SD.3178). State total includes rapid-track families; Haverhill had none.</p></div></div>
-<div class="g g2"><div class="cd"><h3>Exits' share of state shelter spending</h3><p class="cs">Exits spending is mostly HomeBASE rent help. Share = exits ÷ (shelter + exits).</p><div class="cw"><canvas id="s2"></canvas></div>
+<div class="g g2"><div class="cd"><h3>Rehousing's share of state shelter spending</h3><p class="cs">The state's reports call it "exits": money that moves families out of shelter into housing, mostly HomeBASE rent help (up to $30,000 per family over two years). Share = rehousing ÷ (shelter + rehousing).</p><div class="cw"><canvas id="s2"></canvas></div>
 <p class="src">Source: bi-weekly EA reports HD5125 (8 Sep 2025), SD4220 (8 Sep 2026), SD4288 (5 Oct 2026). Exits $99.4M, $153.7M, $42.9M; shelter $819.8M, $286.8M, $31.1M. FY27 runs to 1 Oct 2026.</p></div>
 <div class="cd"><h3>Where families went: 259 exits, 21 Aug–3 Sep 2025*</h3>
 <table><thead><tr><th>Destination</th><th class="r">Families</th><th class="r">Share</th></tr></thead><tbody>
@@ -167,6 +167,15 @@ th.r,td.r{text-align:right}td{padding:7px 10px;border-bottom:1px solid var(--bor
 <div class="g g2"><div class="cd"><h3>Four-year graduation rate</h3><p class="cs">Cohort graduating that spring.</p><div class="cw"><canvas id="e6"></canvas></div></div>
 <div class="cd"><h3>Chronically absent students</h3><p class="cs">Missed 10% or more of days enrolled, end of year.</p><div class="cw"><canvas id="e7"></canvas></div></div></div>
 <div class="cd"><p class="src">Source: DESE via educationtocareer.data.mass.gov: MCAS Achievement Results (i9w6-niyt, all students, grades 3–8), High School Graduation Rates (n2xa-p822, 4-year), Student Attendance (ak6h-9k7x, end of year). Read 12/11/2026.</p></div>
+<h3 style="margin:22px 0 10px">Staff, spending and where students go</h3>
+<div class="co red"><strong>Key finding:</strong> Haverhill Public Schools added about 200 full-time teachers from 2015–16 to 2025–26, up 42%, while enrollment rose 6%. Students per teacher fell from 15.4 to 11.4, now just below the state's 11.7. Spending per pupil rose 66% from FY2015 to FY2025, to $20,658, still less than most neighboring districts.</div>
+<div class="g g2"><div class="cd"><h3>Teachers vs students (2015–16 = 100)</h3><p class="cs">Full-time-equivalent teachers and October enrollment, Haverhill Public Schools.</p><div class="cw"><canvas id="e8"></canvas></div></div>
+<div class="cd"><h3>Students per teacher</h3><p class="cs">Haverhill vs the state average.</p><div class="cw"><canvas id="e9"></canvas></div></div></div>
+<div class="g g2"><div class="cd"><h3>In-district spending per pupil, FY2009–FY2025</h3><p class="cs">What the district spends on each student it educates itself.</p><div class="cw"><canvas id="e10"></canvas></div></div>
+<div class="cd"><h3>Spending per pupil, FY2025: Haverhill and neighbors</h3><p class="cs">In-district spending per pupil, each district.</p><div class="cw"><canvas id="e11"></canvas></div></div></div>
+<div class="g g2"><div class="cd"><h3>Haverhill students attending charter and choice schools</h3><p class="cs">Haverhill residents enrolled outside the district each October.</p><div class="cw"><canvas id="e12"></canvas></div><p class="cs" style="margin-top:6px">Charter enrollment fell from 886 to 337 in 2018–19; the state data shows the drop but not its cause.</p></div>
+<div class="cd"><h3>Net school spending vs the state's required minimum</h3><p class="cs">Actual net school spending as a share of what Chapter 70 requires. Newest year in this dataset: FY2022.</p><div class="cw"><canvas id="e13"></canvas></div></div></div>
+<div class="cd"><p class="src">Source: DESE via educationtocareer.data.mass.gov: Elementary and Secondary Teacher Data (4684-cw3t, district and state rows, all teachers), District Expenditures Per Pupil (8szy-v4ed), Where Residents Go to School (vxt3-k35x, town = Haverhill), Chapter 70 Foundation Budget and Net School Spending (5izv-jyrd); enrollment from t8td-gens. Read 12/12/2026. Spending is not adjusted for inflation.</p></div>
 </div>
 
 <!-- STATE AID -->
@@ -253,9 +262,9 @@ th.r,td.r{text-align:right}td{padding:7px 10px;border-bottom:1px solid var(--bor
 <div class="tab" id="housing">
 <div class="co red" id="hKey"><strong>Key finding:</strong> loading MLS PIN figures…</div>
 <div class="kg"><div class="kpi blue"><div class="v" id="hSF">—</div><div class="lb" id="hSFl">Single family, median sale</div></div><div class="kpi green"><div class="v" id="hCO">—</div><div class="lb" id="hCOl">Condo, median sale</div></div><div class="kpi red"><div class="v" id="hMF">—</div><div class="lb" id="hMFl">Multi-family, median sale</div></div><div class="kpi amber"><div class="v" id="hN">—</div><div class="lb" id="hNl">Homes sold</div></div></div>
-<div class="g g2"><div class="cd"><h3>Median sale price by type ($K)</h3><p class="cs">Closed sales each calendar year, Haverhill.</p><div class="cw"><canvas id="h1"></canvas></div></div>
+<div class="g g2"><div class="cd"><h3>Median sale price by type ($K)</h3><p class="cs">Closed sales each calendar year, Haverhill; 2026 runs to Dec 12.</p><div class="cw"><canvas id="h1"></canvas></div></div>
 <div class="cd"><h3>Single family: Haverhill vs Essex County and the state ($K)</h3><p class="cs">Median closed sale price each calendar year.</p><div class="cw"><canvas id="h2"></canvas></div></div></div>
-<div class="g g2"><div class="cd"><h3>Homes sold each year, by type</h3><p class="cs">Count of closed sales, Haverhill.</p><div class="cw"><canvas id="h3"></canvas></div></div>
+<div class="g g2"><div class="cd"><h3>Homes sold each year, by type</h3><p class="cs">Count of closed sales, Haverhill. 2026 is January to Dec 12, so it is not a full year.</p><div class="cw"><canvas id="h3"></canvas></div></div>
 <div class="cd"><h3>Days on market, single family</h3><p class="cs">Average days from listing to sale.</p><div class="cw"><canvas id="h4"></canvas></div></div></div>
 <h3 style="margin:22px 0 10px">Can a Haverhill household afford a Haverhill home?</h3>
 <div class="co red" id="aKey"><strong>Affordability:</strong> loading…</div>
@@ -264,7 +273,7 @@ th.r,td.r{text-align:right}td{padding:7px 10px;border-bottom:1px solid var(--bor
 <div class="cd"><h3>Median single-family price ÷ median household income</h3><p class="cs">How many years of a typical household's gross income one home costs.</p><div class="cw"><canvas id="h6"></canvas></div></div></div>
 <div class="cd"><p class="src">Affordability sources: U.S. Census Bureau, American Community Survey 5-year estimates, <a href="https://api.census.gov/data/2024/acs/acs5?get=NAME,B19013_001E&for=place:29405&in=state:25">B19013 median household income, Haverhill city</a>, 2014–2024; Freddie Mac <a href="https://www.freddiemac.com/pmms">Primary Mortgage Market Survey</a>, 30-year fixed, yearly average of weekly rates. Read 12/12/2026. Same method as the hub's Haverhill market report (20% down, 30 years, 28% of income), with each year's actual rate.</p>
 <div class="co amber"><strong>What this can't show:</strong> the payment counts principal and interest only, not property tax, insurance or PMI, so the real income needed is higher. Census income is a 5-year average, so it lags prices; 2024 is the newest. "Today" uses the 2025 median price, the newest full year, at the latest weekly rate.</div></div>
-<div class="cd"><p class="src">Source: MLS PIN, closed sales per calendar year by close date (<a href="data/mls-history.json">data</a>). Single family: Residential / Single Family Residence. Condo: Residential / Condominium. Multi-family: Residential Income.</p></div>
+<div class="cd"><p class="src">Source: MLS PIN, closed sales per calendar year by close date (<a href="data/mls-history.json">data</a>); 2026 to date pulled Dec 12, 2026 with the same filter. Single family: Residential / Single Family Residence. Condo: Residential / Condominium. Multi-family: Residential Income.</p></div>
 <div class="co amber"><strong>What this can't show:</strong> these are medians of homes that sold, so they track the typical sale, and a shift in which homes sell still moves them. Rents, assessed values and homes that never listed aren't here, and the figures are not adjusted for inflation. The current year appears once it closes.</div>
 </div>
 
@@ -336,9 +345,21 @@ var D=['Apr 24','Jun 24','Jul 24','Oct 24','Dec 24','Feb 25','Apr 25','May 25','
 var hv=[71,76,78,78,76,70,76,74,80,80,74,70,64],st=[7495,7377,7367,7327,6878,5952,5183,4800,4369,4088,3439,2899,2709];
 sc('s1',{type:'line',data:{labels:D,datasets:[ln('Haverhill',idx(hv),R,3),ln('State',idx(st),B,2.5)]},options:opts({min:0,max:120,efmt:function(v){return v}})});
 var ex=[99.4,153.7,42.9],sh=[819.8,286.8,31.1];
-sc('s2',{type:'line',data:{labels:['FY25','FY26','FY27 so far'],datasets:[ln('Exits share',ex.map(function(e,i){return Math.round(100*e/(e+sh[i]))}),R,3)]},options:opts({min:0,max:70,end:true,pad:70,efmt:function(v){return v+'%'},yfmt:function(v){return v+'%'},tfmt:function(v){return v+'%'}})});
+sc('s2',{type:'line',data:{labels:['FY25','FY26','FY27 so far'],datasets:[ln('Rehousing share',ex.map(function(e,i){return Math.round(100*e/(e+sh[i]))}),R,3)]},options:opts({min:0,max:70,end:true,pad:70,efmt:function(v){return v+'%'},yfmt:function(v){return v+'%'},tfmt:function(v){return v+'%'}})});
 }
 if(id==='schools'){
+var SY=['2015–16','2016–17','2017–18','2018–19','2019–20','2020–21','2021–22','2022–23','2023–24','2024–25','2025–26'];
+sc('e8',{type:'line',data:{labels:SY,datasets:[ln('Teachers',idx([475.6,515.5,545.8,569.0,598.9,594.2,630.6,657.6,668.5,668.9,676.5]),B,3),ln('Students',idx([7324,7452,7499,8047,8063,7771,7738,7775,7882,7940,7732]),R,3)]},options:opts({min:80,max:150,pad:120,efmt:function(v){return v}})});
+var TY=['07–08','08–09','09–10','10–11','11–12','12–13','13–14','14–15','15–16','16–17','17–18','18–19','19–20','20–21','21–22','22–23','23–24','24–25','25–26'];
+sc('e9',{type:'line',data:{labels:TY,datasets:[ln('Haverhill',[14.6,14.9,15.0,14.7,14.7,13.8,14.2,14.8,15.4,14.5,13.7,14.1,13.5,13.1,12.3,11.8,11.8,11.9,11.4],R,3),ln('State',[13.6,13.6,13.7,13.9,13.7,13.5,13.6,13.3,13.2,13.2,13.0,12.9,12.6,12.1,11.9,11.9,11.8,11.9,11.7],B,2.5)]},options:opts({min:0,max:18,pad:110,xt:7,efmt:function(v){return v}})});
+var PF=[];for(var y=2009;y<=2025;y++)PF.push('FY'+String(y).slice(2));
+var d$=function(v){return '$'+Math.round(v).toLocaleString()};
+sc('e10',{type:'line',data:{labels:PF,datasets:[ln('Haverhill',[11100,11388,11674,11815,12551,12254,12457,12628,12851,13284,13361,14080,16118,17728,18992,19638,20658],R,3)]},options:opts({min:0,max:25000,pad:110,efmt:d$,tfmt:d$,yfmt:function(v){return '$'+(v/1000)+'K'}})});
+var PN=[['Lawrence',24352],['Andover',23952],['Newburyport',23341],['Amesbury',22675],['Lowell',22669],['Haverhill',20658],['Methuen',19206],['North Andover',18644]];
+sc('e11',{type:'bar',data:{labels:PN.map(function(r){return r[0]}),datasets:[{data:PN.map(function(r){return r[1]}),backgroundColor:PN.map(function(r){return r[0]==='Haverhill'?R:'#7EA2C1'}),borderRadius:4,barThickness:16}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},endLabel:{on:false},tooltip:{callbacks:{label:function(c){return d$(c.raw)}}}},scales:{x:{min:0,max:26000,ticks:{callback:function(v){return '$'+(v/1000)+'K'}},grid:{color:G}},y:{grid:{display:false}}}}});
+var CY2=['13–14','14–15','15–16','16–17','17–18','18–19','19–20','20–21','21–22','22–23','23–24','24–25','25–26'];
+sc('e12',{type:'line',data:{labels:CY2,datasets:[ln('Charter schools',[906,905,889,886,886,337,353,373,392,397,402,407,398],R,3),ln('School choice',[218,210,194,181,164,154,142,134,124,134,128,126,143],B,2.5)]},options:opts({min:0,max:1000,pad:140,efmt:function(v){return v}})});
+sc('e13',{type:'line',data:{labels:["FY08", "FY09", "FY10", "FY11", "FY12", "FY13", "FY14", "FY15", "FY16", "FY17", "FY18", "FY19", "FY20", "FY21", "FY22"],datasets:[ln('Actual vs required',[100.9, 100.4, 100.9, 101.2, 101.6, 105.6, 101.7, 101.8, 102.9, 104.0, 104.1, 105.9, 108.2, 112.1, 114.0],GN,3,{lc:GNT}),ln('Required minimum',[100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100],B,2,{borderDash:[6,5],pointRadius:0})]},options:opts({min:90,max:120,pad:150,xt:8,efmt:function(v){return v+'%'},tfmt:function(v){return v+'%'},yfmt:function(v){return v+'%'}})});
 var S=['2015–16','2016–17','2017–18','2018–19','2019–20','2020–21','2021–22','2022–23','2023–24','2024–25','2025–26'];
 sc('e1',{type:'line',data:{labels:S,datasets:[ln('Non-English first',[1086,1206,1240,1364,1236,1310,1634,1871,2080,2291,2292],B,2.5),ln('English learners',[499,651,765,768,776,745,786,889,1021,1170,1142],R,2.5)]},options:opts({min:0,max:2500,pad:180,efmt:function(v){return v.toLocaleString()},yfmt:function(v){return v.toLocaleString()}})});
 var S5=S.slice(5);
@@ -376,7 +397,12 @@ sc('c3',{type:'line',data:{labels:CY,datasets:[ln('Haverhill',[1573.6,1456.3,140
 }
 if(id==='housing'){
 fetch('data/mls-history.json').then(function(r){return r.json()}).then(function(d){
-var Y=d.meta.years,c=d.cells,L=Y.map(String),last=Y[Y.length-1],first=Y[0];
+// 2026 to date: MLS PIN closed sales 1 Jan to 2026-12-12, same filter and aggregation as update-mls-figures.py
+// (aggregates only). Used only until data/mls-history.json carries a full 2026.
+var YTD={y:2026,lab:'2026 YTD',asof:'Dec 12, 2026',cells:{"haverhill|sf|2026":{"count":326,"avg_price":637524.09,"median_price":600000,"avg_sqft":340.25,"avg_dom":32.0,"sp_lp_pct":101.67},"haverhill|co|2026":{"count":192,"avg_price":391150,"median_price":399950,"avg_sqft":307.07,"avg_dom":38.2,"sp_lp_pct":100.69},"haverhill|mf|2026":{"count":92,"avg_price":823636.41,"median_price":767000,"avg_sqft":268.26,"avg_dom":33.1,"sp_lp_pct":101.4},"essex|sf|2026":{"count":4005,"avg_price":918294.91,"median_price":765000,"avg_sqft":422.76,"avg_dom":34.1,"sp_lp_pct":101.58},"ma|sf|2026":{"count":35979,"avg_price":871867.6,"median_price":684900,"avg_sqft":399.51,"avg_dom":38.2,"sp_lp_pct":100.94}}};
+var Y=d.meta.years.slice(),c=d.cells,useYTD=Y[Y.length-1]<YTD.y;if(useYTD){Y.push(YTD.y);for(var k in YTD.cells)c[k]=YTD.cells[k];}
+var lab=function(v){return useYTD&&v===YTD.y?YTD.lab:String(v)};
+var L=Y.map(lab),last=lab(Y[Y.length-1]),first=Y[0];
 var g=function(a,t,f){return Y.map(function(y){var x=c[a+'|'+t+'|'+y];return x?x[f]:null})};
 var K=function(a){return a.map(function(v){return v==null?null:Math.round(v/1e3)})};
 var $k=function(v){return '$'+v+'K'},pc=function(a,b){return Math.round((b/a-1)*100)};
