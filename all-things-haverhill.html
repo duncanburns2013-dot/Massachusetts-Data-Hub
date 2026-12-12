@@ -19,7 +19,18 @@
 <link rel="canonical" href="https://massachusettsdatahub.com/all-things-haverhill.html">
 <link rel="icon" href="https://massachusettsdatahub.com/favicon.svg" type="image/svg+xml">
 <title>All Things Haverhill — Water, Shelter, Schools, State Aid, Payroll & Housing</title>
-<meta name="description" content="Haverhill's water use, shelter placements, school enrollment, state aid, city payroll and housing market, from state records.">
+<meta name="description" content="Haverhill's city payroll, crime, housing market, water use, shelter placements, schools and state aid, from state, FBI and MLS PIN records.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://massachusettsdatahub.com/all-things-haverhill.html">
+<meta property="og:title" content="All Things Haverhill — City Accountability Dashboard">
+<meta property="og:description" content="City payroll up 77% since FY2015. Violent crime down 44% since 2016. Housing, water, shelter, schools and state aid, with the source under every chart.">
+<meta property="og:image" content="https://massachusettsdatahub.com/cards/all-things-haverhill.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="All Things Haverhill — City Accountability Dashboard">
+<meta name="twitter:description" content="City payroll up 77% since FY2015. Violent crime down 44% since 2016. Housing, water, shelter, schools and state aid, with the source under every chart.">
+<meta name="twitter:image" content="https://massachusettsdatahub.com/cards/all-things-haverhill.jpg">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous"></script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
 <style>
@@ -74,7 +85,7 @@ th.r,td.r{text-align:right}td{padding:7px 10px;border-bottom:1px solid var(--bor
 <link rel="stylesheet" href="assets/hub-theme.css">
 </head>
 <body>
-<div class="hero"><h1>All Things Haverhill</h1><p class="sub">Water use, shelter placements, school enrollment, state aid, city payroll and housing, from state records. Every chart names its source, and the notes say what each number can and can't show.</p><div class="sr">
+<div class="hero"><h1>All Things Haverhill</h1><p class="sub">City payroll, crime, housing, water use, shelter placements, schools and state aid, from state, FBI and MLS PIN records. Every chart names its source, and the notes say what each number can and can't show.</p><div class="sr">
 <div class="sb"><div class="n">51 gal</div><div class="l">Home water per resident, 2025</div></div>
 <div class="sb"><div class="n">64–80</div><div class="l">Shelter families, 2024–25</div></div>
 <div class="sb"><div class="n bad">Sep '25</div><div class="l">Last state town count</div></div>
@@ -86,21 +97,21 @@ th.r,td.r{text-align:right}td{padding:7px 10px;border-bottom:1px solid var(--bor
 </div></div>
 
 <nav>
-<button class="active" onclick="showTab('water',this)">Water</button>
+<button class="active" onclick="showTab('payroll',this)">Payroll</button>
+<button onclick="showTab('crime',this)">Crime</button>
+<button onclick="showTab('housing',this)">Housing</button>
+<button onclick="showTab('water',this)">Water</button>
 <button onclick="showTab('shelter',this)">Shelter &amp; HomeBASE</button>
 <button onclick="showTab('schools',this)">Schools</button>
 <button onclick="showTab('aid',this)">State Aid</button>
-<button onclick="showTab('payroll',this)">Payroll</button>
-<button onclick="showTab('crime',this)">Crime</button>
 <button onclick="showTab('pension',this)">Pension</button>
-<button onclick="showTab('housing',this)">Housing</button>
 <button onclick="showTab('records',this)">Records &amp; Questions</button>
 </nav>
 
 <div class="ct">
 
 <!-- WATER -->
-<div class="tab active" id="water">
+<div class="tab" id="water">
 <div class="co red"><strong>Key finding:</strong> Haverhill homes used 51 gallons per resident per day in 2025, below the state standard of 65 and below every neighbor shown except Lawrence. The state declared a water supply emergency for Haverhill in November 2026. The question is how many people that water now serves.</div>
 <div class="kg"><div class="kpi blue"><div class="v">51</div><div class="lb">Gallons per resident, 2025</div></div><div class="kpi green"><div class="v">55 → 51</div><div class="lb">Haverhill, 2020 to 2025</div></div><div class="kpi amber"><div class="v">65</div><div class="lb">State standard</div></div><div class="kpi red"><div class="v">5.6M</div><div class="lb">Gallons a day citywide (unverified)</div></div></div>
 <div class="g g2"><div class="cd full"><h3>Home water use per resident, 2020–2025</h3><p class="cs">Residential gallons per capita per day (RGPCD). Haverhill in red; neighbors in green, named at the right; state standard dashed blue.</p><div class="cw tall"><canvas id="w1"></canvas></div>
@@ -172,7 +183,7 @@ th.r,td.r{text-align:right}td{padding:7px 10px;border-bottom:1px solid var(--bor
 </div>
 
 <!-- PAYROLL -->
-<div class="tab" id="payroll">
+<div class="tab active" id="payroll">
 <div class="co red"><strong>Key finding:</strong> City salaries and wages rose 77% in eleven years, from $76.7M in FY2015 to $135.8M in FY2026. Reported employees nearly doubled, from 1,520 to 2,921, with most of the jump in the last three years.</div>
 <div class="kg"><div class="kpi red"><div class="v">$135.8M</div><div class="lb">Salaries &amp; wages FY26</div></div><div class="kpi blue"><div class="v">+77%</div><div class="lb">Since FY2015</div></div><div class="kpi amber"><div class="v">2,921</div><div class="lb">Employees reported FY26</div></div><div class="kpi green"><div class="v">2,051 → 2,921</div><div class="lb">Employees, FY23 to FY26</div></div></div>
 <div class="g g2"><div class="cd"><h3>Total salaries &amp; wages, FY2004–FY2026 ($M)</h3><p class="cs">As the city reported them to the state.</p><div class="cw"><canvas id="p1"></canvas></div></div>
@@ -215,7 +226,14 @@ th.r,td.r{text-align:right}td{padding:7px 10px;border-bottom:1px solid var(--bor
 
 <!-- HOUSING -->
 <div class="tab" id="housing">
-<a class="cd link-card" href="haverhill-market-report.html"><h3>Haverhill Housing Market Report →</h3><p class="cs">Single family, condo and multi-family sales, prices, days on market and supply, benchmarked against Essex County and Massachusetts. MLS PIN data, updated daily.</p></a>
+<div class="co red" id="hKey"><strong>Key finding:</strong> loading MLS PIN figures…</div>
+<div class="kg"><div class="kpi blue"><div class="v" id="hSF">—</div><div class="lb" id="hSFl">Single family, median sale</div></div><div class="kpi green"><div class="v" id="hCO">—</div><div class="lb" id="hCOl">Condo, median sale</div></div><div class="kpi red"><div class="v" id="hMF">—</div><div class="lb" id="hMFl">Multi-family, median sale</div></div><div class="kpi amber"><div class="v" id="hN">—</div><div class="lb" id="hNl">Homes sold</div></div></div>
+<div class="g g2"><div class="cd"><h3>Median sale price by type ($K)</h3><p class="cs">Closed sales each calendar year, Haverhill.</p><div class="cw"><canvas id="h1"></canvas></div></div>
+<div class="cd"><h3>Single family: Haverhill vs Essex County and the state ($K)</h3><p class="cs">Median closed sale price each calendar year.</p><div class="cw"><canvas id="h2"></canvas></div></div></div>
+<div class="g g2"><div class="cd"><h3>Homes sold each year, by type</h3><p class="cs">Count of closed sales, Haverhill.</p><div class="cw"><canvas id="h3"></canvas></div></div>
+<div class="cd"><h3>Days on market, single family</h3><p class="cs">Average days from listing to sale.</p><div class="cw"><canvas id="h4"></canvas></div></div></div>
+<div class="cd"><p class="src">Source: MLS PIN, closed sales per calendar year by close date (<a href="data/mls-history.json">data</a>). Single family: Residential / Single Family Residence. Condo: Residential / Condominium. Multi-family: Residential Income.</p></div>
+<div class="co amber"><strong>What this can't show:</strong> these are medians of homes that sold, so they track the typical sale, and a shift in which homes sell still moves them. Rents, assessed values and homes that never listed aren't here, and the figures are not adjusted for inflation. The current year appears once it closes.</div>
 </div>
 
 <!-- RECORDS -->
@@ -316,6 +334,27 @@ sc('c1',{type:'line',data:{labels:CY,datasets:[ln('Haverhill',[593.4,618.2,559.3
 sc('c2',{type:'line',data:{labels:CY,datasets:[ln('Haverhill',[501.2,526.5,478.0,475.5,424.9,529.7,552.3,482.6,387.8,316.4],R,3),ln('Massachusetts',[267.7,251.9,243.6,242.0,237.6,233.0,255.3,258.6,251.2,239.1],B,2.5)]},options:co(600)});
 sc('c3',{type:'line',data:{labels:CY,datasets:[ln('Haverhill',[1573.6,1456.3,1402.8,1321.7,1006.0,843.8,803.2,834.2,932.9,673.8],R,3),ln('Massachusetts',[1558.6,1440.7,1277.3,1184.9,1069.5,1009.7,1086.4,1149.7,1127.0,1037.5],B,2.5),ln('U.S.',[2469.1,2372.3,2206.7,2109.0,1955.3,1760.9,1998.0,1949.9,1766.0,1551.9],GN,2,{lc:GNT,borderDash:[5,4]})]},options:co(2600)});
 }
+if(id==='housing'){
+fetch('data/mls-history.json').then(function(r){return r.json()}).then(function(d){
+var Y=d.meta.years,c=d.cells,L=Y.map(String),last=Y[Y.length-1],first=Y[0];
+var g=function(a,t,f){return Y.map(function(y){var x=c[a+'|'+t+'|'+y];return x?x[f]:null})};
+var K=function(a){return a.map(function(v){return v==null?null:Math.round(v/1e3)})};
+var $k=function(v){return '$'+v+'K'},pc=function(a,b){return Math.round((b/a-1)*100)};
+var sf=g('haverhill','sf','median_price'),co=g('haverhill','co','median_price'),mf=g('haverhill','mf','median_price'),es=g('essex','sf','median_price');
+var n=function(t){return g('haverhill',t,'count')};
+document.getElementById('hSF').textContent=$k(Math.round(sf[sf.length-1]/1e3));document.getElementById('hSFl').textContent='Single family, median sale '+last;
+document.getElementById('hCO').textContent=$k(Math.round(co[co.length-1]/1e3));document.getElementById('hCOl').textContent='Condo, median sale '+last;
+document.getElementById('hMF').textContent=$k(Math.round(mf[mf.length-1]/1e3));document.getElementById('hMFl').textContent='Multi-family, median sale '+last;
+var tot=n('sf')[Y.length-1]+n('co')[Y.length-1]+n('mf')[Y.length-1];document.getElementById('hN').textContent=tot.toLocaleString();document.getElementById('hNl').textContent='Homes sold '+last;
+document.getElementById('hKey').innerHTML='<strong>Key finding:</strong> the median Haverhill single-family sale rose '+pc(sf[0],sf[sf.length-1])+'% from '+first+' to '+last+', to '+$k(Math.round(sf[sf.length-1]/1e3))+'. Multi-family rose '+pc(mf[0],mf[mf.length-1])+'%, to '+$k(Math.round(mf[mf.length-1]/1e3))+'. A Haverhill single family still sold for '+(100-Math.round(sf[sf.length-1]/es[es.length-1]*100))+'% less than the Essex County median.';
+var po=function(mx){return opts({min:0,max:mx,pad:150,efmt:$k,tfmt:$k,yfmt:$k})};
+sc('h1',{type:'line',data:{labels:L,datasets:[ln('Multi-family',K(mf),R,2.5),ln('Single family',K(sf),B,2.5),ln('Condo',K(co),GN,2.5,{lc:GNT})]},options:po(1000)});
+sc('h2',{type:'line',data:{labels:L,datasets:[ln('Essex County',K(es),GN,2,{lc:GNT,borderDash:[6,4]}),ln('Massachusetts',K(g('ma','sf','median_price')),B,2,{borderDash:[2,3]}),ln('Haverhill',K(sf),R,3)]},options:po(1000)});
+sc('h3',{type:'line',data:{labels:L,datasets:[ln('Single family',n('sf'),B,2.5),ln('Condo',n('co'),GN,2.5,{lc:GNT}),ln('Multi-family',n('mf'),R,2.5)]},options:opts({min:0,max:600,pad:130,efmt:function(v){return v}})});
+var dm=function(a){return a.map(function(v){return v==null?null:Math.round(v)})},dd=function(v){return v+' days'};
+sc('h4',{type:'line',data:{labels:L,datasets:[ln('Essex County',dm(g('essex','sf','avg_dom')),GN,2,{lc:GNT,borderDash:[6,4]}),ln('Massachusetts',dm(g('ma','sf','avg_dom')),B,2,{borderDash:[2,3]}),ln('Haverhill',dm(g('haverhill','sf','avg_dom')),R,3)]},options:opts({min:0,max:100,pad:150,efmt:dd,tfmt:dd})});
+}).catch(function(){document.getElementById('hKey').innerHTML='<strong>Housing data failed to load.</strong> Reload the page.'});
+}
 if(id==='payroll'){
 var PF=[];for(var y=2004;y<=2026;y++)PF.push('FY'+String(y).slice(2));
 sc('p1',{type:'line',data:{labels:PF,datasets:[ln('Salaries',M([68044403,63060027,64649310,64636815,68968112,70338327,69798063,66431369,71752354,74280347,75565397,76694540,77676782,80043273,84384965,89464568,91155179,95764073,105898687,115388392,120395687,129136614,135848609]),R,3)]},options:opts({min:0,max:160,pad:120,xt:9,efmt:function(v){return '$'+v+'M'},yfmt:function(v){return '$'+v+'M'},tfmt:function(v){return '$'+v+'M'}})});
@@ -323,7 +362,7 @@ sc('p2',{type:'line',data:{labels:PF,datasets:[ln('Employees',[1200,1200,1113,12
 }
 }
 var h=location.hash.slice(1),hb=document.querySelector('nav button[onclick*="\''+h+'\'"]');
-if(h&&document.getElementById(h)&&hb){showTab(h,hb)}else{I['water']=1;init('water');}
+if(h&&document.getElementById(h)&&hb){showTab(h,hb)}else{I['payroll']=1;init('payroll');}
 </script>
 </body>
 </html>
