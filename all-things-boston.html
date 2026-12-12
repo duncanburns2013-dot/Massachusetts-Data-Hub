@@ -762,11 +762,19 @@ tr:hover{background:rgba(15,41,66,.02)}.tg{background:rgba(15,41,66,.06);font-we
 <script>
 Chart.defaults.font.family="'DM Sans',sans-serif";Chart.defaults.font.size=11;Chart.defaults.plugins.legend.labels.boxWidth=12;Chart.defaults.plugins.legend.labels.padding=14;
 var G='rgba(0,0,0,.06)',I={};
-var C={r:'#A81733',g:'#2A6B44',b:'#14558F',am:'#b8860b',p:'#7e22ce',cy:'#0e7490',o:'#c2410c',pk:'#be185d',sl:'#64748b',li:'#65a30d',te:'#0d9488',ind:'#4f46e5',ro:'#be123c',sk:'#0284c7',rA:'rgba(192,57,43,.12)',gA:'rgba(26,122,76,.12)',bA:'rgba(26,68,128,.12)',amA:'rgba(184,134,11,.12)'};
-var nv='#14558F',gd='#B07C20';
+// 2026-12-11: three hub primaries only (assets/hub-palette.js). The old keys
+// (amber, purple, cyan, orange, pink, slate, lime, teal, indigo, rose, sky) keep
+// their names so every chart still resolves, but each now points at a primary or
+// a lighter step of one, so charts that need more than three series read as
+// "same family, lighter" instead of eleven unrelated hues. Legends stay on.
+var T=function(c,a){return c==='b'?'rgba(20,85,143,'+a+')':c==='r'?'rgba(168,23,51,'+a+')':'rgba(56,133,87,'+a+')'};
+var C={r:'#A81733',g:'#388557',b:'#14558F',
+ am:T('b',.55),p:T('r',.55),cy:T('g',.55),o:T('b',.3),pk:T('r',.3),sl:T('b',.4),li:T('g',.3),te:T('g',.75),ind:T('b',.75),ro:T('r',.75),sk:T('b',.75),
+ rA:T('r',.12),gA:T('g',.12),bA:T('b',.12),amA:T('b',.12)};
+var nv='#14558F',gd='#388557';
 // Education merge: education-boston.html's own series palette + option helpers,
 // namespaced so its charts keep the exact colours they were authored with.
-var EC={r:'#A81733',o:'#e07a1f',b:'#14558F',g:'#2A6B44',p:'#46527A',c:'#0e7490',y:'#B07C20',pk:'#be185d',w:'#8A9391'};
+var EC={r:'#A81733',o:T('r',.55),b:'#14558F',g:'#388557',p:T('b',.55),c:T('g',.55),y:T('b',.4),pk:T('r',.3),w:T('b',.3)};
 var EGC='#CDD3D1';
 function bOpts(yMax,pct){return{responsive:true,maintainAspectRatio:false,scales:{y:{max:yMax,ticks:pct?{callback:function(v){return v+'%'}}:{},grid:{color:EGC}},x:{grid:{display:false}}}}}
 function hOpts(xMin,xMax,pct){return{indexAxis:'y',responsive:true,maintainAspectRatio:false,scales:{x:{min:xMin,max:xMax,ticks:pct?{callback:function(v){return v+'%'}}:{},grid:{color:EGC}},y:{grid:{display:false}}},plugins:{legend:{display:false}}}}
@@ -809,7 +817,7 @@ if(id==='dei'){
 sc('d1',{type:'bar',data:{labels:Y,datasets:[
 {label:'Office of Equity',data:[0,0,0,3290,881,2415,3212],backgroundColor:C.g},
 {label:'Office of Workforce Dev',data:[0,0,0,0,0,0,6496],backgroundColor:C.li},
-{label:'Office of Eco Opp & Inclusion',data:[0,0,0,0,0,0,6481],backgroundColor:'#a3e635'},
+{label:'Office of Eco Opp & Inclusion',data:[0,0,0,0,0,0,6481],backgroundColor:T('r',.75)},
 {label:'Language & Community Access',data:[0,0,0,717,1748,2178,2160],backgroundColor:C.b},
 {label:'Participatory Budgeting',data:[0,0,0,0,2000,1951,2130],backgroundColor:C.p},
 {label:'Black Male Advancement',data:[0,0,0,0,1397,1763,1900],backgroundColor:C.am},
@@ -820,12 +828,12 @@ sc('d1',{type:'bar',data:{labels:Y,datasets:[
 {label:'LGBTQ+ Advancement',data:[0,0,0,0,477,721,745],backgroundColor:C.pk},
 {label:'Fair Housing / Civil Rights',data:[291,227,192,501,405,391,671],backgroundColor:C.sl},
 {label:"Women's Commission",data:[257,340,466,749,355,527,639],backgroundColor:C.ind},
-{label:'Office of Diversity',data:[0,0,0,254,0,0,0],backgroundColor:'#78716c'}
+{label:'Office of Diversity',data:[0,0,0,254,0,0,0],backgroundColor:T('g',.75)}
 ]},options:{responsive:1,maintainAspectRatio:0,plugins:{legend:{position:'top',labels:{boxWidth:10,padding:6,font:{size:9}}}},scales:{x:{stacked:1,grid:{display:0}},y:{stacked:1,ticks:{callback:dlr},grid:{color:G}}}}});
-sc('d2',{type:'doughnut',data:{labels:['Workforce Dev','Eco Opp & Inclusion','Office of Equity','Language Access','Participatory Budget','Black Male Adv','Supplier Diversity','Food Justice','Police Acct [sic]','LGBTQ+','Fair Housing','Women\'s Comm'],datasets:[{data:[6496,6481,3212,2160,2130,1900,1563,1327,1151,745,671,639],backgroundColor:[C.li,'#a3e635',C.g,C.b,C.p,C.am,C.te,C.cy,C.ro,C.pk,C.sl,C.ind]}]},options:{responsive:1,maintainAspectRatio:0,cutout:'45%',plugins:{legend:{position:'right',labels:{boxWidth:9,font:{size:9}}}}}});
+sc('d2',{type:'doughnut',data:{labels:['Workforce Dev','Eco Opp & Inclusion','Office of Equity','Language Access','Participatory Budget','Black Male Adv','Supplier Diversity','Food Justice','Police Acct [sic]','LGBTQ+','Fair Housing','Women\'s Comm'],datasets:[{data:[6496,6481,3212,2160,2130,1900,1563,1327,1151,745,671,639],backgroundColor:[C.li,T('r',.75),C.g,C.b,C.p,C.am,C.te,C.cy,C.ro,C.pk,C.sl,C.ind]}]},options:{responsive:1,maintainAspectRatio:0,cutout:'45%',plugins:{legend:{position:'right',labels:{boxWidth:9,font:{size:9}}}}}});
 sc('d3',{type:'line',data:{labels:['FY22','FY23','FY24','FY25'],datasets:[
 {label:'Workforce Dev',data:[0,0,0,6496],borderColor:C.li,borderWidth:2.5,pointRadius:4,tension:.3},
-{label:'Eco Opp & Inclusion',data:[0,0,0,6481],borderColor:'#a3e635',borderWidth:2.5,pointRadius:4,tension:.3},
+{label:'Eco Opp & Inclusion',data:[0,0,0,6481],borderColor:T('r',.75),borderWidth:2.5,pointRadius:4,tension:.3},
 {label:'Office of Equity',data:[3290,881,2415,3212],borderColor:C.g,borderWidth:2.5,pointRadius:4,tension:.3},
 {label:'Language Access',data:[717,1748,2178,2160],borderColor:C.b,borderWidth:2.5,pointRadius:4,tension:.3},
 {label:'Part. Budgeting',data:[0,2000,1951,2130],borderColor:C.p,borderWidth:2.5,pointRadius:4,tension:.3}

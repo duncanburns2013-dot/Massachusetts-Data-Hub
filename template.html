@@ -43,18 +43,20 @@
   --text-muted: #64748b;
   --text-hero: #ffffff;
   --border: #e2e8f0;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
+  --accent: #14558F;
+  --accent-hover: #104472;
   
-  /* Chart Colors — vivid, high contrast */
-  --c-red: #ef4444;
-  --c-blue: #3b82f6;
-  --c-green: #22c55e;
-  --c-purple: #8b5cf6;
-  --c-yellow: #eab308;
-  --c-orange: #f97316;
-  --c-cyan: #06b6d4;
-  --c-pink: #ec4899;
+  /* Chart colours: the three official MA colours only (see assets/hub-palette.js,
+     PLAYBOOK.md s.7). The old generic web palette here was copied into every page
+     built from this template. Extra names kept so old class names still resolve. */
+  --c-red: #A81733;      /* cranberry mark */
+  --c-blue: #14558F;     /* Bay Blue */
+  --c-green: #388557;    /* Berkshire Green */
+  --c-purple: #14558F;
+  --c-yellow: #680A1D;
+  --c-orange: #A81733;
+  --c-cyan: #14558F;
+  --c-pink: #A81733;
   
   /* Spacing */
   --section-pad: 32px 24px;
@@ -502,20 +504,19 @@ function pF(n, decimals) {
 }
 
 // ---------- Chart Color Constants ----------
+// Three series colours, from assets/hub-palette.js. A fourth series is a sign
+// to facet into small multiples, not to add a hue. Red and green sit in the
+// validator's 6-8 CVD band: label each line at its end when both appear.
 const C = {
-  red:    '#ef4444',
-  blue:   '#3b82f6',
-  green:  '#22c55e',
-  purple: '#8b5cf6',
-  yellow: '#eab308',
-  orange: '#f97316',
-  cyan:   '#06b6d4',
-  pink:   '#ec4899',
-  slate:  '#64748b',
+  blue:   '#14558F',   // Bay Blue: the state, the comparison
+  red:    '#A81733',   // cranberry mark: the subject, the money
+  green:  '#388557',   // Berkshire Green: the third series
+  purple: '#14558F',   // legacy name -> Bay Blue
+  slate:  '#5A6467',   // axes and muted text only, never a data series
   // Semi-transparent versions for fills
-  redA:   'rgba(239,68,68,0.15)',
-  blueA:  'rgba(59,130,246,0.15)',
-  greenA: 'rgba(34,197,94,0.15)',
+  redA:   'rgba(168,23,51,0.15)',
+  blueA:  'rgba(20,85,143,0.15)',
+  greenA: 'rgba(56,133,87,0.15)',
 };
 
 // Grid line color

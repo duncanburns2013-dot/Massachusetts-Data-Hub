@@ -921,7 +921,8 @@ function switchTab(id,btn){
   btn.classList.add('active');
   initCharts(id);
 }
-const C={red:'#A81733',red2:'rgba(168,23,51,0.15)',green:'#2A6B44',green2:'rgba(42,107,68,0.12)',blue:'#14558F',blue2:'rgba(20,85,143,0.12)',amber:'#B07C20',amber2:'rgba(176,124,32,0.12)',navy:'#14558F',gold:'#B07C20',muted:'#5A6467',bg:'#E9EBEA'};
+// 2026-12-11: hub primaries plus 55% tints (assets/hub-palette.js). amber pairs with red and green, so it is Bay Blue; doughnuts that also carry blue use the tints t1-t3.
+const C={red:'#A81733',red2:'rgba(168,23,51,0.15)',green:'#388557',green2:'rgba(56,133,87,0.12)',blue:'#14558F',blue2:'rgba(20,85,143,0.12)',amber:'#14558F',amber2:'rgba(20,85,143,0.12)',navy:'#14558F',gold:'#14558F',t1:'#7EA2C1',t2:'#CF7F8F',t3:'#92BCA3',muted:'#5A6467',bg:'#E9EBEA'};
 const YEARS = ['2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
 // Fuel series are annual averages of EIA's own weekly retail workbooks, written
 // by update-fuel-prices.py. They were hand-typed until 2026-08 and every one of
@@ -1309,7 +1310,7 @@ function initCharts(tab){
     // the Renewable Energy Charge "RPS compliance" (it is a 0.05c statutory MassCEC
     // charge; RPS sits inside supply).
     const rb=r1Bill();
-    safeChart('chartBillBreak',{type:'doughnut',data:{labels:rb.parts.map(p=>p.label+' ('+p.pct.toFixed(1)+'%)'),datasets:[{data:rb.parts.map(p=>+p.usd.toFixed(2)),backgroundColor:[C.blue,C.navy,C.red,C.amber,'#46527A','#3E4A4D'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:9},boxWidth:10}}}}});
+    safeChart('chartBillBreak',{type:'doughnut',data:{labels:rb.parts.map(p=>p.label+' ('+p.pct.toFixed(1)+'%)'),datasets:[{data:rb.parts.map(p=>+p.usd.toFixed(2)),backgroundColor:[C.blue,C.t1,C.red,C.t2,'#92BCA3','rgba(20,85,143,.3)'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:9},boxWidth:10}}}}});
     safeChart('chartGapTime',{type:'line',data:{labels:YEARS,datasets:[{label:'MA (¢/kWh)',data:ELEC_MA,borderColor:C.red,backgroundColor:'rgba(168,23,51,0.08)',fill:true,tension:0.4,borderWidth:2.5,pointRadius:3},{label:'US Avg (¢/kWh)',data:ELEC_US,borderColor:C.green,borderWidth:2,tension:0.4,pointRadius:3}]},options:{...tinyOpts(),plugins:{legend:{display:true,labels:{font:{size:9}}}}}});
   }
   if(tab==='legislation'){
@@ -1324,12 +1325,12 @@ function initCharts(tab){
   }
   if(tab==='mandates'){
     safeChart('chartRGGI',{type:'bar',data:{labels:['2008','2009','2010','2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025','2026*'],datasets:[{data:[28.2,50.9,44.1,27.2,28.5,74.0,63.6,74.3,45.7,34.4,41.9,46.3,55.5,97.5,126.1,128.5,195.5,200.4,261.6],backgroundColor:C.red,borderRadius:3}]},options:{...tinyOpts(),plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'$'+c.parsed.y+'M'}}}}});
-    safeChart('chartRGGISpend',{type:'doughnut',data:{labels:['Energy Efficiency','Direct Bill Assistance','Beneficial Electrification','Clean & Renewable Energy','GHG Abatement','Admin + RGGI Inc.'],datasets:[{data:[46,23,16,6,4,4],backgroundColor:[C.navy,C.green,C.blue,C.amber,C.red,C.muted],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:9},boxWidth:10}}}}});
+    safeChart('chartRGGISpend',{type:'doughnut',data:{labels:['Energy Efficiency','Direct Bill Assistance','Beneficial Electrification','Clean & Renewable Energy','GHG Abatement','Admin + RGGI Inc.'],datasets:[{data:[46,23,16,6,4,4],backgroundColor:[C.t1,C.green,C.blue,C.t2,C.red,C.t3],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:9},boxWidth:10}}}}});
   }
   if(tab==='money'){ /* no charts to init */ }
   if(tab==='legislation'){
     safeChart('cS3143pie',{type:'doughnut',data:{labels:['Verified / Documented ($2.1B)','Plausible / Partial ($4.5B-$4.8B)','Speculative ($8.3B)'],datasets:[{data:[2110,4521,8313],backgroundColor:[C.green,C.amber,C.red],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:9},boxWidth:10}},tooltip:{callbacks:{label:c=>'$'+c.parsed.toLocaleString()+'M over 10 yrs'}}}}});
-    safeChart('cS3143cats',{type:'bar',data:{labels:['Securitization','Distrib. Planning','Basic Service Probe','GSEP Gas Reform','Seasonal Procure.','Reconciling Chgs','Competitive Suppliers','RNG','DOER Procure.','Third-Party Grid','Geothermal','Net Metering','RPS Rollback','On-Bill Financing','SMART RECs'],datasets:[{label:'$M claimed',data:[7100,1700,1000,1460,780,750,650,230,420,130,130,75,213,540,26],backgroundColor:[C.red,C.amber,C.red,C.green,C.amber,C.amber,C.green,C.amber,C.amber,C.amber,C.amber,C.amber,C.red,C.amber,C.amber],borderRadius:3}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'$'+c.parsed.x.toLocaleString()+'M'}}},scales:{x:{ticks:{font:{size:8},color:C.muted,callback:v=>'$'+v.toLocaleString()+'M'},grid:{color:'rgba(0,0,0,0.04)'}},y:{ticks:{font:{size:8},color:C.muted},grid:{display:false}}}}});
+    safeChart('cS3143cats',{type:'bar',data:{labels:['Securitization','Distrib. Planning','Basic Service Probe','GSEP Gas Reform','Seasonal Procure.','Reconciling Chgs','Competitive Suppliers','RNG','DOER Procure.','Third-Party Grid','Geothermal','Net Metering','RPS Rollback','On-Bill Financing','SMART RECs'],datasets:[{label:'$M claimed',data:[7100,1700,1000,1460,780,750,650,230,420,130,130,75,213,540,26],backgroundColor:[C.red,C.amber,C.red,C.green,C.amber,C.amber,C.green,C.amber,C.amber,C.amber,C.amber,C.amber,C.red,C.amber,C.amber],borderRadius:3}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'$'+c.parsed.x.toLocaleString()+'M'}}},scales:{x:{ticks:{font:{size:8},color:C.t3,callback:v=>'$'+v.toLocaleString()+'M'},grid:{color:'rgba(0,0,0,0.04)'}},y:{ticks:{font:{size:8},color:C.t3},grid:{display:false}}}}});
     safeChart('cS3143hh',{type:'bar',data:{labels:['Current Overpayment vs US','Senate Claim Per HH/yr','Realistic Relief','Gap Still Remaining'],datasets:[{data:[OVERPAY,528,RELIEF_HH,OVERPAY-RELIEF_HH],backgroundColor:[C.red,C.blue,C.green,C.red],borderRadius:5}]},options:{...tinyOpts(),plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'$'+c.parsed.y+'/yr per household'}}}}});
     safeChart('cS3143gaps',{type:'bar',data:{labels:['RGGI (2025)','RPS & clean peak (2023)','Mass Save growth 2025→27'],datasets:[{data:[200.4,806.3,170.1],backgroundColor:C.red,borderRadius:4}]},options:{...tinyOpts(),plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'$'+c.parsed.y+'M/yr'}}}}});
   }
@@ -1363,7 +1364,7 @@ function initCharts(tab){
     // Same defect as c1a: the mandate-premium bar was frozen at $922 while every
     // "$765/yr mandate premium" caption on this tab had moved on.
     safeChart('chartBCCEvMandate',{type:'bar',data:{labels:['BCCE Supply Savings','Mandate Premium Untouched'],datasets:[{data:[BCCE_SAVINGS,OVERPAY],backgroundColor:[C.green,C.red],borderRadius:4}]},options:{...tinyOpts(),plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'$'+c.parsed.y+'/yr'}}}}});
-    safeChart('chartBostonEmissions',{type:'doughnut',data:{labels:['Commercial, industrial & large residential','Small residential','Transportation','Other (fugitive gas, waste)'],datasets:[{data:[50,17,31,2],backgroundColor:[C.red,C.amber,C.blue,C.muted],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:9},boxWidth:10}}}}});
+    safeChart('chartBostonEmissions',{type:'doughnut',data:{labels:['Commercial, industrial & large residential','Small residential','Transportation','Other (fugitive gas, waste)'],datasets:[{data:[50,17,31,2],backgroundColor:[C.red,C.t2,C.blue,C.t3],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:9},boxWidth:10}}}}});
     safeChart('chartMandateStack',{type:'bar',data:{labels:['RPS & clean peak','Efficiency charge','Net metering surcharge','SMART solar','RGGI','BCCE savings'],datasets:[{data:[POLICY.rps,POLICY.ee,POLICY.nmrs,POLICY.smart,POLICY.rggi,-BCCE_SAVINGS].map(Math.round),backgroundColor:(ctx)=>ctx.parsed.y>0?C.red:C.green,borderRadius:3}]},options:{...tinyOpts(),plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>(c.parsed.y>0?'Cost: ':'Savings: ')+'$'+Math.abs(c.parsed.y)+'/yr HH'}}}}});
   }
 }
@@ -1374,7 +1375,7 @@ function buildGauge(){
   gc.innerHTML='';
   // Record label follows GAS_RECORD, which is Massachusetts' own weekly high --
   // it read "All-Time US Record" while carrying the MA figure.
-  const prices=[{label:'MA Gas Today',val:MA_GAS_TODAY,color:'#7fd8a6'},{label:'All-Time MA Record ('+GAS_RECORD_WHEN+')',val:GAS_RECORD,color:'#D9B441'},{label:'Required to Match MA Mandate Premium',val:REQUIRED_PRICE,color:'#fca5a5'}];
+  const prices=[{label:'MA Gas Today',val:MA_GAS_TODAY,color:'#8FE3B4'},{label:'All-Time MA Record ('+GAS_RECORD_WHEN+')',val:GAS_RECORD,color:'#EFC66B'},{label:'Required to Match MA Mandate Premium',val:REQUIRED_PRICE,color:'#FFC2CC'}];
   const maxV=MAX_SCALE;
   prices.forEach(p=>{
     const pct=(p.val/maxV)*100;

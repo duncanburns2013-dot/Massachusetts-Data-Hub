@@ -965,7 +965,10 @@ function switchTab(tabId, btn) {
 }
 
 // Chart palette
-var R='#A81733', G='#2A6B44', B='#14558F', Y='#B07C20', P='#46527A';
+// 2026-12-11: hub primaries only (assets/hub-palette.js). Y pairs with B
+// (native vs foreign-born, women vs men 25-54), so it is green; P sits beside
+// R and G (men, white men), so it is blue.
+var R='#A81733', G='#388557', B='#14558F', Y='#388557', P='#14558F';
 Chart.defaults.color='#5A6467';
 Chart.defaults.borderColor='#CDD3D1';
 Chart.defaults.font.family="'DM Sans',system-ui,sans-serif";
@@ -1632,8 +1635,8 @@ function initCharts(tab){
       sc('c-jobs',{type:'bar',data:{
         labels:jobsLab.concat([mom6Lab]),
         datasets:[{data:jobsData.concat([mom6]),
-          backgroundColor:function(ctx){return ctx.raw<0?R+'cc':(ctx.raw<5000?Y+'cc':G+'cc')},
-          borderColor:function(ctx){return ctx.raw<0?R:(ctx.raw<5000?Y:G)},
+          backgroundColor:function(ctx){return ctx.raw<0?R+'cc':(ctx.raw<5000?B+'cc':G+'cc')},
+          borderColor:function(ctx){return ctx.raw<0?R:(ctx.raw<5000?B:G)},
           borderWidth:1.5,borderRadius:6}]},
         options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return(c.raw>0?'+':'')+c.raw.toLocaleString()+' jobs'}}}},scales:{y:{ticks:{callback:function(v){return(v/1000)+'K'}},grid:{color:'rgba(0,0,0,0.04)'}},x:{grid:{display:false}}}}});
       break;

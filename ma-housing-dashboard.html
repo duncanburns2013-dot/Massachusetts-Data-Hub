@@ -42,9 +42,9 @@
             --accent: #c8a44e;
             --accent-bright: #e4be5a;
             --accent-dim: #a08338;
-            --signal-red: #B01A36;
-            --signal-green: #2E8B57;
-            --signal-blue: #2d6bc4;
+            --signal-red: #A81733;
+            --signal-green: #2A6B44;   /* text green; Berkshire #388557 fails as text */
+            --signal-blue: #14558F;
             --signal-amber: #c08c20;
             --card-bg: #ffffff;
         }
@@ -409,7 +409,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
     .afford-stat-label { font-size:0.6875rem; text-transform:uppercase; letter-spacing:0.1em; color:#5A6467; font-weight:600; margin-bottom:6px; }
     .afford-stat-val { font-family:'DM Serif Display',Georgia,serif; font-size:1.65rem; color:#14558F; line-height:1.1; }
     .afford-stat-sub { font-size:0.78rem; color:#5A6467; margin-top:4px; }
-    .afford-stat .gap-up { color:#B01A36; } .afford-stat .gap-dn { color:#2E8B57; }
+    .afford-stat .gap-up { color:#A81733; } .afford-stat .gap-dn { color:#2A6B44; }
     </style>
 <!-- shared theme: redefines the tokens above; see assets/hub-theme.css -->
 <link rel="stylesheet" href="https://use.typekit.net/irk1bar.css">
@@ -795,9 +795,12 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
     // The old set failed two checks: the green read grey (chroma 0.092) and
     // green vs red was deltaE 3.8 for deuteranopes - the same colour to them.
     const K = window.HubCharts;
+    // 2026-12-11: three primaries. 'gold' pairs with Massachusetts (blue), so it
+    // takes the cranberry mark; 'amber' pairs with Boston (red) and Essex (green),
+    // so it takes Bay Blue. Newburyport shares Boston's hue and is dashed.
     const C = { ma:K.ENTITY.ma, boston:K.ENTITY.boston, essex:K.ENTITY.essex, nbpt:K.ENTITY.nbpt,
-                gold:K.HUB.harborGold, navy:K.HUB.bayBlue, red:K.HUB.cranberry, amber:K.HUB.harborGold,
-                purple:K.HUB.plum, teal:K.HUB.berkshireGreen, orange:K.HUB.harborGold };
+                gold:K.HUB.cranberry, navy:K.HUB.bayBlue, red:K.HUB.cranberry, amber:K.HUB.bayBlue,
+                purple:K.HUB.bayBlue, teal:K.HUB.berkshireGreen, orange:K.HUB.cranberry };
     
     const baseOpts = K.baseOpts;
     
@@ -824,7 +827,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
             { name: 'Newburyport', data: d.nbpt.price.slice(-5) }
         ],
         colors: [C.ma, C.boston, C.essex, C.nbpt],
-        stroke: { curve: 'smooth', width: 3 },
+        stroke: { curve: 'smooth', width: 3, dashArray: [0, 0, 0, K.DASH.nbpt] },
         markers: { size: 0, strokeWidth: 2, strokeColors: '#fff', hover: { size: 8, sizeOffset: 3 } },
         xaxis: { categories: ['2022','2023','2024','2025','2026'], axisBorder: { show: false }, axisTicks: { show: false }, labels: { rotate: 0 } },
         yaxis: { labels: { formatter: fmtMoney } },
@@ -997,7 +1000,9 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
     const gnPrev = k => { const a = townTrends[k]; return a[a.length-2]; };
     const gnPrices = gnTowns.map(t => gnLast(t.key));
     const gnNames = gnTowns.map(t => t.name);
-    const gnColors = ["#C98A1E", "#6b5ce7", "#14558F", "#2E8B57", "#d46a2e", "#14b8a6"];
+    // Towns are named on the axis, so hue carries no identity here: Newburyport
+    // (the subject) in the cranberry mark, its neighbours in Bay Blue.
+    const gnColors = ["#A81733", "#14558F", "#14558F", "#14558F", "#14558F", "#14558F"];
     new ApexCharts(document.querySelector('#gnbpt-chart'), {
         ...baseOpts, chart: { ...baseOpts.chart, type: 'bar', height: 340 },
         series: [{ name: 'Avg Sale Price', data: gnPrices }],
@@ -1017,7 +1022,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
     new ApexCharts(document.querySelector('#gnbpt-yoy-chart'), {
         ...baseOpts, chart: { ...baseOpts.chart, type: 'bar', height: 340 },
         series: [{ name: 'YoY %', data: gnYoy }],
-        plotOptions: { bar: { horizontal: true, borderRadius: 6, borderRadiusApplication: 'end', barHeight: '60%', colors: { ranges: [{ from: -100, to: 0, color: '#2E8B57' }, { from: 0, to: 100, color: '#B01A36' }] }, dataLabels: { position: 'top' } } },
+        plotOptions: { bar: { horizontal: true, borderRadius: 6, borderRadiusApplication: 'end', barHeight: '60%', colors: { ranges: [{ from: -100, to: 0, color: '#388557' }, { from: 0, to: 100, color: '#A81733' }] }, dataLabels: { position: 'top' } } },
         fill: { type: 'gradient', gradient: { shade:'light', type:'horizontal', opacityFrom: 1, opacityTo: 0.75, stops:[0,100] } },
         dataLabels: { enabled: true, formatter: v => (v>0?'+':'') + v.toFixed(0) + '%', offsetX: 28, style: { colors: ['#14558F'], fontWeight: 700, fontSize: '12px' } },
         legend: { show: false },
@@ -1129,7 +1134,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
         plotOptions: { bar: {
             horizontal: true, borderRadius: 8, barHeight: '60%', distributed: true,
             colors: { backgroundBarColors: ['#f3efe8'], backgroundBarOpacity: 1, backgroundBarRadius: 8,
-                ranges: [{ from: 0, to: 1.2, color: '#2E8B57' }, { from: 1.2, to: 2, color: '#C98A1E' }, { from: 2, to: 10, color: '#B01A36' }] }
+                ranges: [{ from: 0, to: 1.2, color: '#388557' }, { from: 1.2, to: 2, color: '#14558F' }, { from: 2, to: 10, color: '#A81733' }] }
         } },
         fill: { type: 'gradient', gradient: { shade:'light', type:'horizontal', shadeIntensity:0.4, opacityFrom:1, opacityTo:0.7, stops:[0,100] } },
         dataLabels: { enabled: true, formatter: v => v.toFixed(2) + '× median', offsetX: 50, style: { colors: ['#14558F'], fontWeight: 700, fontSize: '13px' } },
@@ -1196,7 +1201,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
         for (const m of PT_METRICS) sf[m] = d[g][m].slice(-years5.length);
         pt[g] = { sf: sf, co: dpt[g].co, mf: dpt[g].mf };
     }
-    const ptColors = { ma: '#14558F', boston: '#B01A36', essex: '#2E8B57', nbpt: '#C98A1E' };
+    const ptColors = { ma: C.ma, boston: C.boston, essex: C.essex, nbpt: C.nbpt };
     const ptLabels = { ma: 'Massachusetts', boston: 'Boston', essex: 'Essex County', nbpt: 'Newburyport' };
     let currentPT = 'sf';
     let ptCharts = {};
@@ -1207,12 +1212,13 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
         const geos = ['ma','boston','essex','nbpt'];
         const mkSeries = field => geos.map(g => ({ name: ptLabels[g], data: pt[g][currentPT][field] }));
         const colors = geos.map(g => ptColors[g]);
-        
+        const dashes = geos.map(g => K.DASH[g] || 0);   // Newburyport shares Boston's hue
+
         ptCharts.price = new ApexCharts(document.querySelector('#pt-price-chart'), {
             // Four stacked translucent fills, same mud as #price-chart. Lines only.
             ...baseOpts, chart: { ...baseOpts.chart, type: 'line', height: 340 },
             series: mkSeries('price'), colors,
-            stroke: { curve: 'smooth', width: 3 },
+            stroke: { curve: 'smooth', width: 3, dashArray: dashes },
             markers: { size: 0, hover: { size: 8 } },
             xaxis: { categories: years5.map(String), axisBorder: { show: false }, axisTicks: { show: false } },
             yaxis: { labels: { formatter: fmtMoney } },
@@ -1233,7 +1239,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
             ...baseOpts, chart: { ...baseOpts.chart, type: 'line', height: 340 },
             series: mkSeries('units').map(s => ({ name: s.name, data: K.indexTo100(s.data) })),
             colors,
-            stroke: { curve: 'smooth', width: 3 },
+            stroke: { curve: 'smooth', width: 3, dashArray: dashes },
             markers: { size: 5, hover: { size: 8 }, strokeColors: '#fff', strokeWidth: 2 },
             xaxis: { categories: years5.map(String), axisBorder: { show: false }, axisTicks: { show: false } },
             yaxis: { labels: { formatter: v => Math.round(v) },
@@ -1245,7 +1251,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
         ptCharts.dom = new ApexCharts(document.querySelector('#pt-dom-chart'), {
             ...baseOpts, chart: { ...baseOpts.chart, type: 'line', height: 340 },
             series: mkSeries('dom'), colors,
-            stroke: { curve: 'smooth', width: 4 },
+            stroke: { curve: 'smooth', width: 4, dashArray: dashes },
             markers: { size: 6, hover: { size: 9 }, strokeColors: '#fff', strokeWidth: 2 },
             xaxis: { categories: years5.map(String), axisBorder: { show: false }, axisTicks: { show: false } },
             yaxis: { labels: { formatter: fmtDom } },

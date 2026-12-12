@@ -44,14 +44,18 @@
     // Validated 2026-11-07 with the dataviz script in this order:
     //   worst adjacent pair green<->gold dE 8.3 protan / 19.9 normal; plum
     //   clears both neighbours by a wider margin (tritan 16.4).
-    var CATEGORICAL = ['#14558F', '#B01A36', '#C98A1E', '#2E8B57', '#7A4E8F'];
+    // 2026-12-11: cut to the three official MA colours (assets/hub-palette.js).
+    // Gold and plum were off the hub palette and #2E8B57 was not Berkshire Green.
+    // Validated "#14558F,#A81733,#388557": all checks PASS except CVD red/green
+    // deltaE 7.6 (deutan), legal only with secondary encoding. So a fourth or
+    // fifth series reuses a hue with a DASH (see DASH below), never a new hue,
+    // and every multi-series chart keeps its legend.
+    var CATEGORICAL = ['#14558F', '#A81733', '#388557'];
 
     var HUB = {
         bayBlue:        '#14558F',   // slot 1
-        cranberry:      '#B01A36',   // slot 2  (chart weight; brand #680A1D is text only)
-        harborGold:     '#C98A1E',   // slot 3  (see obligation 1 above)
-        berkshireGreen: '#2E8B57',   // slot 4
-        plum:           '#7A4E8F',   // slot 5
+        cranberry:      '#A81733',   // slot 2  (chart mark; brand #680A1D is text only)
+        berkshireGreen: '#388557',   // slot 3
         ink:            '#0f2942',
         muted:          '#5A6467',
         grid:           '#CDD3D1',
@@ -82,14 +86,18 @@
         ma:          HUB.bayBlue,
         boston:      HUB.cranberry,
         essex:       HUB.berkshireGreen,
-        nbpt:        HUB.harborGold,
+        nbpt:        HUB.cranberry,      // dashed: shares Boston's hue
         haverhill:   HUB.cranberry,
         nh:          HUB.bayBlue,
         portsmouth:  HUB.cranberry,
-        salem:       HUB.harborGold,
+        salem:       HUB.bayBlue,        // dashed: shares NH Statewide's hue
         derry:       HUB.berkshireGreen,
-        windham:     HUB.plum
+        windham:     HUB.cranberry       // dashed: shares Portsmouth's hue
     };
+
+    // Entities that share a hue with another on the same chart carry a dash.
+    // ApexCharts: stroke.dashArray takes one value per series, 0 = solid.
+    var DASH = { nbpt: 6, salem: 6, windham: 6 };
 
     var baseOpts = {
         chart: {
@@ -170,6 +178,7 @@
         HUB: HUB,
         CATEGORICAL: CATEGORICAL,
         ENTITY: ENTITY,
+        DASH: DASH,
         baseOpts: baseOpts,
         indexTo100: indexTo100,
         indexedTooltip: indexedTooltip,

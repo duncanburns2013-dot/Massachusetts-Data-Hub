@@ -213,12 +213,15 @@ const DATA_URL = window.NH_DATA_URL || "data/nh-figures.json";
 // dashboard and the Haverhill report stay one instrument. The old GOLD
 // #C98A1E failed the dataviz contrast/CVD checks alongside the green.
 const K=window.HubCharts;
-const NAVY=K.HUB.bayBlue, GOLD=K.HUB.harborGold, CRANBERRY=K.HUB.cranberry, GREEN=K.HUB.berkshireGreen;
+const NAVY=K.HUB.bayBlue, CRANBERRY=K.HUB.cranberry, GREEN=K.HUB.berkshireGreen;
 // Colour follows the entity, so a market keeps its hue across every chart here.
-const MCOLOR={statewide:K.HUB.bayBlue, portsmouth:K.HUB.cranberry, salem:K.HUB.harborGold,
-              derry:K.HUB.berkshireGreen, windham:K.HUB.plum};
-const COLORS={ 'NH Statewide':K.HUB.bayBlue,'Portsmouth':K.HUB.cranberry,'Salem':K.HUB.harborGold,
-               'Derry':K.HUB.berkshireGreen,'Windham':K.HUB.plum };
+// 2026-12-11: three primaries only. Five markets on three hues means Salem and
+// Windham reuse a hue and are told apart by a dash (K.DASH) and the legend.
+const MCOLOR={statewide:K.ENTITY.nh, portsmouth:K.ENTITY.portsmouth, salem:K.ENTITY.salem,
+              derry:K.ENTITY.derry, windham:K.ENTITY.windham};
+const COLORS={ 'NH Statewide':K.ENTITY.nh,'Portsmouth':K.ENTITY.portsmouth,'Salem':K.ENTITY.salem,
+               'Derry':K.ENTITY.derry,'Windham':K.ENTITY.windham };
+const DASHES={ 'Salem':K.DASH.salem,'Windham':K.DASH.windham };
 const MARKETS=[
   {key:'NH Statewide',id:'statewide',label:'NH Statewide'},
   {key:'Portsmouth',id:'portsmouth',label:'Portsmouth'},
@@ -259,7 +262,7 @@ function areaChart(el,cats,series){
     chart:{...baseOpts.chart,type:filled?'area':'line',height:320},
     series:series,
     colors:series.map(s=>s.color||NAVY),
-    stroke:{curve:'smooth',width:3},
+    stroke:{curve:'smooth',width:3,dashArray:series.map(s=>DASHES[s.name]||0)},
     fill:filled
       ?{type:'gradient',gradient:{shade:'light',type:'vertical',shadeIntensity:0.4,opacityFrom:0.5,opacityTo:0.02,stops:[0,95]}}
       :{type:'solid',opacity:1},

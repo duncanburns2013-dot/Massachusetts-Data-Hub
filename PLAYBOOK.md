@@ -281,6 +281,21 @@ Three brand colours, used consistently:
 | Bay Blue | `#14558F` |
 | Berkshire Green | `#388557` |
 
+**Chart colours come from `assets/hub-palette.js`, not from the page.** CSS
+tokens never reach Chart.js or ApexCharts, so `hub-theme.css` cannot fix a
+chart; every page that hard-coded its own series colours drifted (gold, slate,
+purple, cyan, and the text green `#2A6B44` as a mark, which reads grey). Marks
+are Bay Blue `#14558F`, cranberry mark `#A81733` and Berkshire Green
+`#388557`; cranberry `#680A1D` and `#2A6B44` are text only. Red and green
+together sit in the validator's 6–8 CVD band, so name each line at its end.
+Run `python scripts/check-palette.py page.html` before shipping a chart; it
+exits 1 on any off-palette hue. Audit of 2026-12-11: 19 files failed.
+
+**Gold stays, as chrome.** Duncan's call, 2026-12-11: the gold of the hero
+figures, tab underlines and highlight text (`#B07C20`/`#C98A1E` on light,
+`#EFC66B` on the Bay Blue hero) is the site's highlight colour and stays. It is
+never a chart series colour.
+
 Typography is three CSS variables — `--font-display`, `--font-text`,
 `--font-mono` — and the mono face is doing real work: it marks anything
 machine-derived (source lines, status chips, jump links), which visually

@@ -1079,8 +1079,8 @@ tr:hover td{background:var(--surface)}
           <svg class="shift-svg" viewBox="0 0 900 340" role="img"
                aria-label="Stacked bar chart of Massachusetts emergency shelter and HomeBASE rental assistance spending, fiscal years 2022 to 2027"></svg>
           <div class="shift-legend">
-            <span><i class="shift-key" style="background:#680A1D"></i>Emergency Assistance shelter (7004-0101)</span>
-            <span><i class="shift-key" style="background:#B07C20"></i>HomeBASE rental assistance (7004-0108)</span>
+            <span><i class="shift-key" style="background:#A81733"></i>Emergency Assistance shelter (7004-0101)</span>
+            <span><i class="shift-key" style="background:#14558F"></i>HomeBASE rental assistance (7004-0108)</span>
           </div>
           <!-- The hover layer. The .shift-tip styles and the handler that writes
                into this were both already here; the element itself never was, so
@@ -2373,7 +2373,8 @@ Chart.defaults.elements.point.radius=4;
 Chart.defaults.elements.point.hoverRadius=6;
 Chart.defaults.elements.line.tension=0.3;
 
-var R='#A81733',B='#14558F',G='#2A6B44',Y='#d97706',P='#46527A',C='#0891b2',W='#8A9391';
+// 2026-12-11: hub primaries; extra keys are lighter steps of them (assets/hub-palette.js).
+var R='#A81733',B='#14558F',G='#388557',Y='rgba(168,23,51,.5)',P='rgba(20,85,143,.55)',C='rgba(56,133,87,.55)',W='rgba(20,85,143,.3)';
 var GC='#E9EBEA';
 // Census components of change, written by update-domestic-migration.py. Do not hand-edit.
 /* == mig-data start == */
@@ -2524,7 +2525,7 @@ data:[415200,519940,977230,458080,1734680,2378940,2475670,2135000,443671,139983,
           {label:'LIKELY',data:[7.15,7.16,7.15,7.12,7.08,7.03],borderColor:Y,backgroundColor:'transparent',borderWidth:3},
           {label:'Pessimistic',data:[7.15,7.14,7.10,7.04,6.96,6.87],borderColor:R,backgroundColor:'transparent',borderWidth:2},
           {label:'Worst Case',data:[7.15,7.12,7.05,6.95,6.83,6.70],borderColor:P,backgroundColor:'transparent',borderWidth:2},
-          {label:'Seat Loss (6.79M)',data:[6.79,6.79,6.79,6.79,6.79,6.79],borderColor:'#ef4444',backgroundColor:'transparent',borderWidth:2,borderDash:[6,4],pointRadius:0}
+          {label:'Seat Loss (6.79M)',data:[6.79,6.79,6.79,6.79,6.79,6.79],borderColor:'#A81733',backgroundColor:'transparent',borderWidth:2,borderDash:[6,4],pointRadius:0}
         ]
       },options:{responsive:true,maintainAspectRatio:false,
         scales:{y:{min:6.5,max:7.5,ticks:{callback:function(v){return v+'M'},color:'#3E4A4D'},grid:{color:GC}},x:{grid:{display:false},ticks:{color:'#3E4A4D'}}}}});
@@ -2584,7 +2585,7 @@ data:[415200,519940,977230,458080,1734680,2378940,2475670,2135000,443671,139983,
     case 'm-reasons':
       new Chart(document.getElementById('ch-poll-leave'),{type:'doughnut',data:{
         labels:['Seriously Considered (25%)','Weighed From Time to Time (28%)','Not Considered (47%)'],
-        datasets:[{data:[25,28,47],backgroundColor:[R,'#f59e0b','#d1d5db'],borderWidth:2,borderColor:'#fff'}]
+        datasets:[{data:[25,28,47],backgroundColor:[R,'#14558F','rgba(20,85,143,.3)'],borderWidth:2,borderColor:'#fff'}]
       },options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11},padding:12,color:'#3E4A4D'}}}}});
       new Chart(document.getElementById('ch-domestic-outflow'),{type:'bar',data:{
         labels:['Florida','New Hampshire','Texas','Vermont','Tennessee','N. Carolina','Connecticut','California'],
@@ -2593,7 +2594,7 @@ data:[415200,519940,977230,458080,1734680,2378940,2475670,2135000,443671,139983,
         scales:{x:{grid:{color:GC},ticks:{color:'#3E4A4D',callback:function(v){return v.toLocaleString()}}},y:{grid:{display:false},ticks:{color:'#3E4A4D',font:{size:11}}}},plugins:{legend:{display:false}}}});
       new Chart(document.getElementById('ch-reasons'),{type:'bar',data:{
         labels:['Taxes','Housing Costs','Healthcare','Traffic / QoL'],
-        datasets:[{label:'Importance',data:[100,95,85,70],backgroundColor:[R,'#A81733','#be123c','#9f1239']}]
+        datasets:[{label:'Importance',data:[100,95,85,70],backgroundColor:[R,'rgba(168,23,51,.8)','rgba(168,23,51,.6)','rgba(168,23,51,.45)']}]
       },options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',
         scales:{x:{max:110,grid:{color:GC},ticks:{color:'#3E4A4D'}},y:{grid:{display:false},ticks:{color:'#3E4A4D'}}},plugins:{legend:{display:false}}}});
       break;
@@ -2621,7 +2622,7 @@ data:[415200,519940,977230,458080,1734680,2378940,2475670,2135000,443671,139983,
       new Chart(document.getElementById('ch-shelter-timeline'),{type:'bar',data:{
         labels:['FY22','FY23','FY24','FY25','FY26'],
         datasets:[{label:'Shelter system, actual ($M, CTHRU)',data:[228.53,343.55,803.74,1042.45,360.92],
-          backgroundColor:[W,Y,R,'#b91c1c',G]}]
+          backgroundColor:[W,Y,R,'rgba(168,23,51,.8)',G]}]
       },options:{responsive:true,maintainAspectRatio:false,
         scales:{y:{ticks:{callback:function(v){return'$'+v+'M'},color:'#3E4A4D'},grid:{color:GC}},x:{grid:{display:false},ticks:{color:'#3E4A4D'}}}}});
       new Chart(document.getElementById('ch-shelter-families'),{type:'line',data:{
@@ -2701,7 +2702,7 @@ initChart('n-overview');
     ];
     /* END owned:update-immigrant-spending.py SHIFT */
     SHIFT.forEach(function (d) { d.note = SHIFT_NOTES[d.fy] || ''; });
-    var C_SHELTER = '#680A1D', C_HOME = '#B07C20';
+    var C_SHELTER = '#A81733', C_HOME = '#14558F';
     var svg = document.querySelector('.shift-svg');
     var tip = document.getElementById('shiftTip');
     var mode = 'dollars';
@@ -2866,7 +2867,7 @@ initChart('n-overview');
       var pct = Math.round(vsAvg * 100);
       document.getElementById('calcVsAvg').innerHTML =
         pct === 100 ? 'exactly average'
-        : '<span style="color:' + (pct < 100 ? '#8fd18f' : '#f0a3a3') + '">' + pct + '% of average</span>';
+        : '<span style="color:' + (pct < 100 ? '#8FE3B4' : '#FFC2CC') + '">' + pct + '% of average</span>';
       document.getElementById('calcReconcile').innerHTML =
         'The average Massachusetts filer pays about <strong>' + fmt(AVG_TAX_PER_FILER) +
         '</strong> in state income tax. You pay <strong>' + fmt(myTax) + '</strong> — ' +
@@ -2915,8 +2916,8 @@ initChart('n-overview');
       LOBBY.forEach(function (r) { r.total = r.salaries + r.entity + r.expenses; });
       var max = Math.max.apply(null, LOBBY.map(function (r) { return r.total; }));
       var C = [['salaries', '#14558F', 'In-house lobbyist salaries'],
-               ['entity', '#B07C20', 'Isaacson Political Consulting'],
-               ['expenses', '#680A1D', 'Disclosed expenses']];
+               ['entity', '#A81733', 'Isaacson Political Consulting'],
+               ['expenses', '#388557', 'Disclosed expenses']];
       el.innerHTML = LOBBY.map(function (r) {
         var segs = C.map(function (c) {
           var w = r[c[0]] / max * 100;
@@ -3049,7 +3050,7 @@ initChart('n-overview');
     var DATA = null, loading = false, rows = [], view = [];
     var sortKey = 'amount', sortDir = -1, page = 0, PER = 50;
     var TIER_NAME = ['Immigrant/refugee', 'Shelter reserve', 'MassHealth', 'False positive'];
-    var TIER_COLOR = ['#2f7d32', '#B07C20', '#2f6ea5', '#680A1D'];
+    var TIER_COLOR = ['#388557', 'rgba(20,85,143,.55)', '#14558F', '#A81733'];
 
 
 

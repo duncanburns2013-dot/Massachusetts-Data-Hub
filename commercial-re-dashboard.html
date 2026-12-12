@@ -320,7 +320,9 @@ tbody tr:hover{background:rgba(15,41,66,.02)}
 
 <script>
 function sw(e,id){document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));e.currentTarget.classList.add('active');document.getElementById('t-'+id).classList.add('active');if(!window._c)window._c={};if(!window._c[id]){window._c[id]=true;go(id)}}
-var B='#14558F',R='#A81733',G='#16a34a',Y='#d97706',P='#46527A',NV='#14558F',GD='#B07C20';
+// 2026-12-11: hub primaries only. Y pairs with B and R (two-series bars, lines),
+// so it is green; P only appears in axis-labelled bars; GD pairs with NV.
+var B='#14558F',R='#A81733',G='#388557',Y='#388557',P='#14558F',NV='#14558F',GD='#388557';
 Chart.defaults.color='#5A6467';Chart.defaults.borderColor='#e5e7eb';Chart.defaults.font.family="'DM Sans',sans-serif";
 
 function go(t){switch(t){

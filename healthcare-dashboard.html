@@ -607,7 +607,10 @@ function switchTab(e, tabId){
 }
 
 // Bolder MA palette
-var B='#14558F',R='#A81733',G='#16a34a',Y='#B07C20',P='#46527A',N='#14558F',GD='#B07C20',SL='#5A6467';
+// 2026-12-11: hub primaries plus their 55% tints (assets/hub-palette.js).
+// Y sits beside B and R, so it is green; SL is the reference series on the
+// cost-index charts (four lines), so it is the light Bay Blue tint.
+var B='#14558F',R='#A81733',G='#388557',Y='#388557',P='#CF7F8F',N='#14558F',GD='#92BCA3',SL='#7EA2C1';
 Chart.defaults.color='#1a1a1a';
 Chart.defaults.borderColor='#e5e7eb';
 Chart.defaults.font.family="'DM Sans',system-ui,sans-serif";
@@ -645,7 +648,7 @@ function initCharts(tab){
       safeChart('c-thce',{type:'bar',data:{labels:['Actual THCE Growth','CHIA Benchmark'],datasets:[{data:[8.6,3.6],backgroundColor:[R+'cc',G+'cc'],borderColor:[R,G],borderWidth:2,borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.raw+'%'}}}},scales:{y:{beginAtZero:true,max:10,ticks:{callback:function(v){return v+'%'}}},x:{grid:{display:false}}}}});
       // MassHealth charts — merged into Spending tab
       safeChart('c-mh-trend',{type:'line',data:{labels:['Dec 2017','Dec 2018','Dec 2019','Dec 2020','Dec 2021','Dec 2022','Dec 2023','Dec 2024','Dec 2025','Feb 2026'],datasets:[{label:'Total enrollment',data:[1871442,1760918,1750966,1965510,2160132,2337799,2170923,2035382,1948218,1909412],borderColor:B,backgroundColor:B+'22',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:B,borderWidth:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.raw.toLocaleString()+' members'}}}},scales:{y:{beginAtZero:false,ticks:{callback:function(v){return (v/1000000).toFixed(2)+'M'}}},x:{grid:{display:false}}}}});
-      safeChart('c-mh-plan',{type:'doughnut',data:{labels:['ACO-A','ACO-B','SCO (Seniors)','PCC','Other','FFS','One Care','PACE','Trad. HMO','CarePlus MCO'],datasets:[{data:[827020,262512,75901,63402,347313,57416,37573,5805,12170,5876],backgroundColor:[R+'cc',B+'cc',G+'cc',Y+'cc',SL+'cc',P+'cc',N+'cc',GD+'cc','#5b7aa1cc','#be185dcc'],borderColor:['#fff','#fff','#fff','#fff','#fff','#fff','#fff','#fff','#fff','#fff'],borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{boxWidth:10,padding:8,font:{size:10}}},tooltip:{callbacks:{label:function(c){return c.label+': '+c.raw.toLocaleString()}}}}}});
+      safeChart('c-mh-plan',{type:'doughnut',data:{labels:['ACO-A','ACO-B','SCO (Seniors)','PCC','Other','FFS','One Care','PACE','Trad. HMO','CarePlus MCO'],datasets:[{data:[827020,262512,75901,63402,347313,57416,37573,5805,12170,5876],backgroundColor:[R+'cc',B+'cc',G+'cc','#CF7F8Fcc',SL+'cc','#92BCA3cc',B+'77',R+'77',G+'77',SL+'77'],borderColor:['#fff','#fff','#fff','#fff','#fff','#fff','#fff','#fff','#fff','#fff'],borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{boxWidth:10,padding:8,font:{size:10}}},tooltip:{callbacks:{label:function(c){return c.label+': '+c.raw.toLocaleString()}}}}}});
       safeChart('c-mh-all',{type:'bar',data:{labels:['ACO-A','ACO-B','Other','TPL','Seniors (excl SCO/PACE)','SCO','PCC','FFS','One Care','Trad. HMO','CarePlus MCO','PACE'],datasets:[{data:[827020,262512,347313,115915,98373,75901,63402,57416,37573,12170,5876,5805],backgroundColor:B+'cc',borderColor:B,borderWidth:1.5,borderRadius:6}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.raw.toLocaleString()+' members'}}}},scales:{x:{ticks:{callback:function(v){return (v/1000).toFixed(0)+'K'}}},y:{grid:{display:false}}}}});
       break;
 

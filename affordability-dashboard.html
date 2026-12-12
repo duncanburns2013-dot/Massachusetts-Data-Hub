@@ -290,7 +290,8 @@ BEA real per-capita personal income (chained 2017 dollars) &middot; BEA per-capi
 const D = JSON.parse(document.getElementById('col-data').textContent);
 
 /* ── palette ─────────────────────────────────────────────────────────────── */
-const COL = {all:'#14558F', goods:'#2A6B44', housing:'#A81733', utilities:'#B07C20', other:'#46527A'};
+// 2026-12-11: hub primaries plus 55% tints (assets/hub-palette.js); legends name every series.
+const COL = {all:'#14558F', goods:'#388557', housing:'#A81733', utilities:'#7EA2C1', other:'#CF7F8F'};
 const CAT = [['all','All items'],['goods','Goods'],['housing','Housing'],['utilities','Utilities'],['other','Other services']];
 const GC='#CDD3D1', TXT='#5A6467', NEUTRAL='#8A9391';
 Chart.defaults.color=TXT; Chart.defaults.borderColor=GC;
@@ -460,12 +461,12 @@ function initGeo(){
 
   const byH=names.slice().sort((a,b)=>M[b].housing-M[a].housing);
   new Chart(document.getElementById('gHousing'),{type:'bar',data:{labels:byH,datasets:[
-    {label:'Housing price level',data:byH.map(n=>M[n].housing),backgroundColor:byH.map(n=>M[n].housing>=100?'#A81733':'#2A6B44')},
+    {label:'Housing price level',data:byH.map(n=>M[n].housing),backgroundColor:byH.map(n=>M[n].housing>=100?'#A81733':'#388557')},
     refLine(100,'National average',byH.length)]},options:hOpts({x:{min:60,max:160}})});
 
   const byU=names.slice().sort((a,b)=>M[b].utilities-M[a].utilities);
   new Chart(document.getElementById('gUtil'),{type:'bar',data:{labels:byU,datasets:[
-    {label:'Utilities price level',data:byU.map(n=>M[n].utilities),backgroundColor:'#B07C20'},
+    {label:'Utilities price level',data:byU.map(n=>M[n].utilities),backgroundColor:COL.utilities},
     refLine(100,'National average',byU.length)]},options:hOpts({x:{min:60,max:170}})});
 
   document.getElementById('insGeo').innerHTML =
@@ -493,14 +494,14 @@ function initNeed(){
     kpi('blue', money(L.budget['housing'][iBoth]), 'Housing<br>Family of 4, 2 Earners');
 
   const ds=[{label:'Income needed before tax',data:need,backgroundColor:cols.map((c,ix)=>
-    MEDIAN&&need[ix]>MEDIAN?'#A81733':'#2A6B44')}];
+    MEDIAN&&need[ix]>MEDIAN?'#A81733':'#388557')}];
   if(MEDIAN) ds.push(refLine(MEDIAN,'MA '+MEDIAN_KIND,cols.length));
   new Chart(document.getElementById('nWage'),{type:'bar',data:{labels:cols,datasets:ds},
     options:hOpts({x:{beginAtZero:true,ticks:{callback:money0}}})});
 
-  const KEYS=[['housing','Housing','#A81733'],['child care','Child care','#46527A'],['food','Food','#2A6B44'],
-    ['transportation','Transport','#14558F'],['medical','Medical','#B07C20'],['other','Other','#8A9391'],
-    ['civic','Civic','#0e7490'],['internet & mobile','Internet & mobile','#be185d'],['annual taxes','Taxes','#4b5563']];
+  const KEYS=[['housing','Housing','#A81733'],['child care','Child care','#7EA2C1'],['food','Food','#388557'],
+    ['transportation','Transport','#14558F'],['medical','Medical','#CF7F8F'],['other','Other','#92BCA3'],
+    ['civic','Civic','rgba(20,85,143,.3)'],['internet & mobile','Internet & mobile','rgba(168,23,51,.3)'],['annual taxes','Taxes','rgba(56,133,87,.3)']];
   const show=[iSingle,i('1 adult, 2 children'),iOne,iBoth];
   new Chart(document.getElementById('nBudget'),{type:'bar',data:{
     labels:show.map(x=>cols[x]),
@@ -510,7 +511,7 @@ function initNeed(){
   const occ=L.occupations.slice().sort((a,b)=>b[1]-a[1]);
   const single=need[iSingle];
   new Chart(document.getElementById('nOcc'),{type:'bar',data:{labels:occ.map(o=>o[0]),datasets:[
-    {label:'Typical annual salary',data:occ.map(o=>o[1]),backgroundColor:occ.map(o=>o[1]>=single?'#2A6B44':'#A81733')},
+    {label:'Typical annual salary',data:occ.map(o=>o[1]),backgroundColor:occ.map(o=>o[1]>=single?'#388557':'#A81733')},
     refLine(single,'Single adult needs '+money(single),occ.length)]},
     options:hOpts({x:{beginAtZero:true,ticks:{callback:money0}}})});
 
