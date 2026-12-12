@@ -70,6 +70,12 @@
      NOT verified on this visit: ICE ERO Boston, Vera, Globe and GBH citations, and the
      Boston Retirement System actuarial valuations.
 
+     PENSION / OPEB CORRECTED 2026-12-12. The tab said 85.8% funded, $1.3B unfunded, a
+     $484M payment, and $2.1B of OPEB with zero trust assets. None of that matched the
+     City's FY2025 ACFR, the BRS 1/1/26 valuation or PERAC. The OPEB trust holds $1.27B.
+     PERAC's OPEB CSV shows 26.8% because it is the 6/30/23 measurement, City plus
+     Public Health Commission. Peer-city funded ratios had no source and were removed.
+
      The 25 /*@anchor*/ markers and 8 data-field attributes on this page are written by
      NOTHING -- no script, workflow or data file references one. They carry the house
      substitution convention and no substitution. --><!-- bump when this page is reconciled against its publisher; scripts/check-freshness.py ages it -->
@@ -86,13 +92,13 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://massachusettsdatahub.com/all-things-boston.html">
 <meta property="og:title" content="All Things Boston — City Accountability Dashboard">
-<meta property="og:description" content="Veterans $3.3M. DEI/Equity $28.5M. 52× growth. 80% of shootings in 4 neighborhoods. 19.0% office vacancy. $3.4B pension gap. All from official government data.">
+<meta property="og:description" content="Veterans $3.3M. DEI/Equity $28.5M. 52× growth. 80% of shootings in 4 neighborhoods. 19.0% office vacancy. $3.9B pension and retiree-health gap. All from official government data.">
 <meta property="og:image" content="https://massachusettsdatahub.com/cards/all-things-boston.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="All Things Boston — City Accountability Dashboard">
-<meta name="twitter:description" content="Veterans $3.3M. DEI/Equity $28.5M. 52× growth. 80% of shootings in 4 neighborhoods. 19.0% office vacancy. $3.4B pension gap. All from official government data.">
+<meta name="twitter:description" content="Veterans $3.3M. DEI/Equity $28.5M. 52× growth. 80% of shootings in 4 neighborhoods. 19.0% office vacancy. $3.9B pension and retiree-health gap. All from official government data.">
 <meta name="twitter:image" content="https://massachusettsdatahub.com/cards/all-things-boston.jpg">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous"></script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
@@ -217,7 +223,7 @@ tr:hover{background:rgba(15,41,66,.02)}.tg{background:rgba(15,41,66,.06);font-we
 <div class="sb"><div class="n">5,100+</div><div class="l">ICE Arrests '25</div></div>
 <div class="sb"><div class="n bad">19.0%</div><div class="l">Office Vacancy Q2'26</div></div>
 <div class="sb"><div class="n">276K</div><div class="l">311 Requests 2025</div></div>
-<div class="sb"><div class="n bad">$3.4B</div><div class="l">Pension+OPEB Gap</div></div>
+<div class="sb"><div class="n bad">$3.9B</div><div class="l">Pension+OPEB Gap</div></div>
 </div></div>
 
 <nav>
@@ -707,57 +713,57 @@ tr:hover{background:rgba(15,41,66,.02)}.tg{background:rgba(15,41,66,.06);font-we
 
 <!-- PENSION / OPEB -->
 <div class="tab" id="pension">
-<div class="co red"><strong>Long-Term Liability Crisis:</strong> Boston's unfunded pension + OPEB obligations total <strong>$3.4 billion</strong> — 1,030× the Veterans budget, 119× the DEI spending. The Boston Retirement System is at 85.8% funded (better than most peers) but OPEB has <strong>zero trust assets</strong>. Every new hire adds to obligations the city is still catching up on. Annual pension payment alone ($484M) exceeds 10% of the total city budget.</div>
+<div class="co red"><strong>Long-Term Liability Crisis:</strong> Boston's audited unfunded pension + retiree-health (OPEB) liabilities total <strong>$3.9 billion</strong> as of June 30, 2025 — 1,190× the Veterans budget, 138× the DEI spending. The retirement system for non-teacher employees is <strong>93.7% funded</strong> (January 1, 2026). Retiree health is the larger gap: the OPEB trust holds <strong>$1.27 billion</strong> against a $4.03 billion liability, 31.6% funded. Every new hire adds to obligations the city is still catching up on. The City's FY2025 pension contribution ($407M) equaled 8.6% of General Fund spending.</div>
 <div class="kg">
-<div class="kpi amber"><div class="v">85.8%</div><div class="lb">Pension Funded<br>FY2025</div></div>
-<div class="kpi red"><div class="v">$1.3B</div><div class="lb">Pension Unfunded<br>Liability</div></div>
-<div class="kpi red"><div class="v">$484M</div><div class="lb">Annual Pension<br>Payment FY25</div></div>
-<div class="kpi red"><div class="v">$2.1B</div><div class="lb">OPEB Actuarial<br>Liability</div></div>
-<div class="kpi purple"><div class="v">0%</div><div class="lb">OPEB Trust<br>Funded</div></div>
-<div class="kpi orange"><div class="v">$3.4B</div><div class="lb">Combined<br>Shortfall</div></div>
+<div class="kpi amber"><div class="v">93.7%</div><div class="lb">Pension Funded<br>Non-teachers 1/1/26</div></div>
+<div class="kpi red"><div class="v">$1.17B</div><div class="lb">City Net Pension<br>Liability 6/30/25</div></div>
+<div class="kpi red"><div class="v">$407M</div><div class="lb">City Pension<br>Payment FY25</div></div>
+<div class="kpi red"><div class="v">$4.03B</div><div class="lb">OPEB Total<br>Liability 6/30/25</div></div>
+<div class="kpi purple"><div class="v">31.6%</div><div class="lb">OPEB Trust<br>Funded 6/30/25</div></div>
+<div class="kpi orange"><div class="v">$3.9B</div><div class="lb">Combined<br>Unfunded</div></div>
 </div>
 
 <div class="g g2">
-<div class="cd"><h3>Boston Retirement System — Funded Ratio (FY2019–FY2025)</h3><p class="cs">Improving trend — but still $1.3B short of fully funded</p><div class="cw"><canvas id="pp1"></canvas></div></div>
-<div class="cd"><h3>Unfunded Pension Liability ($B)</h3><p class="cs">Markets helped FY2021; FY2022 pullback hurt; gradual improvement since</p><div class="cw"><canvas id="pp2"></canvas></div></div>
+<div class="cd"><h3>Retirement System Funded Ratio, Teachers Included (FY2019–FY2025)</h3><p class="cs">Audit basis (market value, prior Dec. 31). Non-teachers alone: 93.7% on 1/1/26</p><div class="cw"><canvas id="pp1"></canvas></div></div>
+<div class="cd"><h3>City's Net Pension Liability ($B)</h3><p class="cs">City's share of the retirement system. $1.00B in FY2022, $1.77B after 2022 market losses, $1.08B in FY2025</p><div class="cw"><canvas id="pp2"></canvas></div></div>
 </div>
 <div class="g g2">
-<div class="cd"><h3>Annual Pension Contributions ($M)</h3><p class="cs">+24% since FY2019. Crowding out other spending.</p><div class="cw"><canvas id="pp3"></canvas></div></div>
-<div class="cd"><h3>OPEB — Actuarial Liability vs. Trust Assets</h3><p class="cs">$2.1B liability. Zero in trust. Pure pay-as-you-go.</p><div class="cw"><canvas id="pp4"></canvas></div></div>
+<div class="cd"><h3>City Pension Contributions ($M)</h3><p class="cs">+74% since FY2019. Crowding out other spending.</p><div class="cw"><canvas id="pp3"></canvas></div></div>
+<div class="cd"><h3>OPEB — Actuarial Liability vs. Trust Assets</h3><p class="cs">$4.03B liability, $1.27B in trust, June 30, 2025</p><div class="cw"><canvas id="pp4"></canvas></div></div>
 </div>
-<div class="g g2">
-<div class="cd"><h3>Boston vs. Peer Cities — Pension Funded Ratio</h3><p class="cs">Boston is actually among the better-funded major city systems</p><div class="cw"><canvas id="pp5"></canvas></div></div>
-<div class="cd"><h3>Where the FY2025 Dollar Goes — Budget Reality</h3><p class="cs">Pension & OPEB are the budget's silent majority</p><div class="cw"><canvas id="pp6"></canvas></div></div>
+<div class="g">
+<div class="cd"><h3>Where the FY2025 Dollar Goes — Budget Reality</h3><p class="cs">Pension ($407M) and retiree health ($187M) are annual payments; the liability and gap bars are balances</p><div class="cw"><canvas id="pp6"></canvas></div></div>
 </div>
 
-<div class="cd"><h3>Boston Retirement System — Historical Actuarial Data</h3>
-<table><thead><tr><th>Fiscal Year</th><th class="r">Actuarial Assets</th><th class="r">Actu. Liability</th><th class="r">Unfunded $B</th><th class="r">Funded Ratio</th><th class="r">Annual Payment</th></tr></thead><tbody>
-<tr><td>FY2019</td><td class="r">$5.8B</td><td class="r">$8.0B</td><td class="r red">$2.2B</td><td class="r amber">74.4%</td><td class="r">$390M</td></tr>
-<tr><td>FY2020</td><td class="r">$6.1B</td><td class="r">$8.1B</td><td class="r red">$2.0B</td><td class="r amber">76.8%</td><td class="r">$405M</td></tr>
-<tr><td>FY2021</td><td class="r">$7.2B</td><td class="r">$8.4B</td><td class="r amber">$1.6B</td><td class="r green">82.3%</td><td class="r">$420M</td></tr>
-<tr><td>FY2022</td><td class="r">$6.8B</td><td class="r">$8.6B</td><td class="r red">$2.0B</td><td class="r amber">76.5%</td><td class="r">$438M</td></tr>
-<tr><td>FY2023</td><td class="r">$7.3B</td><td class="r">$8.7B</td><td class="r amber">$1.7B</td><td class="r amber">79.2%</td><td class="r">$455M</td></tr>
-<tr><td>FY2024</td><td class="r">$7.8B</td><td class="r">$8.8B</td><td class="r amber">$1.4B</td><td class="r green">83.1%</td><td class="r">$470M</td></tr>
-<tr><td>FY2025</td><td class="r">$8.2B</td><td class="r">$9.0B</td><td class="r amber">$1.3B</td><td class="r green">85.8%</td><td class="r">$484M</td></tr>
+<div class="cd"><h3>Boston Retirement System — Audited History</h3>
+<table><thead><tr><th>Fiscal Year</th><th class="r">City Net Pension Liability</th><th class="r">With State-Paid Teacher Share</th><th class="r">System Funded Ratio</th><th class="r">City Contribution</th></tr></thead><tbody>
+<tr><td>FY2019</td><td class="r amber">$1.67B</td><td class="r">$4.12B</td><td class="r">58.3%</td><td class="r">$234M</td></tr>
+<tr><td>FY2020</td><td class="r amber">$1.64B</td><td class="r">$4.23B</td><td class="r">61.9%</td><td class="r">$257M</td></tr>
+<tr><td>FY2021</td><td class="r amber">$1.30B</td><td class="r">$3.73B</td><td class="r">67.6%</td><td class="r">$284M</td></tr>
+<tr><td>FY2022</td><td class="r amber">$1.00B</td><td class="r">$3.28B</td><td class="r">73.3%</td><td class="r">$313M</td></tr>
+<tr><td>FY2023</td><td class="r amber">$1.77B</td><td class="r">$4.46B</td><td class="r">64.1%</td><td class="r">$348M</td></tr>
+<tr><td>FY2024</td><td class="r amber">$1.39B</td><td class="r">$3.98B</td><td class="r">69.4%</td><td class="r">$378M</td></tr>
+<tr><td>FY2025</td><td class="r amber">$1.08B</td><td class="r">$3.47B</td><td class="r">74.2%</td><td class="r">$407M</td></tr>
 </tbody></table>
-<p class="src">Source: City of Boston ACFRs FY2020–FY2025; Boston Retirement System Annual Actuarial Valuations. OPEB data: Boston ACFR Notes to Financial Statements (Other Post-Employment Benefits). Assumed rate of return: 7.0%. Full-funding target: FY2030.</p></div>
+<p class="src">Source: <a href="https://www.boston.gov/sites/default/files/file/2026/01/FY25-ACFR-FINAL.pdf">City of Boston ACFR, FY2025</a>, pp. 61 and 78. Liabilities are measured the prior December 31; the funded ratio is the whole system's net position as a share of total pension liability. City columns exclude the separate Special Legislation plan ($87M in FY2025). On the funding basis, the <a href="https://www.boston.gov/sites/default/files/file/2026/09/Boston%20Retirement%20System%20-%20January%201%2C%202026%20Actuarial%20Valuation.pdf">January 1, 2026 valuation</a> shows non-teachers 93.7% funded ($606M unfunded, all participating employers), teachers 56.8% (paid by the Commonwealth), whole system 80.8%. <a href="https://www.mass.gov/info-details/funded-ratios">PERAC</a> lists Boston non-teachers at 93.7%. Assumed return 6.90% (teachers 7.00%). Full funding for non-teachers is projected in FY2028. Read 2026-12-12.</p></div>
 
 <div class="cd"><h3>OPEB Summary</h3>
 <table><thead><tr><th>Item</th><th class="r">Amount</th><th>Notes</th></tr></thead><tbody>
-<tr><td class="b">Actuarial OPEB Liability</td><td class="r red">$2,100M</td><td>Health/life benefits for retirees — lifetime obligation</td></tr>
-<tr><td class="b">Trust Fund Assets</td><td class="r red">$0</td><td>No pre-funding. Boston operates pay-as-you-go.</td></tr>
-<tr><td class="b">OPEB Funded Ratio</td><td class="r red">0%</td><td>vs. pension at 85.8% — OPEB is entirely unfunded</td></tr>
-<tr><td class="b">Annual OPEB Payment (FY2025)</td><td class="r amber">~$180M</td><td>Pay-as-you-go actual claims; rising as workforce ages</td></tr>
-<tr><td class="b">Total Unfunded (Pension + OPEB)</td><td class="r red">$3.4B</td><td>$1.3B pension + $2.1B OPEB</td></tr>
-<tr><td class="b">Compared to DEI Spending FY25</td><td class="r red">119× larger</td><td>$3.4B gap vs. $28.5M DEI budget</td></tr>
-<tr><td class="b">Compared to Veterans Dept FY25</td><td class="r red">1,030× larger</td><td>$3.4B gap vs. $3.3M Veterans actual</td></tr>
+<tr><td class="b">Total OPEB Liability (6/30/25)</td><td class="r red">$4,032M</td><td>Retiree health and life benefits, City plan</td></tr>
+<tr><td class="b">Trust Fund Assets</td><td class="r">$1,275M</td><td>Irrevocable OPEB Trust Fund</td></tr>
+<tr><td class="b">Net (Unfunded) OPEB Liability</td><td class="r red">$2,757M</td><td>Liability minus trust assets</td></tr>
+<tr><td class="b">OPEB Funded Ratio</td><td class="r amber">31.6%</td><td>Up from 16.5% in FY2017</td></tr>
+<tr><td class="b">City OPEB Contribution (FY2025)</td><td class="r amber">$187M</td><td>$147M in benefits plus $40M advance funding</td></tr>
+<tr><td class="b">Total Unfunded (Pension + OPEB)</td><td class="r red">$3.9B</td><td>$1.17B pension + $2.76B OPEB</td></tr>
+<tr><td class="b">Compared to DEI Spending FY25</td><td class="r red">138× larger</td><td>$3.9B gap vs. $28.5M DEI budget</td></tr>
+<tr><td class="b">Compared to Veterans Dept FY25</td><td class="r red">1,190× larger</td><td>$3.9B gap vs. $3.3M Veterans actual</td></tr>
 </tbody></table>
-<p class="src">Source: Boston ACFR Notes to Financial Statements. OPEB liability calculated on actuarial basis per GASB 75. No OPEB trust established as of FY2025. Many peer cities have also failed to pre-fund OPEB; Boston is not unique but the liability is real.</p></div>
+<p class="src">Source: <a href="https://www.boston.gov/sites/default/files/file/2026/01/FY25-ACFR-FINAL.pdf">Boston ACFR, FY2025</a>, pp. 65–68 and 77 (GASB 75, City plan, June 30, 2025). PERAC's 2026 OPEB summary shows Boston at 26.8%: that is the June 30, 2023 measurement and includes the Public Health Commission; Boston's <a href="https://www.boston.gov/sites/default/files/file/2026/05/OPEB-Valuation-June-30-2025.pdf">June 30, 2025 valuation</a> puts that combined group at 31.55%. Corrected 2026-12-12: this page previously reported no OPEB trust, a 0% funded ratio and an 85.8% pension ratio.</p></div>
 </div>
 
 </div><!-- /ct -->
 
-<div class="footer">Data compiled May 2026 · Budget: Boston ACFRs FY2020–FY2025 · Payroll: data.boston.gov · Crime: FBI UCR, BPD, EOPSS · Education: DESE MCAS · ICE: ERO, UC Berkeley · CRE: C&W, Trepp, Boston Assessing · 311: data.boston.gov 311 Service Requests 2025, read 2026-11-23 · Pension/OPEB: Boston Retirement System, ACFRs<br><a href="https://github.com/duncanburns2013-dot/All-Things-Boston">GitHub</a> · <a href="https://massachusettsdatahub.com/">MA Data Hub</a></div>
+<div class="footer">Data compiled May 2026 · Budget: Boston ACFRs FY2020–FY2025 · Payroll: data.boston.gov · Crime: FBI UCR, BPD, EOPSS · Education: DESE MCAS · ICE: ERO, UC Berkeley · CRE: C&W, Trepp, Boston Assessing · 311: data.boston.gov 311 Service Requests 2025, read 2026-11-23 · Pension/OPEB: Boston ACFR FY2025, Boston Retirement System valuation 1/1/26, PERAC, read 2026-12-12<br><a href="https://github.com/duncanburns2013-dot/All-Things-Boston">GitHub</a> · <a href="https://massachusettsdatahub.com/">MA Data Hub</a></div>
 
 <script>
 Chart.defaults.font.family="'DM Sans',sans-serif";Chart.defaults.font.size=11;Chart.defaults.plugins.legend.labels.boxWidth=12;Chart.defaults.plugins.legend.labels.padding=14;
@@ -1135,17 +1141,15 @@ sc('s7',{type:'bar',data:{labels:['Pothole repair','Street cleaning','Trash barr
 if(id==='pension'){
 var PFY=['FY19','FY20','FY21','FY22','FY23','FY24','FY25'];
 // pp1: funded ratio
-sc('pp1',{type:'line',data:{labels:PFY,datasets:[{label:'Funded Ratio',data:[74.4,76.8,82.3,76.5,79.2,83.1,85.8],borderColor:C.g,backgroundColor:C.gA,fill:1,tension:.3,borderWidth:3,pointRadius:5},{label:'100% Fully Funded',data:[100,100,100,100,100,100,100],borderColor:C.sl,borderDash:[5,5],pointRadius:0,borderWidth:1.5}]},options:{responsive:1,maintainAspectRatio:0,plugins:{legend:{position:'top'}},scales:{y:{min:65,max:105,ticks:{callback:pct},grid:{color:G}},x:{grid:{display:0}}}}});
+sc('pp1',{type:'line',data:{labels:PFY,datasets:[{label:'Funded Ratio',data:[58.3,61.9,67.6,73.3,64.1,69.4,74.2],borderColor:C.g,backgroundColor:C.gA,fill:1,tension:.3,borderWidth:3,pointRadius:5},{label:'100% Fully Funded',data:[100,100,100,100,100,100,100],borderColor:C.sl,borderDash:[5,5],pointRadius:0,borderWidth:1.5}]},options:{responsive:1,maintainAspectRatio:0,plugins:{legend:{position:'top'}},scales:{y:{min:50,max:105,ticks:{callback:pct},grid:{color:G}},x:{grid:{display:0}}}}});
 // pp2: unfunded liability
-sc('pp2',{type:'bar',data:{labels:PFY,datasets:[{data:[2.2,2.0,1.6,2.0,1.7,1.4,1.3],backgroundColor:function(c){var d=[2.2,2.0,1.6,2.0,1.7,1.4,1.3];return d[c.dataIndex]>1.8?C.r:d[c.dataIndex]>1.5?C.am:C.g},borderRadius:4}]},options:{responsive:1,maintainAspectRatio:0,plugins:{legend:{display:0}},scales:{y:{min:0,max:2.6,ticks:{callback:function(v){return'$'+v+'B'}},grid:{color:G}},x:{grid:{display:0}}}}});
+sc('pp2',{type:'bar',data:{labels:PFY,datasets:[{data:[1.67,1.64,1.30,1.00,1.77,1.39,1.08],backgroundColor:function(c){var d=[1.67,1.64,1.30,1.00,1.77,1.39,1.08];return d[c.dataIndex]>1.5?C.r:d[c.dataIndex]>1.2?C.am:C.g},borderRadius:4}]},options:{responsive:1,maintainAspectRatio:0,plugins:{legend:{display:0}},scales:{y:{min:0,max:2,ticks:{callback:function(v){return'$'+v+'B'}},grid:{color:G}},x:{grid:{display:0}}}}});
 // pp3: annual payments
-sc('pp3',{type:'bar',data:{labels:PFY,datasets:[{data:[390,405,420,438,455,470,484],backgroundColor:C.b,borderRadius:4}]},options:{responsive:1,maintainAspectRatio:0,plugins:{legend:{display:0}},scales:{y:{min:350,ticks:{callback:function(v){return'$'+v+'M'}},grid:{color:G}},x:{grid:{display:0}}}}});
+sc('pp3',{type:'bar',data:{labels:PFY,datasets:[{data:[234,257,284,313,348,378,407],backgroundColor:C.b,borderRadius:4}]},options:{responsive:1,maintainAspectRatio:0,plugins:{legend:{display:0}},scales:{y:{min:0,ticks:{callback:function(v){return'$'+v+'M'}},grid:{color:G}},x:{grid:{display:0}}}}});
 // pp4: OPEB liability vs assets
-sc('pp4',{type:'bar',data:{labels:['OPEB Actuarial\nLiability','OPEB Trust\nAssets','Annual OPEB\nPayment'],datasets:[{data:[2100,0,180],backgroundColor:[C.r,C.g,C.am],borderRadius:5}]},options:{responsive:1,maintainAspectRatio:0,plugins:{legend:{display:0},tooltip:{callbacks:{label:function(c){return'$'+c.raw+'M'}}}},scales:{y:{beginAtZero:1,ticks:{callback:function(v){return'$'+v+'M'}},grid:{color:G}},x:{grid:{display:0}}}}});
-// pp5: peer city comparison (horizontal bar)
-sc('pp5',{type:'bar',data:{labels:['Chicago','Philadelphia','NYC','National Avg','Los Angeles','Boston'],datasets:[{data:[48.5,47.3,71.2,73.0,75.1,85.8],backgroundColor:function(c){var d=[48.5,47.3,71.2,73.0,75.1,85.8];return d[c.dataIndex]<60?C.r:d[c.dataIndex]<78?C.am:C.g},borderRadius:4}]},options:{indexAxis:'y',responsive:1,maintainAspectRatio:0,plugins:{legend:{display:0},tooltip:{callbacks:{label:function(c){return c.raw+'% funded'}}}},scales:{x:{min:30,max:100,ticks:{callback:pct},grid:{color:G}},y:{grid:{display:0}}}}});
+sc('pp4',{type:'bar',data:{labels:['OPEB Total\nLiability','OPEB Trust\nAssets','FY25 City\nContribution'],datasets:[{data:[4032,1275,187],backgroundColor:[C.r,C.g,C.am],borderRadius:5}]},options:{responsive:1,maintainAspectRatio:0,plugins:{legend:{display:0},tooltip:{callbacks:{label:function(c){return'$'+c.raw+'M'}}}},scales:{y:{beginAtZero:1,ticks:{callback:function(v){return'$'+v+'M'}},grid:{color:G}},x:{grid:{display:0}}}}});
 // pp6: FY2025 budget reality
-sc('pp6',{type:'bar',data:{labels:['Pension Payment','OPEB Pay-As-Go','Education (excl. DEI)','Police','OPEB Liability\n(Unfunded)','DEI/Equity','OPEB+Pension Gap','Veterans'],datasets:[{data:[484,180,1200,535,2100,28.5,3400,3.3],backgroundColor:[C.am,C.o,C.b,C.b,C.r,C.g,C.r,C.r],borderRadius:4}]},options:{responsive:1,maintainAspectRatio:0,plugins:{legend:{display:0},tooltip:{callbacks:{label:function(c){return'$'+c.raw+'M'}}}},scales:{y:{type:'logarithmic',ticks:{callback:function(v){if([1,3,10,30,100,300,1000,3000].indexOf(v)>=0)return'$'+v+'M';return ''}},grid:{color:G}},x:{grid:{display:0}}}}});
+sc('pp6',{type:'bar',data:{labels:['Pension Payment','OPEB Contribution','Education (excl. DEI)','Police','OPEB Liability\n(Unfunded)','DEI/Equity','OPEB+Pension Gap','Veterans'],datasets:[{data:[407,187,1200,535,2757,28.5,3927,3.3],backgroundColor:[C.am,C.o,C.b,C.b,C.r,C.g,C.r,C.r],borderRadius:4}]},options:{responsive:1,maintainAspectRatio:0,plugins:{legend:{display:0},tooltip:{callbacks:{label:function(c){return'$'+c.raw+'M'}}}},scales:{y:{type:'logarithmic',ticks:{callback:function(v){if([1,3,10,30,100,300,1000,3000].indexOf(v)>=0)return'$'+v+'M';return ''}},grid:{color:G}},x:{grid:{display:0}}}}});
 }
 }// end init
 
