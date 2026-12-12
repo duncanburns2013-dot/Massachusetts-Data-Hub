@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="data-checked" content="2026-12-11">
+<!-- meta.currency, checked 2026-12-11. Every series on this page is in data/all-things-haverhill.json
+     with its source URL and the date it was read.
+       Water: MassDEP RGPCD table as of 9/1/26, 2020-2025 (newest year 2025).
+       Shelter: 13 bi-weekly EA reports with a municipal appendix, 18 Apr 2024 - 4 Sep 2025.
+         The appendix ends with SD.3178; SD.3216 (18 Sep 2025) and every report since carry none.
+       Schools: DESE t8td-gens, updated 2026-10-23, through 2025-26.
+       State aid: DLS cherry sheet, Final Budget, FY2006-FY2027. FY26-27 are cherry-sheet amounts.
+       CTHRU: pegc-naaa, vendor CITY OF HAVERHILL, FY2025 detail only. NOT used for the trend:
+         it shows $1.27M of Ch.70 in FY2010 against $35.4M on the cherry sheet.
+       Payroll: DLS Schedule A Personnel Expenditures, FY2004-FY2026, as the city reported them.
+     DRAFT: noindex, not in the sitemap, not linked from the homepage, until Duncan approves. -->
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="canonical" href="https://massachusettsdatahub.com/all-things-haverhill.html">
+<link rel="icon" href="https://massachusettsdatahub.com/favicon.svg" type="image/svg+xml">
+<title>All Things Haverhill — Water, Shelter, Schools, State Aid, Payroll & Housing</title>
+<meta name="description" content="Haverhill's water use, shelter placements, school enrollment, state aid, city payroll and housing market, from state records.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E9EBEA;--surface:#fff;--border:#CDD3D1;--text:#0B1113;--muted:#5A6467;--red:#A81733;--green:#2A6B44;--blue:#14558F;--amber:#b8860b;--navy:#14558F;--gold:#B07C20;--red-bg:rgba(192,57,43,.06);--blue-bg:rgba(26,68,128,.06);--green-bg:rgba(26,122,76,.06);--amber-bg:rgba(184,134,11,.06)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+.hero{background:var(--navy);color:#fff;padding:2.5rem 1.5rem 2rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(201,168,76,.12) 0%,transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(139,26,26,.1) 0%,transparent 50%)}
+.hero h1{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(1.5rem,4vw,2.4rem);font-weight:400;margin-bottom:.5rem;position:relative}
+.hero .sub{opacity:.7;font-size:.8rem;margin-bottom:1.2rem;position:relative;max-width:760px;margin-left:auto;margin-right:auto}
+.hero .sr{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;max-width:1200px;margin:0 auto;position:relative}
+.hero .sb{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:9px 6px}
+.hero .sb .n{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(.95rem,2vw,1.3rem);color:#B07C20}
+.hero .sb .n.bad{color:#f87171}
+.hero .sb .l{font-size:0.6875rem;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.55);margin-top:.1rem;font-weight:500}
+nav{display:flex;background:#fff;border-bottom:1px solid var(--border);overflow-x:auto;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,.04);justify-content:center}
+nav button{padding:13px 17px;font-size:.69rem;font-weight:600;border:none;background:none;cursor:pointer;color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent;text-transform:uppercase;letter-spacing:.05em;font-family:'DM Sans',system-ui,sans-serif}
+nav button:hover{color:var(--text)}
+nav button.active{color:var(--navy);border-bottom-color:var(--gold)}
+.ct{max-width:1200px;margin:0 auto;padding:24px}
+.tab{display:none}.tab.active{display:block}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 8px;text-align:center}
+.kpi .v{font-family:'DM Serif Display',Georgia,serif;font-size:1.45rem;line-height:1.1}
+.kpi .lb{font-size:0.6875rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:3px}
+.kpi.red .v{color:var(--red)}.kpi.blue .v{color:var(--blue)}.kpi.green .v{color:var(--green)}.kpi.amber .v{color:var(--amber)}
+.g{display:grid;gap:12px;margin-bottom:18px}.g2{grid-template-columns:repeat(auto-fit,minmax(380px,1fr))}
+.cd{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px}
+.cd.full{grid-column:1/-1}
+.cd h3{font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:3px}
+.cd .cs{font-size:0.72rem;color:var(--muted);margin-bottom:7px}
+.cw{position:relative;height:290px}.cw.tall{height:340px}
+.co{border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:.8rem;line-height:1.65;border-left:4px solid}
+.co.red{background:var(--red-bg);border-left-color:var(--red);color:#7f1d1d}
+.co.blue{background:var(--blue-bg);border-left-color:var(--blue);color:#1e3a5f}
+.co.amber{background:var(--amber-bg);border-left-color:var(--amber);color:#78350f}
+.co.green{background:var(--green-bg);border-left-color:var(--green);color:#14532d}
+.cd .co{margin:10px 0 0}
+table{width:100%;border-collapse:collapse;font-size:.76rem;margin-bottom:5px}
+th{background:rgba(15,41,66,.04);padding:7px 10px;text-align:left;font-weight:700;color:var(--navy);border-bottom:2px solid var(--navy);font-size:0.6875rem;text-transform:uppercase;letter-spacing:.07em}
+th.r,td.r{text-align:right}td{padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:top}td.b{font-weight:700}
+.src{font-size:0.7rem;color:var(--muted);font-style:italic;margin-top:6px}
+.src a{color:var(--navy)}
+.link-card{display:block;text-decoration:none;color:inherit}
+.link-card:hover{border-color:var(--navy)}
+.footer{text-align:center;padding:24px;color:var(--muted);font-size:0.7rem;border-top:1px solid var(--border);margin-top:28px;background:#fff}
+.footer a{color:var(--navy);text-decoration:none;font-weight:600;border-bottom:1px solid var(--gold)}
+@media(max-width:768px){.hero .sr{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr}.kg{grid-template-columns:repeat(2,1fr)}.ct{padding:14px}}
+@media(max-width:480px){.hero .sr{grid-template-columns:repeat(2,1fr)}nav{justify-content:flex-start}}
+</style>
+<link rel="stylesheet" href="https://use.typekit.net/irk1bar.css">
+<link rel="stylesheet" href="assets/hub-theme.css">
+</head>
+<body>
+<div class="hero"><h1>All Things Haverhill</h1><p class="sub">Water use, shelter placements, school enrollment, state aid, city payroll and housing, from state records. Every chart names its source, and the notes say what each number can and can't show.</p><div class="sr">
+<div class="sb"><div class="n">51 gal</div><div class="l">Home water per resident, 2025</div></div>
+<div class="sb"><div class="n">64–80</div><div class="l">Shelter families, 2024–25</div></div>
+<div class="sb"><div class="n bad">Sep '25</div><div class="l">Last state town count</div></div>
+<div class="sb"><div class="n">+75%</div><div class="l">Non-English-first students, 5 yrs</div></div>
+<div class="sb"><div class="n">$111.1M</div><div class="l">State aid FY27</div></div>
+<div class="sb"><div class="n">$96.4M</div><div class="l">Chapter 70 FY27</div></div>
+<div class="sb"><div class="n">$135.8M</div><div class="l">City salaries FY26</div></div>
+<div class="sb"><div class="n">2,921</div><div class="l">City employees FY26</div></div>
+</div></div>
+
+<nav>
+<button class="active" onclick="showTab('water',this)">Water</button>
+<button onclick="showTab('shelter',this)">Shelter &amp; HomeBASE</button>
+<button onclick="showTab('schools',this)">Schools</button>
+<button onclick="showTab('aid',this)">State Aid</button>
+<button onclick="showTab('payroll',this)">Payroll</button>
+<button onclick="showTab('crime',this)">Crime</button>
+<button onclick="showTab('pension',this)">Pension</button>
+<button onclick="showTab('housing',this)">Housing</button>
+<button onclick="showTab('records',this)">Records &amp; Questions</button>
+</nav>
+
+<div class="ct">
+
+<!-- WATER -->
+<div class="tab active" id="water">
+<div class="co red"><strong>Key finding:</strong> Haverhill homes used 51 gallons per resident per day in 2025, below the state standard of 65 and below every neighbor shown except Lawrence. The state declared a water supply emergency for Haverhill in November 2026. The question is how many people that water now serves.</div>
+<div class="kg"><div class="kpi blue"><div class="v">51</div><div class="lb">Gallons per resident, 2025</div></div><div class="kpi green"><div class="v">55 → 51</div><div class="lb">Haverhill, 2020 to 2025</div></div><div class="kpi amber"><div class="v">65</div><div class="lb">State standard</div></div><div class="kpi red"><div class="v">5.6M</div><div class="lb">Gallons a day citywide (unverified)</div></div></div>
+<div class="g g2"><div class="cd full"><h3>Home water use per resident, 2020–2025</h3><p class="cs">Residential gallons per capita per day (RGPCD). Haverhill in red; neighbors in green, named at the right; state standard dashed blue.</p><div class="cw tall"><canvas id="w1"></canvas></div>
+<p class="src">Source: MassDEP, Performance Standards for Massachusetts Public Water Suppliers 2020–2025 (as of 9/1/26), <a href="https://www.mass.gov/doc/rgpcd-and-uaw-spreadsheet-0/download">RGPCD table</a>.</p></div></div>
+<div class="g g2"><div class="cd"><h3>English learners vs. water per resident (2020 = 100)</h3><p class="cs">English learners: DESE, each October. Water: MassDEP RGPCD.</p><div class="cw"><canvas id="w2"></canvas></div>
+<div class="co amber"><strong>How to read it:</strong> MassDEP divides home water by the population the water system reports serving. If that count misses residents, water per resident rises. It fell 7%. Conservation, leak repairs and higher bills can also pull it down, so a falling line doesn't rule out added people.</div></div>
+<div class="cd"><h3>What 1% of city water is</h3><p class="cs">Using the 5.6 million gallons a day in former councilor John Michitson's public post.</p>
+<table><thead><tr><th>Span</th><th class="r">1% of use</th></tr></thead><tbody>
+<tr><td>1 day</td><td class="r">56,000 gal</td></tr><tr><td>30 days</td><td class="r">1.68M gal</td></tr><tr><td class="b">120 days (the city's four-month estimate)</td><td class="r b">6.72M gal</td></tr><tr><td>1 year</td><td class="r">20.4M gal</td></tr>
+<tr><td>Residents that equals, at 51 gal each</td><td class="r">≈1,100</td></tr></tbody></table>
+<div class="co amber"><strong>Note:</strong> 5.6M gallons a day comes from Michitson's post, not a published city figure. The city's annual statistical reports to MassDEP would confirm it; see Records &amp; Questions.</div></div></div>
+</div>
+
+<!-- SHELTER -->
+<div class="tab" id="shelter">
+<div class="co red"><strong>Key finding:</strong> The state's shelter count fell 64% from April 2024 to September 2025. Haverhill's held between 64 and 80 families in every one of the 13 reports read. On 18 Sep 2025 the state stopped listing towns, and more than half of families leaving shelter now move into private rentals, many paid for with HomeBASE. The state doesn't report which town they move to.</div>
+<div class="kg"><div class="kpi blue"><div class="v">64–80</div><div class="lb">Haverhill shelter families</div></div><div class="kpi red"><div class="v">−64%</div><div class="lb">State shelter count</div></div><div class="kpi amber"><div class="v">56%</div><div class="lb">Exits to private rentals*</div></div><div class="kpi green"><div class="v">11% → 58%</div><div class="lb">Exits' share of spending</div></div></div>
+<div class="g g2"><div class="cd full"><h3>Shelter families, Haverhill vs. the state (18 Apr 2024 = 100)</h3><p class="cs">Each point is one bi-weekly state report. Haverhill 71 → 64 families; state 7,495 → 2,709.</p><div class="cw tall"><canvas id="s1"></canvas></div>
+<p class="src">Source: A&amp;F/EOHLC bi-weekly Emergency Assistance reports to House and Senate Ways and Means, municipal appendix, 13 reports from 18 Apr 2024 to 4 Sep 2025 (incl. SD.3359, SD.2694, SD.3060, SD.3158, SD.3178). State total includes rapid-track families; Haverhill had none.</p></div></div>
+<div class="g g2"><div class="cd"><h3>Exits' share of state shelter spending</h3><p class="cs">Exits spending is mostly HomeBASE rent help. Share = exits ÷ (shelter + exits).</p><div class="cw"><canvas id="s2"></canvas></div>
+<p class="src">Source: bi-weekly EA reports HD5125 (8 Sep 2025), SD4220 (8 Sep 2026), SD4288 (5 Oct 2026). Exits $99.4M, $153.7M, $42.9M; shelter $819.8M, $286.8M, $31.1M. FY27 runs to 1 Oct 2026.</p></div>
+<div class="cd"><h3>Where families went: 259 exits, 21 Aug–3 Sep 2025*</h3>
+<table><thead><tr><th>Destination</th><th class="r">Families</th><th class="r">Share</th></tr></thead><tbody>
+<tr><td class="b">Private rental, with or without HomeBASE</td><td class="r b">144</td><td class="r b">56%</td></tr>
+<tr><td>Subsidized housing</td><td class="r">23</td><td class="r">9%</td></tr>
+<tr><td>Other stable housing</td><td class="r">4</td><td class="r">2%</td></tr>
+<tr><td>Unknown</td><td class="r">88</td><td class="r">34%</td></tr></tbody></table>
+<p class="src">*Bridge shelter only, one two-week window. Source: SD.3178. No report gives the town families move to.</p>
+<div class="co amber"><strong>Why the drop isn't the story:</strong> a family in a HomeBASE rental leaves the shelter count but still lives somewhere. With no HomeBASE count by town, a falling shelter number says nothing about how many families live in Haverhill.</div></div></div>
+<div class="cd"><h3>The town count that stopped</h3>
+<table><thead><tr><th>Date</th><th>What the record shows</th></tr></thead><tbody>
+<tr><td class="b">4 Sep 2025</td><td>Last report with a town table (SD.3178). Haverhill: 64 families.</td></tr>
+<tr><td class="b">18 Sep 2025</td><td>Table gone (SD.3216). Cover note: spending under line item 1599-0514, which required counts "delineated by municipality," was complete.</td></tr>
+<tr><td class="b">Every report since</td><td>Cites Chapter 1 of the Acts of 2025, §10, which still lists "reporting under item 1599-0514." The row is still labeled "by municipality" but holds one statewide number.</td></tr>
+<tr><td class="b">3 Dec 2026</td><td>The state dashboard shows Haverhill only as a range: 1–50 families.</td></tr></tbody></table>
+<p class="src">Sources: SD.3178, SD.3216, malegislature.gov; Acts of 2023 Ch. 77 item 1599-0514(ii); Acts of 2025 Ch. 1 §10. Whether §10 still requires town counts is our reading, not a court ruling.</p></div>
+</div>
+
+<!-- SCHOOLS -->
+<div class="tab" id="schools">
+<div class="co red"><strong>Key finding:</strong> Haverhill students whose first language isn't English rose 75% in five years (1,310 to 2,292), against 15% statewide. Total enrollment barely changed (7,771 to 7,732), so students whose first language is English fell.</div>
+<div class="kg"><div class="kpi red"><div class="v">+75%</div><div class="lb">Non-English-first, 5 yrs</div></div><div class="kpi blue"><div class="v">+15%</div><div class="lb">Same, statewide</div></div><div class="kpi amber"><div class="v">1,142</div><div class="lb">English learners 2025–26</div></div><div class="kpi green"><div class="v">7,732</div><div class="lb">Total enrollment 2025–26</div></div></div>
+<div class="g g2"><div class="cd"><h3>Haverhill students by language, 2015–16 to 2025–26</h3><p class="cs">Students each October.</p><div class="cw"><canvas id="e1"></canvas></div></div>
+<div class="cd"><h3>First language not English: Haverhill vs. state (2020–21 = 100)</h3><p class="cs">Haverhill 1,310 → 2,292; state 213,256 → 245,584.</p><div class="cw"><canvas id="e2"></canvas></div></div></div>
+<div class="g g2"><div class="cd full"><h3>Total enrollment, Haverhill Public Schools</h3><div class="cw"><canvas id="e3"></canvas></div>
+<p class="src">Source: DESE enrollment by selected population, <a href="https://educationtocareer.data.mass.gov/">educationtocareer.data.mass.gov</a> dataset t8td-gens (updated 10/23/2026), district 01280000. 2025–26 total matches DESE school profiles.</p>
+<div class="co amber"><strong>What this can't show:</strong> language and English-learner status say nothing about immigration status, arrival date or shelter placement. School counts show children, not adults, so they can't show how many people share each home.</div></div></div>
+<div class="co blue"><strong>Results:</strong> in 2026, 26% of Haverhill students in grades 3–8 met or exceeded expectations in English and 29% in math, against 40% and 41% statewide. The four-year graduation rate jumped to 86.7% in 2025 (state 89.3%). More than one in four students was chronically absent in 2026 (26.2%, state 17.1%).</div>
+<div class="g g2"><div class="cd"><h3>MCAS English, grades 3–8: met or exceeded expectations</h3><p class="cs">Spring tests by school year. No MCAS in 2020.</p><div class="cw"><canvas id="e4"></canvas></div></div>
+<div class="cd"><h3>MCAS math, grades 3–8: met or exceeded expectations</h3><p class="cs">Spring tests by school year. No MCAS in 2020.</p><div class="cw"><canvas id="e5"></canvas></div></div></div>
+<div class="g g2"><div class="cd"><h3>Four-year graduation rate</h3><p class="cs">Cohort graduating that spring.</p><div class="cw"><canvas id="e6"></canvas></div></div>
+<div class="cd"><h3>Chronically absent students</h3><p class="cs">Missed 10% or more of days enrolled, end of year.</p><div class="cw"><canvas id="e7"></canvas></div></div></div>
+<div class="cd"><p class="src">Source: DESE via educationtocareer.data.mass.gov: MCAS Achievement Results (i9w6-niyt, all students, grades 3–8), High School Graduation Rates (n2xa-p822, 4-year), Student Attendance (ak6h-9k7x, end of year). Read 12/11/2026.</p></div>
+</div>
+
+<!-- STATE AID -->
+<div class="tab" id="aid">
+<div class="co red"><strong>Key finding:</strong> State aid to Haverhill doubled in twelve years, from $55.7M in FY2015 to $111.1M in FY2027. Chapter 70 school aid drove it, rising from $45.1M to $96.4M.</div>
+<div class="kg"><div class="kpi blue"><div class="v">$111.1M</div><div class="lb">Total aid FY27</div></div><div class="kpi red"><div class="v">$96.4M</div><div class="lb">Chapter 70 FY27</div></div><div class="kpi green"><div class="v">$12.6M</div><div class="lb">Unrestricted local aid FY27</div></div><div class="kpi amber"><div class="v">2.0×</div><div class="lb">Total aid since FY15</div></div></div>
+<div class="g g2"><div class="cd full"><h3>State aid to Haverhill, FY2006–FY2027 ($M)</h3><p class="cs">Cherry sheet receipts, final budget. Unrestricted local aid (UGGA) starts in FY2010, when the state merged its older general aid lines into it. FY2026 and FY2027 are budgeted amounts, not year-end actuals.</p><div class="cw tall"><canvas id="a1"></canvas></div>
+<p class="src">Source: Massachusetts DOR Division of Local Services, <a href="https://dls-gw.dor.state.ma.us/reports/rdPage.aspx?rdReport=CherrySheets.cherrysheetdetail_main">Cherry Sheet Detail by Program</a>, Municipalities, Receipts, Final Budget. Read 12/11/2026.</p></div></div>
+<div class="g g2"><div class="cd"><h3>What the state's checkbook paid the city, FY2025 ($M)</h3><p class="cs">CTHRU payments to vendor "City of Haverhill," top 10 programs. Total $125.2M.</p><div class="cw tall"><canvas id="a2"></canvas></div>
+<p class="src">Source: Office of the Comptroller, <a href="https://cthru.data.socrata.com/resource/pegc-naaa.json">CTHRU spending</a>, budget fiscal year 2025. Read 12/11/2026.</p></div>
+<div class="cd"><h3>Reading the two sources</h3>
+<div class="co amber"><strong>Why the checkbook's totals can't show the trend:</strong> CTHRU records each payment as the state sends it. For FY2010 it shows $1.3M of Chapter 70 paid to the city, against $35.4M on the cherry sheet. Older aid was recorded differently, so much of CTHRU's rise from $24.3M (FY2010) to $125.2M (FY2025) reflects how payments were recorded, not new aid. The cherry sheet chart above is the trend.</div>
+<div class="co amber"><strong>Why FY2025 doesn't match either:</strong> CTHRU shows $76.8M of Chapter 70 paid to the city in FY2025; the cherry sheet lists $88.0M. The checkbook can record payments net of state charges, and it splits some aid across vendors: the Haverhill Retirement Board received $1.9M of Chapter 70 school aid in FY2025.</div>
+<div class="co blue"><strong>Shelter money to the city:</strong> CTHRU shows $50,000 in FY2024 and $50,000 in FY2025 from shelter-related lines. Shelter money went to providers; almost none was paid to the city itself.</div>
+<div class="co blue"><strong>What's included:</strong> CTHRU also counts grants and one-time money, such as $8.3M for local community development projects and $1.5M for DESE HVAC work in FY2025. Those aren't recurring aid.</div></div></div>
+</div>
+
+<!-- PAYROLL -->
+<div class="tab" id="payroll">
+<div class="co red"><strong>Key finding:</strong> City salaries and wages rose 77% in eleven years, from $76.7M in FY2015 to $135.8M in FY2026. Reported employees nearly doubled, from 1,520 to 2,921, with most of the jump in the last three years.</div>
+<div class="kg"><div class="kpi red"><div class="v">$135.8M</div><div class="lb">Salaries &amp; wages FY26</div></div><div class="kpi blue"><div class="v">+77%</div><div class="lb">Since FY2015</div></div><div class="kpi amber"><div class="v">2,921</div><div class="lb">Employees reported FY26</div></div><div class="kpi green"><div class="v">2,051 → 2,921</div><div class="lb">Employees, FY23 to FY26</div></div></div>
+<div class="g g2"><div class="cd"><h3>Total salaries &amp; wages, FY2004–FY2026 ($M)</h3><p class="cs">As the city reported them to the state.</p><div class="cw"><canvas id="p1"></canvas></div></div>
+<div class="cd"><h3>Employees reported, FY2004–FY2026</h3><p class="cs">Head count, as the city reported it to the state.</p><div class="cw"><canvas id="p2"></canvas></div></div></div>
+<div class="cd"><p class="src">Source: Massachusetts DOR Division of Local Services, Schedule A <a href="https://dls-gw.dor.state.ma.us/reports/rdPage.aspx?rdReport=ScheduleA.PesonnelExpenditures.PersonnelExpenditures">Personnel Expenditures</a> (Total Employees, Total Salaries &amp; Wages). Read 12/11/2026.</p>
+<div class="co amber"><strong>What this can't show:</strong> the state report gives citywide totals only, not salaries by department or by person, and figures are not adjusted for inflation. The employee count is what the city reports and may include part-time and seasonal staff; the jump from 2,051 to 2,886 in two years is large enough that the city should explain how it counts. Haverhill doesn't publish a salary list like Boston's; a records request would get one.</div></div>
+</div>
+
+<!-- CRIME -->
+<div class="tab" id="crime">
+<div class="co red"><strong>Key finding:</strong> Haverhill's violent crime rate fell 44% from 2016 to 2025, from 593 to 330 offenses per 100,000 people. It is still above the state's 301, because of aggravated assault: 316 per 100,000 in Haverhill against 239 statewide. Property crime runs well below the state rate.</div>
+<div class="kg"><div class="kpi red"><div class="v">330</div><div class="lb">Violent crime per 100K, 2025</div></div><div class="kpi blue"><div class="v">301</div><div class="lb">Massachusetts, 2025</div></div><div class="kpi amber"><div class="v">316 vs 239</div><div class="lb">Aggravated assault, Haverhill vs MA</div></div><div class="kpi green"><div class="v">674</div><div class="lb">Property crime per 100K (MA 1,038)</div></div></div>
+<div class="g g2"><div class="cd"><h3>Violent crime per 100,000 people, 2016–2025</h3><p class="cs">Haverhill Police Department vs. Massachusetts and the U.S.</p><div class="cw"><canvas id="c1"></canvas></div></div>
+<div class="cd"><h3>Aggravated assault per 100,000 people</h3><p class="cs">The offense that keeps Haverhill above the state.</p><div class="cw"><canvas id="c2"></canvas></div></div></div>
+<div class="g g2"><div class="cd"><h3>Property crime per 100,000 people</h3><div class="cw"><canvas id="c3"></canvas></div></div>
+<div class="cd"><h3>Offenses reported, 2016 vs. 2025</h3><table><thead><tr><th>Offense</th><th class="r">2016</th><th class="r">2025</th></tr></thead><tbody>
+<tr><td class="b">Violent crime</td><td class="r b">373</td><td class="r b">225</td></tr>
+<tr><td>Homicide</td><td class="r">1</td><td class="r">0</td></tr>
+<tr><td>Rape</td><td class="r">20</td><td class="r">1</td></tr>
+<tr><td>Robbery</td><td class="r">37</td><td class="r">8</td></tr>
+<tr><td>Aggravated assault</td><td class="r">315</td><td class="r">216</td></tr>
+<tr><td class="b">Property crime</td><td class="r b">989</td><td class="r b">460</td></tr>
+<tr><td>Burglary</td><td class="r">247</td><td class="r">41</td></tr>
+<tr><td>Larceny-theft</td><td class="r">653</td><td class="r">381</td></tr>
+<tr><td>Motor vehicle theft</td><td class="r">82</td><td class="r">37</td></tr></tbody></table>
+<div class="co amber"><strong>Ask before citing:</strong> Haverhill reported 1 rape in 2025 against 20 in 2016, and burglaries fell from 186 in 2018 to 62 in 2022. Drops that sharp can come from how offenses are recorded and reported, not only from less crime. The police department can say which.</div></div></div>
+<div class="cd"><p class="src">Source: FBI Crime Data Explorer (cde.ucr.cjis.gov), Haverhill Police Department ORI MA0051100, read 12/11/2026 through the summarized API the explorer itself calls (data through 11/2026). Rates per 100,000 are the monthly series summed over each year; Massachusetts and U.S. rates come from the same response. 2025 Haverhill population as covered by the FBI: 68,267.</p></div>
+</div>
+
+<!-- PENSION -->
+<div class="tab" id="pension">
+<div class="co red"><strong>Key finding:</strong> The Haverhill Retirement System was 73.7% funded on 1 January 2026, up from 69.4% two years earlier. It owes $455.3M in earned benefits against $335.5M in assets, a $119.8M gap. The retirement board's funding schedule closes it by 2032, with employer payments of $27.0M in FY2027 rising to $28.5M in FY2028.</div>
+<div class="kg"><div class="kpi green"><div class="v">73.7%</div><div class="lb">Funded, Jan 2026</div></div><div class="kpi red"><div class="v">$119.8M</div><div class="lb">Unfunded liability</div></div><div class="kpi blue"><div class="v">$27.0M</div><div class="lb">Employer payment FY27</div></div><div class="kpi amber"><div class="v">2032</div><div class="lb">Scheduled full funding</div></div></div>
+<div class="cd"><h3>Funded status, last two valuations</h3><table><thead><tr><th>Valuation date</th><th class="r">Earned benefits (liability)</th><th class="r">Assets (actuarial)</th><th class="r">Unfunded</th><th class="r">Funded</th></tr></thead><tbody>
+<tr><td>1 Jan 2024</td><td class="r">$432.3M</td><td class="r">$299.9M</td><td class="r">$132.5M</td><td class="r">69.4%</td></tr>
+<tr><td class="b">1 Jan 2026</td><td class="r b">$455.3M</td><td class="r b">$335.5M</td><td class="r b">$119.8M</td><td class="r b">73.7%</td></tr></tbody></table>
+<p class="src">Source: Haverhill Retirement System, Actuarial Valuation as of January 1, 2026, published by PERAC on mass.gov. Read 12/11/2026.</p>
+<div class="co amber"><strong>What this can't show:</strong> the 2032 date assumes the system earns its assumed return every year; a bad market year pushes it out. These figures cover pensions only. Retiree health care (OPEB) is a separate liability in the city's audited financial statements, not yet on this page.</div></div>
+</div>
+
+<!-- HOUSING -->
+<div class="tab" id="housing">
+<a class="cd link-card" href="haverhill-market-report.html"><h3>Haverhill Housing Market Report →</h3><p class="cs">Single family, condo and multi-family sales, prices, days on market and supply, benchmarked against Essex County and Massachusetts. MLS PIN data, updated daily.</p></a>
+</div>
+
+<!-- RECORDS -->
+<div class="tab" id="records">
+<div class="co blue"><strong>What would settle it:</strong> we found none of these records posted. Each takes a public records request under G.L. c.66 §10, to the agency or city records access officer. Ask for every year from 2015 to 2025 so the trend shows.</div>
+<div class="g g2"><div class="cd"><h3>Records the state holds</h3><table><thead><tr><th>Record</th><th>Who holds it</th></tr></thead><tbody>
+<tr><td>Shelter families in Haverhill, Sep 2025 to now</td><td>EOHLC</td></tr>
+<tr><td>Adults and children in those families</td><td>EOHLC</td></tr>
+<tr><td>HomeBASE households with Haverhill addresses, and their size</td><td>EOHLC</td></tr>
+<tr><td>Haverhill's annual statistical reports: water pumped, lost, home use</td><td>MassDEP</td></tr>
+<tr><td>Students new to U.S. schools, by year</td><td>DESE</td></tr></tbody></table></div>
+<div class="cd"><h3>Records City Hall holds</h3><table><thead><tr><th>Record</th><th>Who holds it</th></tr></thead><tbody>
+<tr><td>Metered water by customer class, by month</td><td>Water Division</td></tr>
+<tr><td>Use per residential account: median and top 10%</td><td>Water billing</td></tr>
+<tr><td>New students enrolled, and homeless students</td><td>Haverhill Public Schools</td></tr>
+<tr><td>Overcrowding and rooming-house complaints</td><td>Inspectional Services, Board of Health</td></tr>
+<tr><td>New housing units connected to water</td><td>Water Division, Building Department</td></tr>
+<tr><td>Salaries by department and position</td><td>City Auditor</td></tr></tbody></table></div></div>
+<div class="g g2"><div class="cd"><h3>Questions for the state</h3><table><tbody>
+<tr><td>Why drop town counts when the 2025 law still lists that reporting?</td></tr>
+<tr><td>How many shelter families are in Haverhill now? (Last exact count: 64, on 4 Sep 2025.)</td></tr>
+<tr><td>How many people are in those families? (The reports count families only.)</td></tr>
+<tr><td>How many HomeBASE households rent in Haverhill?</td></tr>
+<tr><td>Where did the Hotel Closure Plan Report go? (The mass.gov link returns a 404.)</td></tr></tbody></table></div>
+<div class="cd"><h3>Questions for City Hall</h3><table><tbody>
+<tr><td>Why wasn't the Merrimack River well, authorized in 2016, built then?</td></tr>
+<tr><td>How much water do businesses use?</td></tr>
+<tr><td>How much water leaks before a meter?</td></tr>
+<tr><td>Has top-end use per unit grown since 2015?</td></tr>
+<tr><td>How did the city's reported employee count rise from 2,051 to 2,886 in two years?</td></tr>
+<tr><td>Why did reported rapes fall from 20 (2016) to 1 (2025), and burglaries from 186 (2018) to 62 (2022)? Did recording change?</td></tr></tbody></table>
+<p class="src">2016 well: Mayor Melinda Barrett to CBS Boston. July 2028 expected completion: City of Haverhill radial collector well project page.</p></div></div>
+</div>
+
+</div><!-- /ct -->
+
+<div class="footer">Compiled December 2026 · Water: MassDEP · Shelter: A&amp;F/EOHLC bi-weekly reports, session laws · Schools: DESE · State aid: DOR Division of Local Services, CTHRU · Payroll: DLS Schedule A · Housing: MLS PIN<br>Data file: <a href="data/all-things-haverhill.json">all-things-haverhill.json</a> · <a href="https://massachusettsdatahub.com/">MA Data Hub</a></div>
+
+<script>
+Chart.defaults.font.family="'DM Sans',sans-serif";Chart.defaults.font.size=12;Chart.defaults.plugins.legend.labels.boxWidth=12;
+// Three primaries only (hub-theme.css): Bay Blue, Berkshire Green, and #A81733 as the cranberry chart mark.
+// Green/red sit in the validator's 6-8 CVD band, so every line is also named at its end and differs in width or dash.
+var G='rgba(0,0,0,.06)',I={},B='#14558F',R='#A81733',GN='#388557',GNT='#2A6B44';
+// Names each line at its last point, so identity never rests on color alone.
+var endLabel={id:'endLabel',afterDatasetsDraw:function(ch,a,o){if(!o||!o.on)return;var x=ch.ctx,ys=[];ch.data.datasets.forEach(function(d,i){var m=ch.getDatasetMeta(i);if(m.hidden)return;var p=m.data[m.data.length-1];ys.push({y:p.y,x:p.x,t:d.label,c:d.lc||d.borderColor,v:o.fmt?o.fmt(d.data[d.data.length-1]):''})});ys.sort(function(a,b){return a.y-b.y});for(var k=1;k<ys.length;k++)if(ys[k].y-ys[k-1].y<16)ys[k].y=ys[k-1].y+16;x.save();x.font="600 12px 'DM Sans',sans-serif";x.textBaseline='middle';ys.forEach(function(e){x.fillStyle=e.c;x.fillText(e.t+(e.v?' '+e.v:''),e.x+8,e.y)});x.restore()}};
+Chart.register(endLabel);
+function sc(id,cfg){var e=Chart.getChart(id);if(e)e.destroy();return new Chart(document.getElementById(id),cfg);}
+function ln(label,data,c,w,extra){var d={label:label,data:data,borderColor:c,backgroundColor:c,borderWidth:w||2,pointRadius:3,pointHoverRadius:6,tension:0,fill:false};for(var k in extra)d[k]=extra[k];return d;}
+function opts(o){return{responsive:true,maintainAspectRatio:false,layout:{padding:{right:o.pad||120}},interaction:{mode:'index',intersect:false},plugins:{legend:{display:!!o.legend,position:'top'},endLabel:{on:o.end!==false,fmt:o.efmt},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+(o.tfmt?o.tfmt(c.raw):c.raw)}}}},scales:{y:{min:o.min,max:o.max,ticks:{callback:o.yfmt||function(v){return v}},grid:{color:G}},x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:o.xt||8}}}};}
+function showTab(id,btn){document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active')});btn.classList.add('active');if(!I[id]){I[id]=1;init(id);}}
+var idx=function(a){var b=a[0];return a.map(function(v){return Math.round(v/b*100)})};
+var M=function(a){return a.map(function(v){return +(v/1e6).toFixed(1)})};
+
+function init(id){
+if(id==='water'){
+var Y=['2020','2021','2022','2023','2024','2025'];
+sc('w1',{type:'line',data:{labels:Y,datasets:[
+ ln('North Andover',[75,66,78,65,70,68],GN,1.5,{lc:GNT}),ln('Andover',[95,82,79,63,68,64],GN,1.5,{lc:GNT}),
+ ln('Methuen',[64,56,59,54,58,59],GN,1.5,{lc:GNT}),ln('Lawrence',[47,45,50,49,43,43],GN,1.5,{lc:GNT}),
+ ln('Haverhill',[55,53,55,52,52,51],R,3),
+ ln('State standard',[65,65,65,65,65,65],B,2,{borderDash:[6,5],pointRadius:0})]},
+ options:opts({min:40,max:100,efmt:function(v){return v},tfmt:function(v){return v+' gal'}})});
+sc('w2',{type:'line',data:{labels:Y,datasets:[ln('English learners',idx([745,786,889,1021,1170,1142]),B,2.5),ln('Water per resident',idx([55,53,55,52,52,51]),R,2.5)]},options:opts({min:80,max:170,efmt:function(v){return v}})});
+}
+if(id==='shelter'){
+var D=['Apr 24','Jun 24','Jul 24','Oct 24','Dec 24','Feb 25','Apr 25','May 25','May 25 ','Jun 25','Jul 25','Aug 25','Sep 25'];
+var hv=[71,76,78,78,76,70,76,74,80,80,74,70,64],st=[7495,7377,7367,7327,6878,5952,5183,4800,4369,4088,3439,2899,2709];
+sc('s1',{type:'line',data:{labels:D,datasets:[ln('Haverhill',idx(hv),R,3),ln('State',idx(st),B,2.5)]},options:opts({min:0,max:120,efmt:function(v){return v}})});
+var ex=[99.4,153.7,42.9],sh=[819.8,286.8,31.1];
+sc('s2',{type:'line',data:{labels:['FY25','FY26','FY27 so far'],datasets:[ln('Exits share',ex.map(function(e,i){return Math.round(100*e/(e+sh[i]))}),R,3)]},options:opts({min:0,max:70,end:true,pad:70,efmt:function(v){return v+'%'},yfmt:function(v){return v+'%'},tfmt:function(v){return v+'%'}})});
+}
+if(id==='schools'){
+var S=['2015–16','2016–17','2017–18','2018–19','2019–20','2020–21','2021–22','2022–23','2023–24','2024–25','2025–26'];
+sc('e1',{type:'line',data:{labels:S,datasets:[ln('Non-English first',[1086,1206,1240,1364,1236,1310,1634,1871,2080,2291,2292],B,2.5),ln('English learners',[499,651,765,768,776,745,786,889,1021,1170,1142],R,2.5)]},options:opts({min:0,max:2500,pad:180,efmt:function(v){return v.toLocaleString()},yfmt:function(v){return v.toLocaleString()}})});
+var S5=S.slice(5);
+sc('e2',{type:'line',data:{labels:S5,datasets:[ln('Haverhill',idx([1310,1634,1871,2080,2291,2292]),R,3),ln('State',idx([213256,218070,228169,237854,249477,245584]),B,2.5)]},options:opts({min:80,max:200,efmt:function(v){return v}})});
+sc('e3',{type:'line',data:{labels:S,datasets:[ln('Total enrollment',[7324,7452,7499,8047,8063,7771,7738,7775,7882,7940,7732],GN,2.5,{lc:GNT})]},options:opts({min:0,max:9000,pad:150,efmt:function(v){return v.toLocaleString()},yfmt:function(v){return v.toLocaleString()}})});
+}
+if(id==='aid'){
+var F=[];for(var y=2006;y<=2027;y++)F.push('FY'+String(y).slice(2));
+sc('a1',{type:'line',data:{labels:F,datasets:[ln('Total aid',M([44060534,47026525,49196648,50482317,46005952,44919192,45312438,50478079,54319367,55669866,57300674,60904505,63963125,66431217,70537711,75708084,77708534,87763484,96580387,102220308,108266732,111097477]),B,3),ln('Chapter 70',M([31984671,33057731,34988016,36078018,35356458,34622057,35966744,40527259,44126723,45091781,46462498,49625635,52474585,54644839,58353924,63349956,64982436,73906310,82633811,87968052,94219635,96427042]),R,2.5),ln('Unrestricted local aid',[null,null,null,null].concat(M([8659369,8312994,7711930,8312994,8509496,8745480,9060317,9449911,9818458,10162104,10436481,10436481,10801758,11385053,11749375,12101856,12234976,12631775])),GN,2,{lc:GNT,borderDash:[4,3]})]},options:opts({min:0,max:120,pad:130,xt:11,efmt:function(v){return '$'+v+'M'},yfmt:function(v){return '$'+v+'M'},tfmt:function(v){return '$'+v+'M'}})});
+var P=[['School aid (Ch. 70)',76.8],['Unrestricted local aid',12.1],['Community development',8.3],['Special education grants',2.5],['Title I grants',2.4],['MassWorks infrastructure',2.0],['DESE HVAC',1.5],['Environmental grants',1.5],['Charter reimbursement',1.4],['Local meals tax',1.3]];
+sc('a2',{type:'bar',data:{labels:P.map(function(p){return p[0]}),datasets:[{data:P.map(function(p){return p[1]}),backgroundColor:B,borderRadius:4,barThickness:16}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,layout:{padding:{left:12}},plugins:{legend:{display:false},endLabel:{on:false},tooltip:{callbacks:{label:function(c){return '$'+c.raw+'M'}}}},scales:{x:{min:0,max:80,ticks:{callback:function(v){return '$'+v+'M'}},grid:{color:G}},y:{grid:{display:false}}}}});
+}
+if(id==='schools'){
+var MY=['2017','2018','2019','2020','2021','2022','2023','2024','2025','2026'],P100=function(v){return v+'%'};
+var po={min:0,max:60,pad:110,efmt:P100,yfmt:P100,tfmt:P100};
+sc('e4',{type:'line',data:{labels:MY,datasets:[ln('Haverhill',[36,36,39,null,32,25,28,25,28,26],R,3,{spanGaps:false}),ln('State',[49,51,52,null,46,41,42,39,42,40],B,2.5)]},options:opts(po)});
+sc('e5',{type:'line',data:{labels:MY,datasets:[ln('Haverhill',[34,33,36,null,18,23,25,29,29,29],R,3),ln('State',[48,48,49,null,33,39,41,41,41,41],B,2.5)]},options:opts(po)});
+var GY=[];for(var y=2010;y<=2025;y++)GY.push(String(y));
+sc('e6',{type:'line',data:{labels:GY,datasets:[ln('Haverhill',[66.2,67.1,69.6,72.9,74.5,73.4,74.4,80.0,80.5,81.1,80.4,81.3,82.2,79.2,78.6,86.7],R,3),ln('State',[82.1,83.4,84.7,85.0,86.1,87.3,87.5,88.3,87.9,88.0,89.0,89.8,90.1,89.2,88.4,89.3],B,2.5)]},options:opts({min:50,max:100,pad:110,xt:8,efmt:P100,yfmt:P100,tfmt:P100})});
+sc('e7',{type:'line',data:{labels:['2018','2019','2020','2021','2022','2023','2024','2025','2026'],datasets:[ln('Haverhill',[23.0,20.3,19.3,29.2,41.0,35.0,29.1,27.2,26.2],R,3),ln('State',[13.2,12.9,13.0,17.7,27.7,22.2,19.7,18.8,17.1],B,2.5)]},options:opts({min:0,max:45,pad:110,efmt:P100,yfmt:P100,tfmt:P100})});
+}
+if(id==='crime'){
+var CY=['2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'],r0=function(v){return Math.round(v)};
+var co=function(mx){return opts({min:0,max:mx,pad:160,efmt:r0,tfmt:function(v){return v+' per 100K'}})};
+sc('c1',{type:'line',data:{labels:CY,datasets:[ln('Haverhill',[593.4,618.2,559.3,524.0,474.9,578.9,579.0,510.9,411.1,329.6],R,3),ln('Massachusetts',[379.8,358.2,341.5,330.0,311.8,302.4,325.7,327.4,317.8,301.1],B,2.5),ln('U.S.',[399.5,397.4,384.8,381.0,399.3,360.6,398.1,385.5,363.4,329.8],GN,2,{lc:GNT,borderDash:[5,4]})]},options:co(700)});
+sc('c2',{type:'line',data:{labels:CY,datasets:[ln('Haverhill',[501.2,526.5,478.0,475.5,424.9,529.7,552.3,482.6,387.8,316.4],R,3),ln('Massachusetts',[267.7,251.9,243.6,242.0,237.6,233.0,255.3,258.6,251.2,239.1],B,2.5)]},options:co(600)});
+sc('c3',{type:'line',data:{labels:CY,datasets:[ln('Haverhill',[1573.6,1456.3,1402.8,1321.7,1006.0,843.8,803.2,834.2,932.9,673.8],R,3),ln('Massachusetts',[1558.6,1440.7,1277.3,1184.9,1069.5,1009.7,1086.4,1149.7,1127.0,1037.5],B,2.5),ln('U.S.',[2469.1,2372.3,2206.7,2109.0,1955.3,1760.9,1998.0,1949.9,1766.0,1551.9],GN,2,{lc:GNT,borderDash:[5,4]})]},options:co(2600)});
+}
+if(id==='payroll'){
+var PF=[];for(var y=2004;y<=2026;y++)PF.push('FY'+String(y).slice(2));
+sc('p1',{type:'line',data:{labels:PF,datasets:[ln('Salaries',M([68044403,63060027,64649310,64636815,68968112,70338327,69798063,66431369,71752354,74280347,75565397,76694540,77676782,80043273,84384965,89464568,91155179,95764073,105898687,115388392,120395687,129136614,135848609]),R,3)]},options:opts({min:0,max:160,pad:120,xt:9,efmt:function(v){return '$'+v+'M'},yfmt:function(v){return '$'+v+'M'},tfmt:function(v){return '$'+v+'M'}})});
+sc('p2',{type:'line',data:{labels:PF,datasets:[ln('Employees',[1200,1200,1113,1212,1347,1340,1090,1035,1223,1517,1530,1520,1482,1510,1776,1794,1814,1966,1964,2051,2488,2886,2921],B,3)]},options:opts({min:0,max:3500,pad:120,xt:9,efmt:function(v){return v.toLocaleString()},yfmt:function(v){return v.toLocaleString()}})});
+}
+}
+var h=location.hash.slice(1),hb=document.querySelector('nav button[onclick*="\''+h+'\'"]');
+if(h&&document.getElementById(h)&&hb){showTab(h,hb)}else{I['water']=1;init('water');}
+</script>
+</body>
+</html>
