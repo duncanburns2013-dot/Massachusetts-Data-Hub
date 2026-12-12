@@ -120,7 +120,7 @@ jobs:
           # git status, not git diff: the first backfill CREATES data/mls-history.json, and
           # git diff only reports tracked files — a brand-new cache would read as "no
           # change" and be thrown away instead of committed.
-          if [ -n "$(git status --porcelain -- ma-housing-dashboard.html haverhill-market-report.html MASTER_DATA.md data/mls-history.json data/price-distribution-latest.json data/housing-history-latest.json)" ]; then
+          if [ -n "$(git status --porcelain -- ma-housing-dashboard.html haverhill-market-report.html MASTER_DATA.md data/mls-history.json data/price-distribution-latest.json data/housing-history-latest.json data/mls-ytd-latest.json)" ]; then
             echo "changed=true"  >> $GITHUB_OUTPUT
           else
             echo "changed=false" >> $GITHUB_OUTPUT
@@ -137,6 +137,10 @@ jobs:
           # fatals on a pathspec that matches nothing — which broke every nightly.
           if [ -f data/mls-history.json ]; then
             git add data/mls-history.json
+          fi
+          # Written weekly by update-mls-figures.py for all-things-haverhill.html.
+          if [ -f data/mls-ytd-latest.json ]; then
+            git add data/mls-ytd-latest.json
           fi
           git commit -m "Auto-update: MLS PIN figures $(date -u +'%Y-%m-%d')"
           # Retry push, rebasing on each rejection. Two outcomes have to be told

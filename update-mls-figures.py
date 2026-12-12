@@ -1281,6 +1281,41 @@ MA.write_text(ma, encoding="utf-8")
 MD.write_text(md, encoding="utf-8")
 
 
+# ---------- YEAR-TO-DATE FILE (all-things-haverhill.html, Housing tab) ----------
+#
+# That page plots CALENDAR years from data/mls-history.json and needs the current
+# year as a separate, honestly labelled year-to-date point -- not the trailing-12mo
+# tail, which straddles two calendar years. Same filter, same aggregate(), a
+# CloseDate window of Jan 1 to today. Until a backfill adds last year to the
+# history cache (each January), last year's full-year cells ride along here too,
+# so the page never shows a gap at the rollover.
+#
+# Weekly (Sundays), or whenever the file is missing or from another year: the
+# statewide pass is the expensive one and a week-old YTD figure is fine. A failed
+# fetch keeps the previous file rather than writing a partial one.
+YTD_PATH = REPO / "data" / "mls-ytd-latest.json"
+YTD_CELLS = [("haverhill", "sf"), ("haverhill", "co"), ("haverhill", "mf"), ("essex", "sf"), ("ma", "sf")]
+_ytd_old = json.loads(YTD_PATH.read_text(encoding="utf-8")) if YTD_PATH.exists() else {}
+if TODAY.weekday() == 6 or _ytd_old.get("year") != YEAR:
+    try:
+        _ytd = {"as_of": str(TODAY), "year": YEAR, "source": "MLS PIN via Bridge, closed sales by CloseDate; "
+                "same filter and aggregate() as the rest of update-mls-figures.py",
+                "years": {str(YEAR): {"window": "ytd", "cells": {}}}}
+        for _s, _p in YTD_CELLS:
+            _ytd["years"][str(YEAR)]["cells"][f"{_s}|{_p}|{YEAR}"] = aggregate(
+                fetch_closed_year(SCOPES[_s], PT_BY_LABEL[_p], YEAR))
+        if _cell_key("haverhill", "sf", YEAR - 1) not in HISTORY["cells"]:
+            _ytd["years"][str(YEAR - 1)] = {"window": "full", "cells": {
+                f"{_s}|{_p}|{YEAR - 1}": aggregate(fetch_closed_year(SCOPES[_s], PT_BY_LABEL[_p], YEAR - 1))
+                for _s, _p in YTD_CELLS}}
+        YTD_PATH.write_text(json.dumps(_ytd, indent=1), encoding="utf-8")
+        print(f"[mls-update] wrote {YTD_PATH.name} ({YEAR} to {TODAY})")
+    except (RuntimeError, BridgeRateLimited, urllib.error.URLError) as e:
+        print(f"::warning::[mls-update] year-to-date file not refreshed, previous kept: {e}")
+else:
+    print(f"[mls-update] {YTD_PATH.name} is current ({_ytd_old.get('as_of')}); refreshed Sundays")
+
+
 # ---------- REPORT + GUARD ----------
 
 all_changes = ma_changes + hav_changes + md_changes
