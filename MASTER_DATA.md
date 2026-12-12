@@ -824,8 +824,8 @@ them had no register row.
 | FL residential electricity — the dashboard’s low-rate comparison | 14.74¢/kWh (Sep 2026) | EIA Electric Power Monthly Table 5.6.A via API v2 | api.eia.gov/v2/electricity/retail-sales/data/ | 🔄 written by `update-energy-dashboard.py` |
 | **MA electric policy charges** | **3.663¢/kWh** — EE 2.292 + NMRS 0.625 + SMART 0.583 + EV 0.104 + RE 0.050 + PSPF 0.008 + ESMP 0.001 (was 3.789 for 1 Jul - 31 Aug 2026) | Eversource MA filed rates, Rate R1, Greater Boston, eff. 1 Sep 2026 | eversource.com/docs/default-source/rates-tariffs/ema-greater-boston-rates.pdf | ⏳ re-read by 2027-01-31 — the filed tariff, when the next rate change takes effect |
 | **Eversource R-1 bill at 600 kWh/month** | $225.75: supply 46.0%, distribution 26.1%, transmission 12.4%, **policy line items 9.7%**, customer charge 4.4%, decoupling and transition 1.2% (derived; policy items inside distribution and supply not counted) | Same rate summary; Basic Service fixed 17.323¢ from 1 Aug 2026 (NSTAR summary M.D.P.U. No. 1-26-E) | eversource.com/docs/default-source/rates-tariffs/ma-electric-supply-rate-archive/july-2026-summary-rate-table.pdf | ⏳ re-read by 2027-01-31 — the filed tariff, when the next rate change takes effect |
-| **MA gas policy charges** | **59.08¢/therm** — EE 41.70 + GSEP 17.38 | Eversource MA Summary of Gas Rates | eversource.com/docs/default-source/rates-tariffs/summary-rates-gas.pdf | ⏳ re-read by 2027-01-31 — the filed tariff, when the next rate change takes effect |
-| MA gas commodity cost | 38.42¢/therm (eff. 1 May 2026) — **less than the policy riders above** | Eversource MA Cost of Gas | eversource.com/…/ma-cost-of-gas | ⏳ re-read by 2027-01-31 — the filed tariff, when the next rate change takes effect |
+| **MA gas policy charges** | **60.39¢/therm** — EE 32.99 + GSEP 27.40, from 1 Nov 2026 (was 59.08 = EE 41.70 + GSEP 17.38) | Eversource Summary of NSTAR Gas Rates, R-1/R-3, eff. 1 Nov 2026 | eversource.com/docs/default-source/rates-tariffs/summary-rates-gas.pdf | ⏳ re-read by 2027-01-31 — the filed tariff, when the next rate change takes effect |
+| MA gas commodity cost | **83.41¢/therm** (NSTAR GAF, 1 Dec 2026 - 30 Apr 2027; 86.44¢ in Nov) — **more than the policy riders in winter**; was 38.42¢ from 1 May 2026, less than the riders in summer | DPU, Information on Gas Supply and Delivery Charges (docket 13036) | mass.gov/info-details/information-on-gas-supply-and-delivery-charges | ⏳ re-read by 2027-05-31 — the next seasonal cost of gas, 1 May |
 | MA electric distribution / transmission | 9.443¢ / 4.673¢ per kWh — excluded as infrastructure | same tariff | same | ⏳ re-read by 2027-01-31 — the filed tariff, when the next rate change takes effect |
 | MA pension-only unfunded (stock) | $42.1B · $14,877/household | Commonwealth ACFR FY2024; PERAC | See pension-dashboard.html | ⏳ re-read by 2027-03-31 — the annual comprehensive financial report |
 | MA state/local accrual in the burden model | **$0 — excluded by design**, see note below | Scope decision | — | 🔒 a scope decision this project made and records, not a measurement. It changes only if the model's boundary changes. |
@@ -1173,8 +1173,9 @@ wind), Solar Program Cost Adjustment and Grid Modernization *inside* the Distrib
 charge, unbroken out, and RPS/CES sits inside supply. NH's gas figure is a **ceiling** —
 the LDAC bundles mechanisms MA excludes. So the true gap is wider than stated.
 
-**Headline finding: Massachusetts gas policy charges (59.08¢/therm) cost more than the
-gas itself (38.42¢/therm).** The prior 18¢ placeholder understated it by over 3×.
+**Headline finding: Massachusetts gas policy charges cost more than the gas itself in summer,
+not in winter.** May to October 2026 the riders were 59.08¢/therm against 38.42¢ for the gas. From 1 Dec 2026 the gas costs
+83.41¢ and the riders 60.39¢. The prior 18¢ placeholder understated the riders by over 3×.
 
 Worth watching separately: **NH electricity rose 13.8% year over year while MA fell
 3.6%.** Whatever advantage NH holds on the meter is closing fast.

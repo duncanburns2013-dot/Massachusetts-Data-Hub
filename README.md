@@ -133,7 +133,7 @@ On that test, from the filed tariffs:
 | | Massachusetts | New Hampshire |
 |---|---|---|
 | Electric | **3.663¢/kWh** (from 1 Sep 2026) — EE 2.292, NMRS 0.625, SMART 0.583, EV 0.104, RE 0.050, PSPF 0.008, ESMP 0.001 | **0.618¢/kWh** — System Benefits Charge only |
-| Gas | **59.08¢/therm** — EE 41.70 + GSEP 17.38 | **16.30¢/therm** — Liberty LDAC |
+| Gas | **60.39¢/therm** — EE 32.99 + GSEP 27.40 (from 1 Nov 2026) | **16.30¢/therm** — Liberty LDAC |
 
 Excluded on both sides as infrastructure or mechanism: distribution, transmission,
 revenue decoupling, regulatory reconciliation, stranded cost, customer charge.
@@ -148,8 +148,10 @@ the Distribution charge, unbroken out, and RPS/CES sits inside supply. NH's gas 
 a *ceiling* — the LDAC bundles mechanisms MA excludes. So the real gap is wider than
 shown.
 
-The headline finding: **MA gas policy charges (59.08¢/therm) exceed the cost of the gas
-itself (38.42¢/therm).** The old 18¢ placeholder understated it by more than 3×.
+The headline finding: **MA gas policy charges exceed the cost of the gas itself in summer,
+not in winter.** May to October 2026 the riders were 59.08¢/therm against 38.42¢ for the gas.
+From 1 Dec 2026 the gas costs 83.41¢ and the riders 60.39¢. The old 18¢ placeholder
+understated the riders by more than 3×.
 
 ## 🚫 What is deliberately NOT counted
 
