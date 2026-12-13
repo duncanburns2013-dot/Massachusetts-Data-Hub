@@ -72,6 +72,7 @@ FRESHNESS = REPO / "scripts" / "check-freshness.py"
 HAND_MAINTAINED = {
     "commercial-re-dashboard.html":          "Trepp CMBS delinquency, read by hand",
     "corporate-ledger.html":                 "assembled by hand from filings",
+    "corporate-ledger-method.html":          "its method page, same sources",
     "data/cbp-encounters-latest.json":       "self-hosted runner on the PC, not a "
                                              "GitHub cron -- Akamai refuses Python's "
                                              "HTTP client from Actions",

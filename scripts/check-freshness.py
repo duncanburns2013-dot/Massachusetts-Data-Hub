@@ -221,6 +221,14 @@ STAMPS = [
     ("corporate-ledger.html",
      r'name="data-checked" content="([^"]+)"', "%Y-%m-%d", 120,
      "agency releases, CTHRU, OCPF, FEC and the lobbying search; built in a research project and copied by hand, no updater"),
+    # Its method page, carrying the same stamp and tracked by nothing until
+    # 2026-12-13. Found by auditing every page that HAS a data-checked stamp
+    # against this list, rather than trusting that a page with a stamp was a
+    # page somebody wired up. Same sources, same curator, same 120d.
+    ("corporate-ledger-method.html",
+     r'name="data-checked" content="([^"]+)"', "%Y-%m-%d", 120,
+     "how the corporate ledger was built; moves when the ledger does, same "
+     "hand-ingested sources, no updater"),
     # The Boston page's twin, and it was wired NOWHERE until 2026-12-13: no entry
     # here, not in HAND_MAINTAINED, and its data/all-things-haverhill.json feed
     # untracked below. Boston got the full treatment on 2026-12-05 and the twin
@@ -395,7 +403,8 @@ HAND_MAINTAINED = {
     "tax-burden-dashboard.html", "tax-burden-nh-comparison.html",
     "education-statewide.html", "education-merrimack-valley.html",
     "healthcare-dashboard.html", "pay-to-play-dashboard.html",
-    "corporate-ledger.html", "all-things-boston.html",
+    "corporate-ledger.html", "corporate-ledger-method.html",
+    "all-things-boston.html",
     "all-things-haverhill.html",
     "commercial-re-dashboard.html", "pension-dashboard.html",
     "affordability-dashboard.html", "mbta-3a-dashboard.html",
@@ -407,6 +416,13 @@ HAND_MAINTAINED = {
 #                             does; a second entry on the blob would age the
 #                             same reconciliation twice and disagree with itself
 #   employment-previous.json  a kept snapshot; ageing is the point
+#   claims.json, sources.json, refresh-receipt.json   NOT unchecked -- checked
+#                             by check_refresh_receipt() below instead of by a
+#                             DATA entry: the receipt is a dead-man's switch on
+#                             the loop, sources.json fails on a passed `due`, and
+#                             claims.json fails via broken_claims. Listed here
+#                             because an audit of "untracked files a workflow
+#                             writes" flags all three every time otherwise.
 #   burden-constants.json, payments.json, bls-release-schedule.json,
 #   national-payroll-vintages.json   hand-curated or single-write
 
