@@ -941,7 +941,6 @@ PAGE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex"><!-- prototype: remove when the section goes public -->
 <title>All Things {town} | Massachusetts Data Hub</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{site}/towns/{slug}/">
@@ -1030,6 +1029,7 @@ def main():
 
     with ThreadPoolExecutor(4) as pool:
         list(pool.map(one, sorted(d["inc"]) if args.all else args.towns))
+    card("Your Town", "index")    # the picker page's own preview, cards/towns/index.jpg
 
     (REPO / "data/towns/debt.js").write_text(
         "window.TOWN_DEBT=" + json.dumps(town_debt(), separators=(",", ":")) + ";\n", encoding="utf-8")

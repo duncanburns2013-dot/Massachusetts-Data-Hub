@@ -578,7 +578,9 @@ if os.path.exists('instrument.html') and os.path.exists('index.html'):
 
 # ---------------------------------------------------------------- sitemap
 listed = [p for p in pages if p not in NOINDEX]
-def loc(p): return BASE + ('' if p == 'index.html' else p)
+# the town picker and its 351 pages (update-town-profiles.py writes their own tags)
+listed += sorted(f.replace('\\', '/') for f in glob.glob('towns/index.html') + glob.glob('towns/*/index.html'))
+def loc(p): return BASE + ('' if p == 'index.html' else p[:-10] if p.endswith('/index.html') else p)
 # lastmod, not priority. Google ignores priority outright and uses lastmod to
 # schedule recrawls - on a site with daily feeds that is the only signal here
 # worth sending, and it was the one missing.
