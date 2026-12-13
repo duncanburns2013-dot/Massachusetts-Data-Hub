@@ -609,9 +609,9 @@
   }
 
   // ----------------------------------------------------------------- render
-  // Order and ids follow all-things-haverhill.html; Taxes, which it has no tab for, goes last.
-  var tabs = [['payroll', 'Payroll &amp; Budget', budgetTab], ['debt', 'Debt &amp; Reserves', debtTab], ['crime', 'Crime', crimeTab],['housing', 'Housing', homeTab], ['water', 'Water', waterTab],
-    ['shelter', 'Shelter &amp; HomeBASE', shelterTab], ['schools', 'Schools', schoolTab], ['aid', 'State Aid', aidTab], ['pension', 'Pension', pensionTab], ['tax', 'Taxes', taxTab], ['records', 'Records &amp; Questions', recordsTab]];
+  // Ids follow all-things-haverhill.html; Taxes, which it has no tab for, sits second.
+  var tabs = [['payroll', 'Payroll &amp; Budget', budgetTab], ['tax', 'Taxes', taxTab], ['debt','Debt &amp; Reserves', debtTab], ['crime', 'Crime', crimeTab],['housing', 'Housing', homeTab], ['water', 'Water', waterTab],
+    ['shelter', 'Shelter &amp; HomeBASE', shelterTab], ['schools', 'Schools', schoolTab], ['aid', 'State Aid', aidTab], ['pension', 'Pension', pensionTab], ['records','Records &amp; Questions', recordsTab]];
 
   var sf = d.home.sales.sf, full = Object.keys(sf).map(Number).sort().reverse().filter(function (y) { return sf[y].median_price; })[0];
   var w0 = d.water.suppliers.length === 1 ? d.water.suppliers[0] : null, wl = w0 ? last(d.water.years, w0.rgpcd) : [null, null];
