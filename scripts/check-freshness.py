@@ -61,6 +61,15 @@ DATA = [
     # few weeks and the filenames carry the edition date, so a stalled feed
     # shows up here rather than as a page quietly stuck on an old edition.
     ("data/mbta-3a-latest.json",         60,  "EOHLC reissues the 3A tables every few weeks"),
+    # Behind all 351 town pages, and untracked until 2026-12-13. Same daily
+    # update-mls.yml writer and the same 5d limit as its two siblings above, so
+    # a stalled MLS feed surfaces once rather than three times with three answers.
+    ("data/mls-ytd-latest.json",         5,   "MLS PIN via Bridge, closed sales by CloseDate; update-mls.yml daily"),
+    # PERAC appropriation letters, read from the scans by hand -- 267 systems.
+    # Annual: PERAC issues the next fiscal year's assessments each autumn. No
+    # script fetches this and none can, so it is declared hand-maintained in
+    # scripts/test-freshness-cadence-survivable.py rather than left silent.
+    ("data/pension-bills.json",          400, "PERAC appropriation letters, read by hand from the scans"),
     # Was 45 days on "worst real gap 13d". That gap was the cron, not the data:
     # meta.generated was rewritten every run so the file committed monthly whether
     # or not BEA had published. With that heartbeat removed the file only moves
@@ -212,6 +221,20 @@ STAMPS = [
     ("corporate-ledger.html",
      r'name="data-checked" content="([^"]+)"', "%Y-%m-%d", 120,
      "agency releases, CTHRU, OCPF, FEC and the lobbying search; built in a research project and copied by hand, no updater"),
+    # The Boston page's twin, and it was wired NOWHERE until 2026-12-13: no entry
+    # here, not in HAND_MAINTAINED, and its data/all-things-haverhill.json feed
+    # untracked below. Boston got the full treatment on 2026-12-05 and the twin
+    # was not audited for the same gap, which is the failure this repo keeps
+    # repeating -- fix the instance, miss the class.
+    ("all-things-haverhill.html",
+     r'name="data-checked" content="([^"]+)"', "%Y-%m-%d", 200,
+     "MassDEP, DESE, DLS cherry sheet and Schedule A, CTHRU and MLS PIN, "
+     "hand-reconciled into data/all-things-haverhill.json, whose meta.currency "
+     "names what each visit actually covered. 200d for the same reason as Boston "
+     "below: several annual sources landing in different months, so no single "
+     "annual window covers it. The shelter series is dead on purpose -- the state "
+     "dropped the municipal table after 4 Sep 2025 -- and that is a fact about "
+     "the publisher, not staleness here"),
     ("all-things-boston.html",
      r'name="data-checked" content="([^"]+)"', "%Y-%m-%d", 200,
      "City of Boston ACFR and data.boston.gov, hand-ingested -- EXCEPT the MCAS "
@@ -373,12 +396,16 @@ HAND_MAINTAINED = {
     "education-statewide.html", "education-merrimack-valley.html",
     "healthcare-dashboard.html", "pay-to-play-dashboard.html",
     "corporate-ledger.html", "all-things-boston.html",
+    "all-things-haverhill.html",
     "commercial-re-dashboard.html", "pension-dashboard.html",
     "affordability-dashboard.html", "mbta-3a-dashboard.html",
 }
 
 # Deliberately NOT checked, so the list is a decision rather than an oversight:
 #   mls-history.json          written only by --backfill-history
+#   all-things-haverhill.json  the PAGE carries the attestation stamp, as Boston
+#                             does; a second entry on the blob would age the
+#                             same reconciliation twice and disagree with itself
 #   employment-previous.json  a kept snapshot; ageing is the point
 #   burden-constants.json, payments.json, bls-release-schedule.json,
 #   national-payroll-vintages.json   hand-curated or single-write

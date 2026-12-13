@@ -76,6 +76,9 @@ HAND_MAINTAINED = {
                                              "GitHub cron -- Akamai refuses Python's "
                                              "HTTP client from Actions",
     "data/lobbying-immigration-latest.json": "SoS lobbying scrape, run by hand",
+    "data/pension-bills.json":               "PERAC appropriation letters, read by "
+                                             "hand from the scans -- 267 systems, "
+                                             "no machine-readable source exists",
     "data/ma-lobbying-firms-latest.json":    "SoS lobbying scrape, run by hand",
     "pay-to-play-dashboard.html":            "written from the lobbying scrapes above",
     "tax-burden-nh-comparison.html":         "NH comparison, refreshed by hand",
