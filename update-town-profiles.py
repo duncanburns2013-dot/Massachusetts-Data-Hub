@@ -920,6 +920,8 @@ def build(town, d, income, pt, wt, number, state_price, shelter, rates, tx, code
         **money(town, tx),
         "crime": crime(town),
         "pension": pension(town, pt),
+        # a county-system town's own line in PERAC's appropriation letter, transcribed from the scan
+        "pension_bill": json.loads((REPO / "data/pension-bills.json").read_text(encoding="utf-8"))["towns"].get(town),
         "opeb": retiree_health(town, pt),
         "water": water(number, wt),
         "shelter": shelter,

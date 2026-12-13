@@ -485,7 +485,7 @@
         kpi(p.return_assumption_pct, f.pct, 'Assumed investment return', 'blue'),
         kpi(p.full_funding_fy, String, 'Year the schedule pays off the gap', 'amber')
       ]) + '<div class="card"><p>' + esc(p.system) + ' retirement system.' + (p.own ? '' : ' ' + esc(town) + ' belongs to this county or regional system: every pension figure and chart here covers all of its members, not ' + esc(town) + ' alone.') + '</p>' +
-        src('PERAC, funded ratios', 'https://www.mass.gov/info-details/funded-ratios') + (p.membership_url ? src('PERAC appropriation letter listing member towns', p.membership_url) : '') + '</div>' + pensionCharts(p);
+        src('PERAC, funded ratios', 'https://www.mass.gov/info-details/funded-ratios') + (p.membership_url ? src('PERAC appropriation letter listing member towns', p.membership_url) : '') + '</div>' + billBlock() + pensionCharts(p);
     } else html += '<p class="note">We could not confirm which retirement system covers this town.</p>';
     html += '<h2>Retiree health care</h2>';
     var os = src('PERAC OPEB summary report, May 2026', 'https://www.mass.gov/info-details/opeb-summary-reports');
@@ -510,12 +510,24 @@
     if (ys.length) html += grid([card('Retirement system funding, report by report', '', ['Annual report', 'Active', 'Retired', 'Benefits paid', 'Unfunded'],
       ys.map(function (yr) { var r = h.years[yr]; return [yr, show(r.active, f.int), show(r.retired, f.int), show(r.benefits, f.m), show(r.unfunded, f.m)]; }), src('PERAC Annual Reports, 2021–2025', h.url))]);
     html += cant('The retiree health breakdown and the pension split by department are only in ' + town + '\'s audit and the retirement system\'s valuation. The state does not publish them town by town.' +
-      (p && !p.own ? ' ' + town + '\'s own yearly pension bill is listed by name in PERAC\'s appropriation letter to the ' + p.system + ' system, linked above.' : ' So is ' + town + '\'s own yearly pension bill.'));
+      (d.pension_bill ? '' : ' So is ' + town + '\'s own yearly pension bill.'));
     var lead = p ? finding('The ' + p.system + ' retirement system was ' + f.pct(p.funded_pct) + ' funded at its ' + p.valuation_date + ' valuation' + (owed ? ', and was ' + f.m(owed) + ' short in PERAC\'s ' + ys[ys.length - 1] + ' report' : '') + '.') : '';
     html = lead + html;
     var old = o && o.measured && +o.measured.split('/').pop() < 24;
     if (old) html += '<p class="note">The newest state summary still uses a valuation dated ' + esc(o.measured) + ' for ' + esc(town) + '.</p>';
     return html;
+  }
+
+  // What this town itself is billed, line by line as the county letter prints it.
+  function billBlock() {
+    var b = d.pension_bill;
+    if (!b) return '';
+    var source = src('PERAC appropriation letter for FY' + b.fy + ', read from the scanned page', b.url);
+    var note = (b.lines.length > 1 ? 'These are the town government\'s own lines.' : 'This is the town government\'s own line.') + ' Housing authorities, water and fire districts and regional school districts are billed separately.' +
+      (b.basis === 'paid in two installments' ? ' Amount if paid in two installments.' : '');
+    return '<div style="height:12px"></div>' + kpis([[f.usdFull(b.total), town + '\'s own pension bill, FY' + b.fy, 'red'], d.population ? [f.usdFull(b.total / d.population), 'Per resident, FY' + b.fy, 'blue'] : null]) +
+      (b.lines.length > 1 ? grid([card('The lines that make up the bill', note, ['Line', 'FY' + b.fy], b.lines.map(function (l) { return [l[0], f.usdFull(l[1])]; }), source)]) :
+        '<div class="card" style="margin-bottom:18px"><p>' + esc(note) + '</p>' + source + '</div>');
   }
 
   // History of the retirement system, from its page in PERAC's annual reports.
