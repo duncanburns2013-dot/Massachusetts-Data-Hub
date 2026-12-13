@@ -446,9 +446,9 @@ const METRICS={
 if(PICK){
   for(const k in METRICS)delete METRICS[k];
   Object.assign(METRICS,{
+    pc :{lab:'Debt per resident',     fmt:usd,unit:'per resident'},
     eqv:{lab:'Debt vs property value',fmt:v=>v.toFixed(2)+'%',unit:'of property value'},
-    ds :{lab:'Budget spent on debt',  fmt:v=>v.toFixed(1)+'%',unit:'of the budget'},
-    pc :{lab:'Debt per resident',     fmt:usd,unit:'per resident'}
+    ds :{lab:'Budget spent on debt',  fmt:v=>v.toFixed(1)+'%',unit:'of the budget'}
   });
 }
 for(const k in METRICS){
@@ -816,9 +816,12 @@ function fromHash(){
 }
 if(PICK){
   delete VIEWS.rank;delete VIEWS.afford;
+  // the picker's frame is all map: [width, height] the state has to fit in, in world units
+  VIEWS.place.tight=[12.6,8.1];
+  VIEWS.place.cam={p:[0.6,15.6,11.15],t:[0,0,0.55],fov:34};   // panned south, so the state sits higher
   VIEWS.place.s=m=>`Click a town to open its page. Raised and colored by ${m.lab.toLowerCase()}, fiscal ${PICK.fy}. Red is above the statewide median, blue below, gray is not reported.`;
 }
-let view='place',metric=PICK?'eqv':'rate';
+let view='place',metric=PICK?'pc':'rate';
 fromHash();
 // dev harness: preset.js may set an opening view so each state can be
 // rendered headlessly and actually looked at. Absent in production.
@@ -898,6 +901,11 @@ function layout(){
    camera back only as far as the aspect requires and never pulls it closer than
    the distance the view was authored at. */
 function framed(V){
+  if(V.tight){   // move the camera along its own axis until whichever side binds is full
+    const c=V.cam, d=Math.max(V.tight[1],V.tight[0]/camera.aspect)/(2*Math.tan((c.fov??34)*Math.PI/360));
+    const k=d/Math.hypot(...c.p.map((v,i)=>v-c.t[i]));
+    return {p:c.p.map((v,i)=>c.t[i]+(v-c.t[i])*k),t:c.t,fov:c.fov};
+  }
   /* A tilted view cannot be fitted by pushing z alone. Doing that to the map
      drops its elevation from 56 degrees to 16 and the extrusions go edge-on, so
      a view may instead declare `fit`: the width it has to hold, fitted by moving
@@ -1361,6 +1369,11 @@ function tick(){
           ? METRICS.price.fmt(hovered.v.price)+' against '+usd(hovered.v.income)
           : 'not reported')
       : (hovered.v[metric]!=null?M.fmt(hovered.v[metric])+'  '+M.unit:'not reported');
+    if(PICK){   // the box hangs centred above its town: keep all of it inside the frame
+      const w=ro.offsetWidth/2+6;
+      ro.style.left=Math.min(Math.max(parseFloat(ro.style.left),w),innerWidth-w)+'px';
+      ro.style.top=Math.max(parseFloat(ro.style.top),ro.offsetHeight+20)+'px';
+    }
   }else ro.style.opacity=0;
 
   controls.update();
