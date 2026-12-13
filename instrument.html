@@ -27,6 +27,7 @@
    the masthead and nav, so ours would be a duplicate sitting on top. */
 html.embed .wordmark,html.embed .head nav{display:none}
 html.embed .head{padding-top:0}
+html.pick .controls>.group:first-child{display:none}  /* picker has one view */
 
 :root{
   /* The three OFFICIAL Massachusetts colours, signed into law 2005:
@@ -384,6 +385,10 @@ const boot=document.getElementById('boot'),bootbar=document.getElementById('boot
 const fail=m=>{boot.classList.add('fail');boot.innerHTML=`<div><p>${m}</p></div>`;};
 const T=(window.MA351||[]).filter(t=>t.g&&t.g.length);
 if(!T.length){fail('The town geometry did not load.');throw new Error('no data');}
+/* /towns/ loads this page with ?pick as its town picker: the measures become
+   debt and a click opens that town's page. Without ?pick nothing here changes. */
+const PICK=/[?&]pick\b/.test(location.search)&&window.parent.TOWN_DEBT||null;
+if(PICK){document.documentElement.classList.add('pick');for(const t of T)t.v={...t.v,...PICK.towns[t.n]};}
 
 // declared before the build, because the build's completion callback reads them
 const FRONT=12;                       // how many get named in the ranked view
@@ -438,6 +443,14 @@ const METRICS={
   price :{lab:'Median sale',       fmt:v=>v>=1e6?'$'+(v/1e6).toFixed(2)+'M':usd(v),unit:'median sale'},
   income:{lab:'Household income',  fmt:usd,unit:'median household'}
 };
+if(PICK){
+  for(const k in METRICS)delete METRICS[k];
+  Object.assign(METRICS,{
+    eqv:{lab:'Debt vs property value',fmt:v=>v.toFixed(2)+'%',unit:'of property value'},
+    ds :{lab:'Budget spent on debt',  fmt:v=>v.toFixed(1)+'%',unit:'of the budget'},
+    pc :{lab:'Debt per resident',     fmt:usd,unit:'per resident'}
+  });
+}
 for(const k in METRICS){
   const M=METRICS[k];
   const a=T.map(t=>t.v[k]).filter(v=>typeof v==='number'&&isFinite(v)).sort((x,y)=>x-y);
@@ -801,7 +814,11 @@ function fromHash(){
   if(v&&VIEWS[v])view=v;
   if(m&&METRICS[m])metric=m;
 }
-let view='place',metric='rate';
+if(PICK){
+  delete VIEWS.rank;delete VIEWS.afford;
+  VIEWS.place.s=m=>`Click a town to open its page. Raised and colored by ${m.lab.toLowerCase()}, fiscal ${PICK.fy}. Red is above the statewide median, blue below, gray is not reported.`;
+}
+let view='place',metric=PICK?'eqv':'rate';
 fromHash();
 // dev harness: preset.js may set an opening view so each state can be
 // rendered headlessly and actually looked at. Absent in production.
@@ -1170,6 +1187,17 @@ let hovered=null,pointerOn=false;
 renderer.domElement.addEventListener('pointermove',e=>{
   ptr.set((e.clientX/innerWidth)*2-1,-(e.clientY/innerHeight)*2+1);pointerOn=true;});
 renderer.domElement.addEventListener('pointerleave',()=>{pointerOn=false;});
+if(PICK){   // a click opens the town; a drag still turns the map
+  const el=renderer.domElement;let down=null;
+  el.style.cursor='pointer';
+  el.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];});
+  el.addEventListener('pointerup',e=>{
+    if(!down||e.button>0||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+    ray.setFromCamera(ptr.set((e.clientX/innerWidth)*2-1,-(e.clientY/innerHeight)*2+1),camera);
+    const hit=ray.intersectObjects(raycastable,false)[0];
+    if(hit)window.parent.openTown(hit.object.userData.t.n);
+  });
+}
 
 /* ================= LOOP ================= */
 /* ---- the survey line: an instrument drawing the state, west to east ---- */

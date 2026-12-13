@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex"><!-- prototype: remove when the section goes public -->
+<title>Massachusetts Towns | Massachusetts Data Hub</title>
+<meta name="description" content="Pick a Massachusetts city or town: home prices, taxes, budget, schools, crime and pensions from public records.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://use.typekit.net/irk1bar.css">
+<link rel="stylesheet" href="town.css?v=3">
+<style>
+/* a short header so the whole map and its buttons fit on one screen */
+.hero{padding:.8rem 1rem .4rem}
+.pick h1{margin:0}
+.pick input{margin-top:.6rem;padding:9px 14px;font-size:1rem}
+.pick .msg{margin:.2rem 0 0;min-height:1.2em;font-size:.8rem}
+main{padding:12px 16px}
+#map{height:calc(100vh - 232px);min-height:520px}
+@media(max-width:700px){#map{height:55vh;min-height:340px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap pick">
+  <p class="eyebrow"><a href="../">Massachusetts Data Hub</a></p>
+  <h1>Pick your town</h1>
+  <p class="sub">351 cities and towns. Type a name or click the map.</p>
+  <input id="q" list="towns" placeholder="Start typing a town" autocomplete="off" aria-label="Town name">
+  <datalist id="towns"></datalist>
+  <p class="msg" id="msg" aria-live="polite"></p>
+</div></header>
+<main>
+  <iframe id="map" title="Map of all 351 Massachusetts towns, raised and colored by town debt"></iframe>
+  <p class="src" id="src"></p>
+</main>
+<script src="../data/towns/debt.js"></script>
+<script>
+(async function () {
+  'use strict';
+  var idx = await (await fetch('../data/towns/index.json', {cache: 'no-cache'})).json();
+  var names = Object.keys(idx.built).sort();
+  document.getElementById('towns').innerHTML = names.map(function (n) { return '<option value="' + n + '">'; }).join('');
+
+  // the framed instrument calls this when a town is clicked
+  // (the full address matters: a bare "otis/" would resolve against the frame, not this page)
+  window.openTown = function (name) { if (name in idx.built) location.href = new URL(idx.built[name] + '/', document.baseURI).href; };
+  document.getElementById('map').src = '../instrument.html?embed=1&pick=1';
+  document.getElementById('src').textContent = 'Debt figures: MA Division of Local Services, long-term debt report, fiscal ' +
+    window.TOWN_DEBT.fy + ', read ' + window.TOWN_DEBT.checked + '. Red is above the statewide median, blue below. Drag to turn the map.';
+
+  var q = document.getElementById('q'), msg = document.getElementById('msg');
+  function go(pressedEnter) {
+    var v = q.value.trim().toLowerCase();
+    var name = names.filter(function (n) { return n.toLowerCase() === v; })[0];
+    if (!name) { msg.textContent = pressedEnter && v ? 'No town by that name.' : ''; return; }
+    // "Lee" is the start of "Leeds"-like names: only jump on Enter, or when the
+    // name cannot grow into a longer one.
+    var longer = names.some(function (n) { return n !== name && n.toLowerCase().indexOf(v) === 0; });
+    if (longer && !pressedEnter) return;
+    window.openTown(name);
+  }
+  q.addEventListener('input', function () { go(false); });
+  q.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(true); });
+})();
+</script>
+</body>
+</html>
