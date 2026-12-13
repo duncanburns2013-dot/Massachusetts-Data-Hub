@@ -131,7 +131,11 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add ma-housing-dashboard.html haverhill-market-report.html MASTER_DATA.md data/price-distribution-latest.json data/housing-history-latest.json
+          # all-things-haverhill.html added 2026-12-13: update-mls-figures.py has
+          # written it on every nightly run and it was never staged, so the write
+          # was discarded each time. Found by the cadence guard once ownership was
+          # restricted to what a workflow actually stages.
+          git add ma-housing-dashboard.html haverhill-market-report.html all-things-haverhill.html MASTER_DATA.md data/price-distribution-latest.json data/housing-history-latest.json
           # data/mls-history.json exists only once a backfill has populated it
           # (-f backfill_history=true). A tail-only run never writes it, and `git add`
           # fatals on a pathspec that matches nothing — which broke every nightly.

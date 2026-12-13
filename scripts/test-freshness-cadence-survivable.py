@@ -77,9 +77,6 @@ HAND_MAINTAINED = {
                                              "GitHub cron -- Akamai refuses Python's "
                                              "HTTP client from Actions",
     "data/lobbying-immigration-latest.json": "SoS lobbying scrape, run by hand",
-    "data/towns/index.json":                 "update-town-profiles.py --all, run by "
-                                             "hand; 351 towns of per-town Socrata "
-                                             "calls, not yet on any schedule",
     "data/pension-bills.json":               "PERAC appropriation letters, read by "
                                              "hand from the scans -- 267 systems, "
                                              "no machine-readable source exists",
@@ -100,7 +97,7 @@ def main():
 
     wfs, sources = workflows(), script_sources()
     print(f"{len(entries)} freshness entr(ies); "
-          f"{sum(1 for _, (_, c, _, _) in wfs.items() if c)} scheduled workflow(s)")
+          f"{sum(1 for v in wfs.values() if v[1])} scheduled workflow(s)")
 
     failures, unowned, checked = [], [], 0
     for target, limit in sorted(entries):

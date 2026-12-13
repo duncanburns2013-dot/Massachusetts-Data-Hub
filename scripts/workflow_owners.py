@@ -108,7 +108,7 @@ def worst_gap_days(exprs):
                for a, b in zip(inner, inner[1:]))
 
 def workflows():
-    """{name: (joined body, [cron exprs], [scripts it runs])}."""
+    """{name: (joined body, [crons], [scripts], [modules], [staged paths])}."""
     out = {}
     for path in sorted(WORKFLOWS.glob("*.yml")):
         text = path.read_text(encoding="utf-8").replace("\r\n", "\n")
@@ -118,7 +118,29 @@ def workflows():
         scripts = [Path(m.group(1)).name for m in
                    re.finditer(r"(?:python3?|node)\s+(\S+?\.(?:py|js|mjs))", body)]
         mods = [m.group(1) for m in re.finditer(r"python3? -m ([\w.]+)", body)]
-        out[path.name] = (body, crons, scripts, mods)
+        # What the workflow STAGES. Not a replacement for reading the scripts --
+        # update-energy-data.yml stages with `git add '*.html'`, which names no
+        # page -- but a filter on top of it. A script naming a path proves it
+        # touched it, not that it wrote it: update-town-profiles.py READS
+        # data/mls-ytd-latest.json and writes towns/<slug>/index.html, and on
+        # 2026-12-13 that made a weekly workflow look like the owner of a daily
+        # MLS feed and of the root index.html. A workflow cannot own what it
+        # never stages, and globs stay permissive, so the energy case survives.
+        staged = []
+        for m in re.finditer(r"git add ([^\n;&|]+)", body):
+            for tok in m.group(1).split():
+                tok = tok.strip("'\"")
+                if "$" in tok:
+                    # `git add -- "$f"` in a shell loop: we cannot resolve what it
+                    # expands to, and refusing ownership on that basis would hide a
+                    # real writer. Staging is only ever used to EXCLUDE, so an
+                    # unresolvable argument has to be permissive.
+                    staged.append("*")
+                elif tok and not tok.startswith("-"):
+                    staged.append(tok)
+            if re.search(r"git add\s+(-A\b|\.\s*$)", m.group(0)):
+                staged.append("*")
+        out[path.name] = (body, crons, scripts, mods, staged)
     return out
 
 def script_sources():
@@ -160,8 +182,18 @@ def owners_of(target, wfs, sources):
     """
     wanted = _names(target)
     names_target = lambda src: any(w in src for w in wanted)
+    def stages(staged):
+        """Does this workflow stage something that covers the target?"""
+        from fnmatch import fnmatch
+        for pat in staged:
+            if pat == "*" or fnmatch(target, pat) or fnmatch(PurePosixPath(target).name, pat):
+                return True
+            if target == pat or target.startswith(pat.rstrip("/") + "/"):
+                return True
+        return False
+
     found = {}
-    for name, (body, crons, scripts, mods) in wfs.items():
+    for name, (body, crons, scripts, mods, staged) in wfs.items():
         if not crons:
             continue
         hit = any(names_target(src) for p, src in sources.items()
@@ -175,7 +207,7 @@ def owners_of(target, wfs, sources):
                     if names_target(src) and p.startswith(pkg.rsplit("/", 1)[0]):
                         hit = True
                         break
-        if hit:
+        if hit and (not staged or stages(staged)):
             found[name] = crons
     return found
 

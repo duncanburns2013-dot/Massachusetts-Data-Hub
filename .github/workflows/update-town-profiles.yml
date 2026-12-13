@@ -1,0 +1,91 @@
+# .github/workflows/update-town-profiles.yml
+#
+# Rebuilds data/towns/ -- 352 JSON files behind all 351 town pages and the
+# /towns/ picker card.
+#
+# ADDED 2026-12-13, and the reason matches update-mcas.yml's almost word for
+# word. update-town-profiles.py writes the only data those pages have, and had
+# no workflow of any kind: nothing had ever run it on a schedule. The pages are
+# shells -- towns/town.js fetches data/towns/<slug>.json at runtime -- so
+# rebuilding the HTML does nothing for their figures, and 351 public pages were
+# as fresh as the last time somebody ran the script by hand.
+#
+# A broken feed is loud. A stopped feed is silent. A feed that never started
+# has nothing to stop.
+#
+# WEEKLY, not daily, and that is a cost decision rather than a cadence one.
+# --all makes per-town Socrata calls across all 351 towns, which is why the
+# script ships a --cache flag for development. Daily would multiply that by
+# seven against DESE's portal for data that moves on MLS's timescale at fastest.
+# Sunday 09:40 UTC is a slot no other cron in this repo uses.
+#
+# The 45-day limit on data/towns/index.json in scripts/check-freshness.py is
+# what notices if this stops. Weekly firing against 45 days survives five
+# dropped runs, which matters: a third of this repo's scheduled runs land over
+# six hours late and some never land at all.
+
+name: Update town profiles
+
+on:
+  schedule:
+    - cron: '40 9 * * 0'   # Sundays, 04:40 ET
+  workflow_dispatch:
+
+jobs:
+  update-town-profiles:
+    runs-on: ubuntu-latest
+    # The first scheduled run is the measurement. 351 towns of Socrata calls has
+    # never been timed in CI; if this trips, read the log and set a real number
+    # rather than raising it reflexively.
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    concurrency:
+      group: push-to-main
+      cancel-in-progress: false
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install the two non-stdlib dependencies
+        # openpyxl reads the DLS spreadsheets, pymupdf the PERAC letters.
+        run: pip install --quiet openpyxl pymupdf
+
+      - name: Rebuild every town profile
+        env:
+          BRIDGE_TOKEN: ${{ secrets.BRIDGE_TOKEN }}
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+        run: python update-town-profiles.py --all
+
+      - name: Check for changes
+        id: changes
+        run: |
+          git diff --quiet data/towns towns cards/towns \
+            && echo "changed=false" >> $GITHUB_OUTPUT \
+            || echo "changed=true"  >> $GITHUB_OUTPUT
+
+      - name: Commit and push
+        if: steps.changes.outputs.changed == 'true'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add data/towns towns cards/towns
+          git commit -m "Auto-update: town profiles $(date +'%d %B %Y')"
+          for attempt in 1 2 3 4 5; do
+            if git push; then
+              echo "Push succeeded on attempt $attempt"
+              exit 0
+            fi
+            echo "Push attempt $attempt rejected - pulling latest and rebasing"
+            if ! git pull --rebase origin main; then
+              git rebase --abort || true
+              echo "::notice::Another run already published this edition - skipping, nothing lost."
+              exit 0
+            fi
+          done
+          echo "::error::Push failed after 5 attempts"
+          exit 1

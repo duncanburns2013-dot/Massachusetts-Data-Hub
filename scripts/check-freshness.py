@@ -76,12 +76,12 @@ DATA = [
     # does nothing for it. Untracked until 2026-12-13 because the audit that
     # found the other gaps globbed data/*.json and never looked in data/towns/.
     #
-    # 45d encodes an assumption, not a measurement: that update-town-profiles.py
-    # --all gets run about monthly. Nothing schedules it -- it makes per-town
-    # Socrata calls for all 351 towns, which is why it ships a --cache flag for
-    # development -- so this limit is the only thing that will say it stopped.
-    # Tighten it the day a workflow runs it; the cadence guard will then price it.
-    ("data/towns/index.json",            45,  "all 351 town pages and the /towns/ card; update-town-profiles.py --all, run by hand"),
+    # 45d against a weekly cron (update-town-profiles.yml, added the same day),
+    # so the feed survives five dropped runs. That margin is not generosity: a
+    # third of this repo's scheduled runs land over six hours late and some
+    # never land. Weekly rather than daily is a cost decision -- --all makes
+    # per-town Socrata calls across all 351 towns.
+    ("data/towns/index.json",            45,  "all 351 town pages and the /towns/ card; update-town-profiles.py --all, weekly"),
     # Was 45 days on "worst real gap 13d". That gap was the cron, not the data:
     # meta.generated was rewritten every run so the file committed monthly whether
     # or not BEA had published. With that heartbeat removed the file only moves
@@ -248,7 +248,10 @@ STAMPS = [
     # repeating -- fix the instance, miss the class.
     ("all-things-haverhill.html",
      r'name="data-checked" content="([^"]+)"', "%Y-%m-%d", 200,
-     "MassDEP, DESE, DLS cherry sheet and Schedule A, CTHRU and MLS PIN, "
+     "MassDEP, DESE, DLS cherry sheet and Schedule A, CTHRU and MLS PIN. The "
+     "sales figures come from update-mls-figures.py nightly under update-mls.yml "
+     "-- which only began STAGING this page on 2026-12-13, so every write before "
+     "that was discarded. The rest is "
      "hand-reconciled into data/all-things-haverhill.json, whose meta.currency "
      "names what each visit actually covered. 200d for the same reason as Boston "
      "below: several annual sources landing in different months, so no single "

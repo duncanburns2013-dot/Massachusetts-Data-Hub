@@ -82,7 +82,11 @@ jobs:
           # Only paths that exist: if the loop crashed before writing a receipt, a missing
           # pathspec would die here with a fatal and bury the real diagnosis, which the
           # crash step below reports.
-          for f in affordability-dashboard.html data/burden-constants.json \
+          # healthcare-dashboard.html added 2026-12-13. runner.py's ma_auto_expenditure
+          # and us_auto_expenditure handlers write it, and it was never staged, so an
+          # auto-applied healthcare figure was discarded every run.
+          for f in affordability-dashboard.html healthcare-dashboard.html \
+                   data/burden-constants.json \
                    data/cost-of-living-latest.json data/sources.json data/refresh-receipt.json; do
             if [ -e "$f" ]; then git add -- "$f"; fi
           done
