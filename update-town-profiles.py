@@ -855,58 +855,92 @@ def water(number, w):
 # ------------------------------------------------------------------------ pages
 # ---------------------------------------------------- people on public programs
 DTA_PAGE = "https://www.mass.gov/lists/department-of-transitional-assistance-caseload-by-zip-code-reports"
-ACS_YEAR = 2024             # the newest five-year release; 2021-2025 is due January 2027
+DTA_FIRST = 2017            # the oldest year with a town file on that page
+# five-year periods that do not overlap, so they can be compared; newest last (2021-2025 is due January 2027)
+ACS_YEARS = (2014, 2019, 2024)
 MONTHS = ("january february march april may june july august september october november december").split()
+PROGRAMS = ("SNAP", "TAFDC", "EAEDC")
+
+
+def dta_month(url, month, names):
+    """{town: {program: [people, a count was hidden]}} for one month of a DTA report,
+    monthly or annual: both carry the same data sheet."""
+    wb = openpyxl.load_workbook(io.BytesIO(massgov(url)), data_only=True, read_only=True)
+    rows = wb[next(n for n in wb.sheetnames if "Caseload Data" in n)].iter_rows(values_only=True)
+    col = {str(h).strip(): i for i, h in enumerate(next(rows)) if h}
+    out = {}
+    for r in rows:
+        town, prog = names.get(str(r[col["CITY"]] or "").strip().upper()), r[col["AU_PGM_CD"]]
+        if not town or prog not in PROGRAMS or r[col["CYCLE_MONTH"]].month != month:
+            continue
+        one = out.setdefault(town, {p: [0, False] for p in PROGRAMS})[prog]
+        if isinstance(r[col["CLIENTS"]], int):
+            one[0] += r[col["CLIENTS"]]
+        else:
+            one[1] = True               # blank: fewer than 11 in that ZIP code
+    if len(out) < 300:
+        sys.exit(f"{url}: only {len(out)} towns read for month {month}: the layout changed")
+    return wb, out
 
 
 def assistance(towns):
     """{town: {...}}, one entry per program and never a sum of programs. SNAP, TAFDC
-    and EAEDC come from DTA's newest monthly file as [people, a count was hidden];
-    Medicaid and SSI from the Census survey as [estimate, margin of error]. A town
-    DTA's file does not name gets dta None, never 0."""
+    and EAEDC come from DTA's files as [people, a count was hidden], with the same
+    month of each earlier year; Medicaid and SSI from the Census survey as
+    [estimate, margin of error]. A town DTA's file does not name gets dta None,
+    never 0."""
     text = massgov(DTA_PAGE).decode("utf-8", "replace")
     found = re.findall(r"/doc/caseload-by-zip-code-report-([a-z]+)-(\d{4})/download", text)
     if not found:
         sys.exit(f"no monthly caseload report on {DTA_PAGE}: the page layout changed")
     month, year = max(found, key=lambda m: (int(m[1]), MONTHS.index(m[0])))
     url = f"https://www.mass.gov/doc/caseload-by-zip-code-report-{month}-{year}/download"
-    wb = openpyxl.load_workbook(io.BytesIO(massgov(url)), data_only=True, read_only=True)
-    sheets = {n.strip(): n for n in wb.sheetnames}      # one name has a trailing space
-    rows = list(wb[sheets["Reported Month Caseload Data"]].iter_rows(values_only=True))
-    col = {str(h).strip(): i for i, h in enumerate(rows[0]) if h}
     names = {t.upper(): t for t in towns}
     names["MANCHESTER"] = "Manchester By The Sea"
-    dta = {}
-    for r in rows[1:]:
-        town, prog = names.get(str(r[col["CITY"]] or "").strip().upper()), r[col["AU_PGM_CD"]]
-        if not town or prog not in ("SNAP", "TAFDC", "EAEDC"):
-            continue
-        one = dta.setdefault(town, {p: [0, False] for p in ("SNAP", "TAFDC", "EAEDC")})[prog]
-        if isinstance(r[col["CLIENTS"]], int):
-            one[0] += r[col["CLIENTS"]]
-        else:
-            one[1] = True               # blank: fewer than 11 in that ZIP code
-    summary = list(wb[sheets["City-Town Summary"]].iter_rows(values_only=True))
+    number = MONTHS.index(month) + 1
+    wb, now = dta_month(url, number, names)
+    summary = wb["City-Town Summary"].iter_rows(values_only=True)
     total = next(r[3] for r in summary if r[0] == "Grand Total")
-    read = sum(v["SNAP"][0] for v in dta.values())
-    if len(dta) < 300 or read != total:
-        sys.exit(f"DTA {month} {year}: read {read} SNAP people in {len(dta)} towns, the file totals {total}")
+    read = sum(v["SNAP"][0] for v in now.values())
+    if read != total:
+        sys.exit(f"DTA {month} {year}: read {read} SNAP people, the file totals {total}")
+
+    history = {}
+    for y in range(DTA_FIRST, int(year)):
+        doc = f"dta-annual-caseload-summary-zip-code-report-{y}"
+        if doc not in text:     # the annual file appears after the year ends
+            doc = f"caseload-by-zip-code-report-{month}-{y}"
+        history[y] = dta_month(f"https://www.mass.gov/doc/{doc}/download", number, names)[1]
+    history[int(year)] = now
 
     medicaid = [f"C27007_{n:03d}" for n in (4, 7, 10, 14, 17, 20)]     # "with coverage", by sex and age
     get = ",".join(["NAME"] + [v + e for v in medicaid + ["B19056_002"] for e in "EM"])
-    q = (f"https://api.census.gov/data/{ACS_YEAR}/acs/acs5?get={get}"
-         "&for=county%20subdivision:*&in=state:25&in=county:*")
-    head, *found = cached(q, lambda: json.loads(fetch(q + "&key=" + census_key())))
-    acs = {re.sub(r"( Town)? (city|town), .*$", "", r[0]): dict(zip(head, r)) for r in found}
+    acs = []
+    for y in ACS_YEARS:
+        q = (f"https://api.census.gov/data/{y}/acs/acs5?get={get}"
+             "&for=county%20subdivision:*&in=state:25&in=county:*")
+        head, *found = cached(q, lambda: json.loads(fetch(q + "&key=" + census_key())))
+        acs.append({re.sub(r"( Town)? (city|town), .*$", "", r[0]): dict(zip(head, r)) for r in found})
 
+    def estimate(period, town, keys):
+        a = period.get(CENSUS_NAMES.get(town, town)) or sys.exit(f"{town}: not in the Census five-year file")
+        moe = round(sum(max(int(a[k + "M"]), 0) ** 2 for k in keys) ** 0.5)
+        return [sum(int(a[k + "E"]) for k in keys), moe]
+
+    periods = [f"{y - 4}–{y}" for y in ACS_YEARS]
     out = {}
     for t in towns:
-        a = acs.get(CENSUS_NAMES.get(t, t)) or sys.exit(f"{t}: not in the Census five-year file")
-        moe = lambda keys: round(sum(max(int(a[k + "M"]), 0) ** 2 for k in keys) ** 0.5)
-        out[t] = {"month": f"{month.title()} {year}", "report": url, "acs": f"{ACS_YEAR - 4}–{ACS_YEAR}",
-                  "read": TODAY.isoformat(), "dta": dta.get(t),
-                  "medicaid": [sum(int(a[k + "E"]) for k in medicaid), moe(medicaid)],
-                  "ssi_households": [int(a["B19056_002E"]), moe(["B19056_002"])]}
+        series = None
+        if t in now:        # a count with every ZIP code hidden is unknown, not 0
+            series = {"years": list(history), **{p: [
+                h[t][p][0] if t in h and (h[t][p][0] or not h[t][p][1]) else None
+                for h in history.values()] for p in PROGRAMS}}
+        med = [estimate(a, t, medicaid) for a in acs]
+        ssi = [estimate(a, t, ["B19056_002"]) for a in acs]
+        out[t] = {"month": f"{month.title()} {year}", "report": url, "acs": periods[-1],
+                  "read": TODAY.isoformat(), "dta": now.get(t), "history": series,
+                  "medicaid": med[-1], "ssi_households": ssi[-1],
+                  "periods": periods, "medicaid_history": med, "ssi_history": ssi}
     return out
 
 

@@ -70,7 +70,7 @@
     if (!rows.length) return '';
     var id = 'c' + (++n), fmt = o.fmt || f.num;
     charts.push({id: id, o: o, rows: rows, fmt: fmt});
-    var tbl = '<details><summary>Table</summary><div class="scroll"><table><tr><th>Year</th>' +
+    var tbl = '<details><summary>Table</summary><div class="scroll"><table><tr><th>' + (o.x || 'Year') + '</th>' +
       rows.map(function (s) { return '<th>' + esc(s.label) + '</th>'; }).join('') + '</tr>' +
       o.labels.map(function (y, i) { return '<tr><td>' + esc(y) + '</td>' + rows.map(function (s) { return '<td>' + show(s.data[i], fmt) + '</td>'; }).join('') + '</tr>'; }).join('') +
       '</table></div></details>';
@@ -78,7 +78,9 @@
       '<div class="plot"><canvas id="' + id + '" role="img" aria-label="' + esc(o.title) + '"></canvas></div>' + tbl + (o.source || '') + '</div>';
   }
   function draw(c) {
-    var type = c.o.type || 'line';
+    var type = c.o.type || 'line', xt = {maxRotation: 0, autoSkip: !c.o.x};
+    // a period goes on two lines, so all three fit a phone
+    if (c.o.x) xt.callback = function (v) { var p = this.getLabelForValue(v).split('–'); return [p[0] + '–', p[1]]; };
     new Chart(document.getElementById(c.id), {
       type: type,
       data: {labels: c.o.labels, datasets: c.rows.map(function (s, i) {
@@ -91,7 +93,7 @@
         plugins: {legend: {display: c.o.series.length > 1, position: 'top', labels: {boxWidth: 12}},
           tooltip: {callbacks: {label: function (t) { return t.dataset.label + ': ' + show(t.raw, c.fmt); }}}},
         scales: {y: {beginAtZero: true, stacked: !!c.o.stacked, grid: {color: P.grid}, ticks: {callback: function (v) { return c.fmt(v); }}},
-          x: {stacked: !!c.o.stacked, grid: {display: false}, ticks: {maxRotation: 0, autoSkip: true}}}}
+          x: {stacked: !!c.o.stacked, grid: {display: false}, ticks: xt}}}
     });
   }
   var S = function (label, data, color, dash) { return {label: label, data: data, color: color, dash: dash}; };
@@ -365,6 +367,20 @@
       return [hidden ? 'Hidden' : f.int(v[0]) + (v[1] ? '+' : ''), label, color];
     };
     var est = function (v, label, color) { return [f.int(v[0]), label + ' (margin of error ±' + f.int(v[1]) + ')', color]; };
+    var month = a.month.split(' ')[0], h = a.history;
+    var trend = function (key, name, color, full) {
+      var years = h.years;
+      return chart({title: name + ', each ' + month + ', ' + years[0] + '–' + years[years.length - 1], full: full, labels: years.map(String), fmt: f.int,
+        note: 'People. Where the state hid a ZIP code\'s count under 11, the figure is a floor. Program rules changed over these years, so a rise or fall is not only a change in need.',
+        source: from('MA Department of Transitional Assistance, annual caseload summary reports and the ' + a.month + ' report', 'https://www.mass.gov/lists/department-of-transitional-assistance-caseload-by-zip-code-reports'),
+        series: [S('People', h[key], color)]});
+    };
+    var census = function (rows, title, label, color) {
+      return chart({title: title, x: 'Period', labels: a.periods, fmt: f.int,
+        note: 'Three separate five-year averages. Margins of error: ' + rows.map(function (v) { return '±' + f.int(v[1]); }).join(', ') + '. A difference smaller than these may be noise.',
+        source: from('U.S. Census Bureau, American Community Survey five-year estimates', 'https://data.census.gov/'),
+        series: [S(label, rows.map(function (v) { return v[0]; }), color)]});
+    };
     return '<div class="co red"><strong>Read before quoting:</strong> Each program is counted on its own. Do not add them together: the same person can be on more than one.</div>' +
       '<h2>State welfare rolls, ' + esc(a.month) + '</h2>' +
       (dta ? kpis([
@@ -374,11 +390,13 @@
       ]) + '<div class="co blue">Counts everyone who received benefits at any point in the month, by the city or town the state has on file. The state hides counts under 11 in a ZIP code: a + means at least that many, and "Hidden" means every count was under 11. Some small towns are missing from the state\'s file, so this figure may include neighbors who share a mailing address.</div>'
         : '<div class="co blue">The state\'s file lists no row for ' + esc(town) + '. Its residents are probably filed under a neighboring town\'s name, so there is no figure to show. That is not zero.</div>') +
       from('MA Department of Transitional Assistance, caseload by ZIP code report, ' + a.month, a.report) +
+      (h ? grid([trend('SNAP', 'SNAP', P.red, true), trend('TAFDC', 'TAFDC cash aid', P.bay), trend('EAEDC', 'EAEDC cash aid', P.berk)]) : '') +
       '<h2>Census survey, ' + esc(a.acs) + '</h2>' + kpis([
         est(a.medicaid, 'People on MassHealth (Medicaid) or similar coverage', 'amber'),
         est(a.ssi_households, 'Households receiving SSI (Supplemental Security Income)', 'blue')
       ]) + '<div class="co blue">Survey estimates averaged over five years, not head counts. They cover a different period than the state rolls above, so do not compare the two.</div>' +
-      from('U.S. Census Bureau, American Community Survey five-year estimates, tables C27007 and B19056', 'https://data.census.gov/');
+      from('U.S. Census Bureau, American Community Survey five-year estimates, tables C27007 and B19056', 'https://data.census.gov/') +
+      grid([census(a.medicaid_history, 'MassHealth (Medicaid) or similar coverage, people', 'People', P.bay), census(a.ssi_history, 'Households receiving SSI', 'Households', P.red)]);
   }
 
   // District against state, or teachers against students, each starting at 100.
