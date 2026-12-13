@@ -11,12 +11,17 @@
 <link rel="stylesheet" href="town.css?v=3">
 <style>
 /* a short header so the whole map and its buttons fit on one screen */
-.hero{padding:.8rem 1rem .4rem}
-.pick h1{margin:0}
+.hero{padding:1.5rem 1rem .9rem}
+/* the hub's own cut-out of the state, faded across the whole header. Oversized
+   so the towns reach both edges; the header crops what does not fit */
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:url(../assets/card-map.png) 0 22%/128% auto no-repeat;filter:grayscale(1) brightness(1.9);opacity:.24}
+.pick{z-index:1}
+.pick h1{margin:0;font-size:clamp(1.8rem,4.4vw,2.9rem)}
 .pick input{margin-top:.6rem;padding:9px 14px;font-size:1rem}
 .pick .msg{margin:.2rem 0 0;min-height:1.2em;font-size:.8rem}
 main{max-width:none;padding:8px 10px}
-#map{height:calc(100vh - 212px);min-height:520px}
+#map{height:calc(100vh - 252px);min-height:520px}
 @media(max-width:700px){#map{height:55vh;min-height:340px}}
 </style>
 </head>
