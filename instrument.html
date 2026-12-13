@@ -27,7 +27,7 @@
    the masthead and nav, so ours would be a duplicate sitting on top. */
 html.embed .wordmark,html.embed .head nav{display:none}
 html.embed .head{padding-top:0}
-html.pick .controls>.group:first-child{display:none}  /* picker has one view */
+html.pick .controls>.group:first-child,html.pick .ask h1{display:none}  /* picker has one view; its page has the headline */
 
 :root{
   /* The three OFFICIAL Massachusetts colours, signed into law 2005:
@@ -1004,7 +1004,7 @@ if(SDF){
   // The scene headline is sized in world units, so it does not answer to the
   // viewport: on a phone it overran both edges and landed on the controls. Below
   // 800px the question goes back to being the DOM heading, which wraps.
-  if(matchMedia('(min-width:801px)').matches){
+  if(!PICK&&matchMedia('(min-width:801px)').matches){
     document.documentElement.classList.add('q-in-scene');
   }else{
     qText.visible=false;
