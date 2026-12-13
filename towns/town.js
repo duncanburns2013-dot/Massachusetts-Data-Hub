@@ -621,7 +621,7 @@
   var beds = d.shelter_town, md0 = mainDistrict, sy = d.schools && d.schools.sy, l0 = md0 && md0.flne[sy - 5], l1 = md0 && md0.flne[sy];
   var stats = [
     has(owed[0]) ? [f.usdFull(owed[0]), 'Town debt per resident FY' + String(owed[1]).slice(2)] : null,
-    beds.families.some(Boolean) ? [f.int(beds.families[beds.families.length - 1]), 'Shelter families, Sep 2025 (last town count)'] : null,
+    [f.int(beds.families[beds.families.length - 1]), 'Shelter families, Sep 2025 (last town count)'],    // 0 is a count: the box never changes places
     l0 && l1 ? [chg(l0, l1), 'Non-English-first students, 5 yrs'] : null,
     wl[0] ? [f.int(wl[0]) + ' gal', 'Home water per resident, ' + wl[1]] : null,
     full && !thinSales ? [f.usd(sf[full].median_price), 'Median single family, ' + full + (full === +d.checked.slice(0, 4) ? ' to date' : '')] : null,
