@@ -243,13 +243,16 @@ def cherry(town):
                 if r[0] and re.fullmatch(r"20\d\d", cells[0]) and cells == [str(int(cells[0]) + i) for i in range(len(cells))]:
                     years = [int(x) for x in cells]
                 elif r[0] and years:
-                    out[str(r[0]).strip()] = {y: num(v) for y, v in zip(years, r[1:])}
+                    name = str(r[0]).strip()
+                    out[name] = {y: num(v) for y, v in zip(years, r[1:])}
+                    if link:
+                        out.setdefault("_charges", {})[name] = 1
         return out
     mine, everyone = parse(town), parse("All Municipal")
     if mine.get("Total Estimated Receipts") in (None, everyone.get("Total Estimated Receipts")):
         sys.exit(f"{town}: the cherry sheet town filter did not apply")
     years = set(mine["Total Estimated Receipts"])
-    if any(set(v) != years for v in mine.values()) or YEAR not in years:
+    if any(set(v) != years for k, v in mine.items() if k != "_charges") or YEAR not in years:
         sys.exit(f"{town}: cherry sheet rows did not parse to the same years")
     return mine
 
@@ -296,7 +299,31 @@ def district_series(code):
         "chronic": ed_series("ak6h-9k7x", org + " AND attend_period='End of Year' AND stu_grp='All Students'", "pct_chron_abs_10"),
         "per_pupil": ed_series("8szy-v4ed", f"dist_code='{code}'", "in_dist_exp_per_pupil"),
         "teachers": ed_series("4684-cw3t", org + " AND subject='All Teachers'", "tchr_cnt"),
+        "grades_to": highest_grade(ed("t8td-gens", org)),
+        "flne": ed_series("t8td-gens", org, "flne_cnt"),
+        "el": ed_series("t8td-gens", org, "el_cnt"),
+        "swd_pct": ed_series("t8td-gens", org, "swd_pct"),
+        "stu_per_teacher": ed_series("4684-cw3t", org + " AND subject='All Teachers'", "stu_tchr_ratio"),
+        "nss_required": ed_series("5izv-jyrd", f"dist_code='{code}'", "req_nss_amt"),
+        "nss_actual": ed_series("5izv-jyrd", f"dist_code='{code}'", "actl_nss_amt"),
     }
+
+
+def residents_by_year(town):
+    """{how resident students enroll: {school year: count}}"""
+    out = {}
+    for r in ed("vxt3-k35x", f"town_name='{DESE_NAMES.get(town, town)}'"):
+        by = out.setdefault(r["enr_reason"], {})
+        by[int(r["sy"])] = by.get(int(r["sy"]), 0) + int(r["enr_cnt"])
+    return out
+
+
+def highest_grade(rows):
+    """The last grade a district teaches, newest year: says why it has no graduation rate."""
+    if not rows:
+        return None
+    newest = max(rows, key=lambda r: int(r["sy"]))
+    return max((g for g in range(1, 13) if num(newest.get(f"g{g}_cnt"))), default=None)
 
 
 def schools(town):
@@ -312,11 +339,210 @@ def schools(town):
     total = sum(int(r["enr_cnt"]) for r in home)
     home = sorted((r for r in home if int(r["enr_cnt"]) >= 0.02 * total), key=lambda r: -int(r["enr_cnt"]))
     return {
-        "sy": int(latest), "where_residents_go": reasons,
+        "sy": int(latest), "where_residents_go": reasons, "residents": residents_by_year(town),
         "districts": [{"code": r["dist_code"], "name": r["dist_name"], "residents": int(r["enr_cnt"]),
                        **district_series(r["dist_code"])} for r in home[:3]],
         "state": district_series("00000000"),
     }
+
+
+# ------------------------------------------ debt, reserves, levy limit and votes
+def taxpayer_tables():
+    """The DLS reports behind the Debt & Reserves tab and the votes on the Taxes tab."""
+    def rows(report):
+        out = {}
+        for r in table(dls(report)):
+            out.setdefault(r["Municipality"], []).append(r)
+        return out
+    return {
+        "debt": rows("dashboard.cat_6_reports.longtermdebt351"),
+        "free": rows("Dashboard.Cat_1_Reports.CertifiedFreeCashBudget351"),
+        "stab": rows("Dashboard.Cat_1_Reports.StablPerBudget351"),
+        "levy": rows("Prop2.5.ExcessLevyCapandOverride_10_pres"),
+        "override": rows("Votes.Prop2_5.OverrideUnderride"),
+        "exclusion": rows("Votes.Prop2_5.DebtExclusionVotes"),
+        "capital": rows("Votes.Prop2_5.Capital"),
+    }
+
+
+def yearly(rows, cols, year="Fiscal Year"):
+    """{"years": [...], key: [...]}. A blank is not filed; cols is {key: (column, scale)}."""
+    by = {int(r[year]): r for r in rows}
+    out = {"years": sorted(by)}
+    for k, (c, scale) in cols.items():
+        out[k] = [None if num(by[y].get(c)) is None else round(num(by[y][c]) * scale, 2) for y in out["years"]]
+    return out
+
+
+def money(town, x):
+    votes = []
+    for key, kind in (("override", "Override"), ("exclusion", "Debt exclusion"), ("capital", "Capital exclusion")):
+        for r in x[key].get(town, []):
+            when = r.get("Vote Date")
+            votes.append({"fy": int(r["Fiscal Year"]), "date": when.date().isoformat() if hasattr(when, "date") else str(when or ""),
+                          "kind": r.get("Vote Type") or kind, "desc": str(r.get("Description") or "").strip().replace("'S ", "'s "),
+                          "dept": str(r.get("Department") or "").strip().title(),
+                          "win": str(r.get("Win / Loss") or "").strip().upper() == "WIN",
+                          "yes": num(r.get("Yes Votes", r.get("Number Yes"))), "no": num(r.get("No Votes", r.get("Number No"))),
+                          "amount": num(r.get("Amount"))})
+    return {
+        "debt": yearly(x["debt"].get(town, []), {
+            "total": ("Total Outstanding Debt (Schedule A Part 10)", 1), "per_capita": ("Outstanding Debt Per Capita", 1),
+            "pct_eqv": ("Outstanding Debt as a % of EQV", 100), "service": ("GF Debt Service (Schedule A Part 2)", 1),
+            "pct_budget": ("Debt Service as a % of Budget", 100)}),
+        "free_cash": yearly(x["free"].get(town, []), {
+            "amount": ("Certified Free Cash as of 7/1", 1), "pct_budget": ("Certified Free Cash as a % of the Budget", 100)}),
+        "stabilization": yearly(x["stab"].get(town, []), {
+            "general": ("Stabilization Fund Balance", 1), "special": ("Special Purpose Stabilization Fund Balance", 1),
+            "total": ("Total Stabilization Fund Balance", 1), "pct_budget": ("Total Stabilization as % of Budget", 100)},
+            year="Schedule A Fiscal Year"),
+        "levy": yearly(x["levy"].get(town, []), {
+            "max_levy": ("Maximum Levy Limit", 1), "levy": ("Total Tax Levy", 1), "unused": ("Excess Levy Capacity", 1),
+            "override_room": ("Override Capacity", 1)}),
+        "votes": sorted(votes, key=lambda v: (v["date"], v["desc"]), reverse=True),
+    }
+
+
+# A regional district has a cherry sheet of its own: the Chapter 70 for its
+# students is on that sheet, not on the member town's.
+REGIONAL = "https://dls-gw.dor.state.ma.us/reports/rdPage.aspx?rdReport=CherrySheets.CSbyProgMunis.RegSchBudgFinal"
+
+
+def region_key(name):
+    return re.sub(r"[^a-z]|regional|reg\b|school|district", "", name.lower().replace("-", " "))
+
+
+def regional_codes():
+    page = cached("regcs:index", lambda: fetch(REGIONAL)).decode("utf-8", "replace")
+    options = re.findall(r'(?i)<option[^>]*value="(\d+)"[^>]*>([^<]*)<', page[page.index('NAME="islRegSch"'):])
+    return {region_key(html.unescape(n)): (c, html.unescape(n).strip()) for c, n in options if c != "5999"}
+
+
+def regional_aid(district_name, codes):
+    """The district's own cherry sheet for the current fiscal year, or None if it is not regional."""
+    hit = codes.get(region_key(district_name))
+    if not hit:
+        return None
+    fy = YEAR + (TODAY.month >= 7)
+    url = f"{REGIONAL}&islYear={fy}&islRegSch={hit[0]}"
+    page = cached(url, lambda: fetch(url)).decode("utf-8", "replace")
+    text = html.unescape(re.sub(r"<[^>]+>", "|", re.sub(r"(?s)<(script|style|select).*?</\1>", "", page)))
+    cells = [c.strip() for c in text.split("|") if c.strip()]
+    value = lambda label: next((num(cells[i + 1]) for i, c in enumerate(cells[:-1]) if c == label), None)
+    if f"FY{fy}" not in cells or value("Chapter 70") is None:
+        return None
+    return {"name": hit[1], "fy": fy, "url": url, "chapter70": value("Chapter 70"),
+            "transportation": value("Regional School Transportation"),
+            "charter_charged": value("Charter School Sending Tuition"),
+            "choice_charged": value("School Choice Sending Tuition")}
+
+
+# ----------------------------------------- shelter counts and the state checkbook
+# The last bi-weekly shelter reports that still open and list every town. The
+# state dropped the town table after the 4 September 2025 data.
+SHELTER_REPORTS = [("2024-07-25", "193/SD3359"), ("2025-02-20", "194/SD2694"), ("2025-07-10", "194/SD3060"),
+                   ("2025-08-21", "194/SD3158"), ("2025-09-04", "194/SD3178")]
+
+
+def shelter_towns(towns):
+    """{"dates", "sources", "towns": {town: [families]}}. A town the appendix does
+    not list, or lists with no count, had none reported."""
+    names = {t.lower(): t for t in towns}
+    out = {"dates": [], "sources": [], "towns": {t: [] for t in towns}}
+    hav = json.loads((REPO / "data/all-things-haverhill.json").read_text(encoding="utf-8"))["shelter"]
+    hav_totals = dict(zip(hav["dates"], hav["state_families"]))
+    for date, doc_id in SHELTER_REPORTS:
+        url = f"https://malegislature.gov/Bills/{doc_id}.pdf"
+        doc = pymupdf.open(stream=massgov(url), filetype="pdf")
+        got, inside, right = {}, False, float("inf")
+        for p in doc:
+            text = p.get_text()
+            if not inside and "by Municipality" in text and "Acton" in text:
+                inside = True
+                # some reports add hotel-room columns after the two family columns
+                if "of Hotel" in text:
+                    right = min(w[0] for w in p.get_text("words") if w[4] == "Number")
+            elif inside and re.search(r"Appendix [B-Z]", text):
+                break
+            if not inside:
+                continue
+            # read by printed row, so a page number is never taken for a count
+            rows = []
+            for w in sorted(p.get_text("words"), key=lambda w: ((w[1] + w[3]) / 2, w[0])):
+                y = (w[1] + w[3]) / 2
+                if not rows or y - rows[-1][0] > 4:
+                    rows.append([y, []])
+                rows[-1][1].append(w)
+            for _, words in rows:
+                words = sorted(words, key=lambda w: w[0])
+                cells = [w[4] for w in words]
+                for n in range(min(4, len(cells)), 0, -1):      # "North Andover" before "North"
+                    town = names.get(" ".join(cells[:n]).lower())
+                    if town:
+                        got[town] = sum(int(w[4].replace(",", "")) for w in words[n:]
+                                        if w[2] < right and re.fullmatch(r"\d{1,3}(,\d{3})*", w[4]))
+                        break
+        if len(got) < 40 or "Haverhill" not in got:
+            sys.exit(f"shelter {date}: the town table did not parse ({len(got)} towns)")
+        total = hav_totals.get(date)
+        if total and sum(got.values()) > total:     # towns can fall short (Devens), never exceed
+            sys.exit(f"shelter {date}: towns add to {sum(got.values())}, more than the state's {total}")
+        out["dates"].append(date)
+        out["sources"].append(url)
+        for t in towns:
+            out["towns"][t].append(got.get(t, 0))
+    known = dict(zip(hav["dates"], hav["haverhill_families"]))
+    for date, n in zip(out["dates"], out["towns"]["Haverhill"]):
+        if known.get(date, n) != n:
+            sys.exit(f"shelter {date}: read {n} families in Haverhill, the hub page has {known[date]}")
+    out["state"] = [hav_totals.get(d) for d in out["dates"]]
+    return out
+
+
+CTHRU = "https://cthru.data.socrata.com/resource/pegc-naaa.json?"
+CTHRU_FY = 2026          # the newest complete state fiscal year
+SHELTER_ACCOUNTS = ("70040101", "70040103", "70040108", "70040109", "70040110", "15990514")
+# The shelter accounts also pay private people (landlords). Only a name that reads
+# as an organization is published, so an unfamiliar one is left out, not shown.
+ORGANIZATION = re.compile(
+    r"\b(INC|LLC|LLP|CORP|CORPORATION|CITY|TOWN|HOUSING|AUTHORITY|SERVICES?|CENTER|CTR|ASSOC\w*|COMMUNITY|AGENCY|INN|"
+    r"COUNCIL|COALITION|CHARITIES|CHARITABLE|CHURCH|HEALTH|HOUSE|HOMES?|UNIVERSITY|YMCA|SHELTER|COMMIS\w*|TRAINING|"
+    r"DISABILITIES|FRIENDS|OPPORTUNITY|PROGRAMS?|PROJECT|INSTITUTE|MISSION|BUREAU|PATHWAYS)\b")
+
+
+def cthru_rows(select, where, group):
+    url = CTHRU + urllib.parse.urlencode({"$select": select, "$where": where, "$group": group, "$limit": 50000})
+    rows = cached(url, lambda: json.loads(fetch(url)))
+    if len(rows) >= 50000:
+        sys.exit("CTHRU: the query was cut off")
+    return rows
+
+
+def state_payments():
+    """What the Comptroller paid each city or town last fiscal year, by account,
+    and what shelter accounts paid to organizations with a mailing address there."""
+    towns, orgs = {}, {}
+    for r in cthru_rows("vendor,appropriation_name,sum(amount) as total",
+                        f"budget_fiscal_year='{CTHRU_FY}' AND (vendor like 'TOWN OF %' OR vendor like 'CITY OF %')",
+                        "vendor,appropriation_name"):
+        who = re.sub(r"^(TOWN|CITY) OF ", "", r["vendor"])
+        what = re.sub(r"^\([^)]*\)\s*", "", r.get("appropriation_name", "")).title()
+        mine = towns.setdefault(who, {})
+        mine[what] = mine.get(what, 0) + float(r["total"])
+    codes = ",".join(f"'{c}'" for c in SHELTER_ACCOUNTS)
+    for r in cthru_rows("city,vendor,sum(amount) as total",
+                        f"budget_fiscal_year='{CTHRU_FY}' AND appropriation_code in ({codes})", "city,vendor"):
+        if ORGANIZATION.search(r.get("vendor", "")):
+            orgs.setdefault(str(r.get("city", "")).upper(), []).append([r.get("vendor", ""), round(float(r["total"]))])
+    return {"fy": CTHRU_FY, "towns": towns, "shelter_orgs": orgs}
+
+
+def checkbook(town, pay):
+    mine = pay["towns"].get(town.upper(), {})
+    rows = sorted(([k, round(v)] for k, v in mine.items() if round(v)), key=lambda r: -r[1])
+    return {"fy": pay["fy"], "total": sum(v for _, v in rows) if rows else None, "top": rows[:10],
+            "other": sum(v for _, v in rows[10:]),
+            "shelter_orgs": sorted(pay["shelter_orgs"].get(town.upper(), []), key=lambda r: -r[1])}
 
 
 # ----------------------------------------------------------- Census and MLS PIN
@@ -426,6 +652,39 @@ def crime(town):
             town_rate.append(round(sum(mine[m] for m in months), 1) if full else None)
             ma_rate.append(round(sum(ma.get(m, 0) for m in months), 1))
         out[key] = {"town": town_rate, "ma": ma_rate}
+
+    # offense counts, assault rate and the share cleared, from the same endpoint
+    out["counts"], out["cleared"] = {}, {}
+    for key, offense in (("violent", "violent-crime"), ("homicide", "homicide"), ("rape", "rape"), ("robbery", "robbery"),
+                         ("agg_assault", "aggravated-assault"), ("property", "property-crime"), ("burglary", "burglary"),
+                         ("larceny", "larceny"), ("mvt", "motor-vehicle-theft")):
+        u = f"{CDE}summarized/agency/{hit['ori']}/{offense}?from=01-2016&to=12-2025"
+        r = cached(u, lambda: json.loads(fetch(u)))
+        acts, rts = r["offenses"]["actuals"], r["offenses"]["rates"]
+        covered = r["populations"]["participated_population"].get(name, {})
+
+        def yearly_sum(series, y):
+            months = [f"{m:02d}-{y}" for m in range(1, 13)]
+            return sum(series[m] for m in months) if all(m in series and covered.get(m) for m in months) else None
+
+        def state_sum(series, y):
+            return sum(rts.get(series, {}).get(f"{m:02d}-{y}", 0) for m in range(1, 13))
+        counts = [yearly_sum(acts.get(name + " Offenses", {}), y) for y in CRIME_YEARS]
+        out["counts"][key] = counts
+        if key == "agg_assault":
+            mine = [yearly_sum(rts.get(name + " Offenses", {}), y) for y in CRIME_YEARS]
+            out[key] = {"town": [None if v is None else round(v, 1) for v in mine],
+                        "ma": [round(state_sum("Massachusetts Offenses", y), 1) for y in CRIME_YEARS]}
+        if key in ("violent", "property"):
+            done = [yearly_sum(acts.get(name + " Clearances", {}), y) for y in CRIME_YEARS]
+            ma = [(state_sum("Massachusetts Clearances", y), state_sum("Massachusetts Offenses", y)) for y in CRIME_YEARS]
+            out["cleared"][key] = {"town": [round(c / n, 3) if c is not None and n else None for c, n in zip(done, counts)],
+                                   "ma": [round(c / n, 3) if n else None for c, n in ma]}
+
+    u = f"{CDE}pe/agency/{hit['ori']}?from=2016&to=2025"
+    r = cached(u, lambda: json.loads(fetch(u)))
+    males, females = r["actuals"].get("Male Officers", {}), r["actuals"].get("Female Officers", {})
+    out["officers"] = [None if males.get(str(y)) is None else males[str(y)] + (females.get(str(y)) or 0) for y in CRIME_YEARS]
     return out
 
 
@@ -594,7 +853,7 @@ def water(number, w):
 
 
 # ------------------------------------------------------------------------ pages
-def build(town, d, income, pt, wt, number, state_price, shelter, rates):
+def build(town, d, income, pt, wt, number, state_price, shelter, rates, tx, codes, beds, pay):
     print(f"{town} ...", flush=True)
     if town not in d["inc"]:
         sys.exit(f"{town!r} is not a DLS municipality name")
@@ -625,6 +884,7 @@ def build(town, d, income, pt, wt, number, state_price, shelter, rates):
             monthly = 0.8 * price * r / (1 - (1 + r) ** -n)
             afford.append({"year": y, "price": price, "household_income": hh,
                            "income_needed": round(monthly * 12 / 0.28)})
+    school = schools(town)
     data = {
         "town": town, "slug": slug(town), "county": county.title(), "checked": TODAY.isoformat(),
         "population": num(inc["Population"]), "population_fy": int(inc["Cherry Sheet FY"]),
@@ -655,12 +915,18 @@ def build(town, d, income, pt, wt, number, state_price, shelter, rates):
                     # a town that leaves head count blank shows as 0 employees: that is absent
                     "employees": [num(d["pay"][y][town]["Total Employees"]) or None if town in d["pay"][y] else None for y in FY],
                     "salaries": [num(d["pay"][y][town]["Total Salaries & Wages"]) if town in d["pay"][y] else None for y in FY]},
-        "schools": schools(town),
+        "schools": school,
+        "regions": [a for a in (regional_aid(x["name"], codes) for x in (school or {}).get("districts", [])) if a],
+        **money(town, tx),
         "crime": crime(town),
         "pension": pension(town, pt),
         "opeb": retiree_health(town, pt),
         "water": water(number, wt),
         "shelter": shelter,
+        "shelter_town": {"dates": beds["dates"], "sources": beds["sources"], "state": beds["state"],
+                         "families": beds["towns"][town]},
+        "checkbook": checkbook(town, pay),
+        "charges": {k: cs[k] for k in cs.get("_charges", {})},
     }
     (REPO / "data/towns").mkdir(exist_ok=True)
     (REPO / f"data/towns/{data['slug']}.json").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
@@ -748,12 +1014,15 @@ def main():
     income, pt, wt, state_price = household_income(), pension_tables(), water_table(), state_sf_median()
     hav = json.loads((REPO / "data/all-things-haverhill.json").read_text(encoding="utf-8"))
     numbers = town_numbers(d["inc"], wt)
+    tx, codes = taxpayer_tables(), regional_codes()
+    print("shelter reports, state checkbook ...", flush=True)
+    beds, pay = shelter_towns(sorted(d["inc"])), state_payments()
     failed = {}
 
     def one(town):
         try:
             build(town, d, income, pt, wt, numbers.get(town), state_price,
-                  hav["shelter_statewide"], hav["affordability"]["pmms30_annual_avg"])
+                  hav["shelter_statewide"], hav["affordability"]["pmms30_annual_avg"], tx, codes, beds, pay)
         except (Exception, SystemExit) as e:    # one bad town must not stop the other 350
             failed[town] = repr(e)
 
