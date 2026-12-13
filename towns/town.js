@@ -356,6 +356,31 @@
     ]) + extra + cant('No report since September 2025 gives a count by town, and none gives the town a family moves to.');
   }
 
+  // One tile per program. The programs overlap, so they are never added together.
+  function assistTab() {
+    var a = d.assistance, dta = a.dta;
+    var from = function (text, url) { return '<p class="src">Source: <a href="' + esc(url) + '">' + esc(text) + '</a>. Read ' + esc(a.read) + '.</p>'; };
+    var roll = function (key, label, color) {
+      var v = dta[key], hidden = v[1] && !v[0];
+      return [hidden ? 'Hidden' : f.int(v[0]) + (v[1] ? '+' : ''), label, color];
+    };
+    var est = function (v, label, color) { return [f.int(v[0]), label + ' (margin of error ±' + f.int(v[1]) + ')', color]; };
+    return '<div class="co red"><strong>Read before quoting:</strong> Each program is counted on its own. Do not add them together: the same person can be on more than one.</div>' +
+      '<h2>State welfare rolls, ' + esc(a.month) + '</h2>' +
+      (dta ? kpis([
+        roll('SNAP', 'People on SNAP (food stamps)', 'red'),
+        roll('TAFDC', 'People on TAFDC: cash aid to families with children', 'blue'),
+        roll('EAEDC', 'People on EAEDC: cash aid to the elderly, disabled and children', 'green')
+      ]) + '<div class="co blue">Counts everyone who received benefits at any point in the month, by the city or town the state has on file. The state hides counts under 11 in a ZIP code: a + means at least that many, and "Hidden" means every count was under 11. Some small towns are missing from the state\'s file, so this figure may include neighbors who share a mailing address.</div>'
+        : '<div class="co blue">The state\'s file lists no row for ' + esc(town) + '. Its residents are probably filed under a neighboring town\'s name, so there is no figure to show. That is not zero.</div>') +
+      from('MA Department of Transitional Assistance, caseload by ZIP code report, ' + a.month, a.report) +
+      '<h2>Census survey, ' + esc(a.acs) + '</h2>' + kpis([
+        est(a.medicaid, 'People on MassHealth (Medicaid) or similar coverage', 'amber'),
+        est(a.ssi_households, 'Households receiving SSI (Supplemental Security Income)', 'blue')
+      ]) + '<div class="co blue">Survey estimates averaged over five years, not head counts. They cover a different period than the state rolls above, so do not compare the two.</div>' +
+      from('U.S. Census Bureau, American Community Survey five-year estimates, tables C27007 and B19056', 'https://data.census.gov/');
+  }
+
   // District against state, or teachers against students, each starting at 100.
   function rebase(vals) { var b = vals.filter(has)[0]; return vals.map(function (v) { return has(v) && b ? Math.round(v / b * 100) : null; }); }
   function indexed(title, key, dist, years, lab, source) {
@@ -590,7 +615,8 @@
       ['Crime and police staffing', link('FBI Crime Data Explorer', 'https://cde.ucr.cjis.gov/')],
       ['Pensions and retiree health', link('PERAC', 'https://www.mass.gov/orgs/public-employee-retirement-administration-commission')],
       ['Water use', link('MassDEP supplier records', 'https://www.mass.gov/info-details/public-water-supplier-document-search')],
-      ['Shelter', link('State shelter data', 'https://www.mass.gov/info-details/emergency-assistance-ea-family-shelter-resources-and-data')]
+      ['Shelter', link('State shelter data', 'https://www.mass.gov/info-details/emergency-assistance-ea-family-shelter-resources-and-data')],
+      ['State assistance', link('DTA caseload reports', 'https://www.mass.gov/lists/department-of-transitional-assistance-caseload-by-zip-code-reports') + ' · ' + link('Census data', 'https://data.census.gov/')]
     ];
     var q = [], b = d.budget, t = last(b.years, b.spending['Total Expenditures']), base = at(b.years, b.spending['Total Expenditures'], 2015);
     if (t[1] && t[1] < 2025) q.push('Why has the town not filed spending after fiscal ' + t[1] + ' with the state?');
@@ -611,7 +637,7 @@
   // ----------------------------------------------------------------- render
   // Ids follow all-things-haverhill.html; Taxes, which it has no tab for, sits second.
   var tabs = [['payroll', 'Payroll &amp; Budget', budgetTab], ['tax', 'Taxes', taxTab], ['debt','Debt &amp; Reserves', debtTab], ['crime', 'Crime', crimeTab],['housing', 'Housing', homeTab], ['water', 'Water', waterTab],
-    ['shelter', 'Shelter &amp; HomeBASE', shelterTab], ['schools', 'Schools', schoolTab], ['aid', 'State Aid', aidTab], ['pension', 'Pension', pensionTab], ['records','Records &amp; Questions', recordsTab]];
+    ['shelter', 'Shelter &amp; HomeBASE', shelterTab], ['assist', 'State Assistance', assistTab], ['schools', 'Schools', schoolTab], ['aid', 'State Aid', aidTab], ['pension', 'Pension', pensionTab], ['records','Records &amp; Questions', recordsTab]];
 
   var sf = d.home.sales.sf, full = Object.keys(sf).map(Number).sort().reverse().filter(function (y) { return sf[y].median_price; })[0];
   var w0 = d.water.suppliers.length === 1 ? d.water.suppliers[0] : null, wl = w0 ? last(d.water.years, w0.rgpcd) : [null, null];

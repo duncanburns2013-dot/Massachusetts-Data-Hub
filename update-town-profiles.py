@@ -853,7 +853,64 @@ def water(number, w):
 
 
 # ------------------------------------------------------------------------ pages
-def build(town, d, income, pt, wt, number, state_price, shelter, rates, tx, codes, beds, pay):
+# ---------------------------------------------------- people on public programs
+DTA_PAGE = "https://www.mass.gov/lists/department-of-transitional-assistance-caseload-by-zip-code-reports"
+ACS_YEAR = 2024             # the newest five-year release; 2021-2025 is due January 2027
+MONTHS = ("january february march april may june july august september october november december").split()
+
+
+def assistance(towns):
+    """{town: {...}}, one entry per program and never a sum of programs. SNAP, TAFDC
+    and EAEDC come from DTA's newest monthly file as [people, a count was hidden];
+    Medicaid and SSI from the Census survey as [estimate, margin of error]. A town
+    DTA's file does not name gets dta None, never 0."""
+    text = massgov(DTA_PAGE).decode("utf-8", "replace")
+    found = re.findall(r"/doc/caseload-by-zip-code-report-([a-z]+)-(\d{4})/download", text)
+    if not found:
+        sys.exit(f"no monthly caseload report on {DTA_PAGE}: the page layout changed")
+    month, year = max(found, key=lambda m: (int(m[1]), MONTHS.index(m[0])))
+    url = f"https://www.mass.gov/doc/caseload-by-zip-code-report-{month}-{year}/download"
+    wb = openpyxl.load_workbook(io.BytesIO(massgov(url)), data_only=True, read_only=True)
+    sheets = {n.strip(): n for n in wb.sheetnames}      # one name has a trailing space
+    rows = list(wb[sheets["Reported Month Caseload Data"]].iter_rows(values_only=True))
+    col = {str(h).strip(): i for i, h in enumerate(rows[0]) if h}
+    names = {t.upper(): t for t in towns}
+    names["MANCHESTER"] = "Manchester By The Sea"
+    dta = {}
+    for r in rows[1:]:
+        town, prog = names.get(str(r[col["CITY"]] or "").strip().upper()), r[col["AU_PGM_CD"]]
+        if not town or prog not in ("SNAP", "TAFDC", "EAEDC"):
+            continue
+        one = dta.setdefault(town, {p: [0, False] for p in ("SNAP", "TAFDC", "EAEDC")})[prog]
+        if isinstance(r[col["CLIENTS"]], int):
+            one[0] += r[col["CLIENTS"]]
+        else:
+            one[1] = True               # blank: fewer than 11 in that ZIP code
+    summary = list(wb[sheets["City-Town Summary"]].iter_rows(values_only=True))
+    total = next(r[3] for r in summary if r[0] == "Grand Total")
+    read = sum(v["SNAP"][0] for v in dta.values())
+    if len(dta) < 300 or read != total:
+        sys.exit(f"DTA {month} {year}: read {read} SNAP people in {len(dta)} towns, the file totals {total}")
+
+    medicaid = [f"C27007_{n:03d}" for n in (4, 7, 10, 14, 17, 20)]     # "with coverage", by sex and age
+    get = ",".join(["NAME"] + [v + e for v in medicaid + ["B19056_002"] for e in "EM"])
+    q = (f"https://api.census.gov/data/{ACS_YEAR}/acs/acs5?get={get}"
+         "&for=county%20subdivision:*&in=state:25&in=county:*")
+    head, *found = cached(q, lambda: json.loads(fetch(q + "&key=" + census_key())))
+    acs = {re.sub(r"( Town)? (city|town), .*$", "", r[0]): dict(zip(head, r)) for r in found}
+
+    out = {}
+    for t in towns:
+        a = acs.get(CENSUS_NAMES.get(t, t)) or sys.exit(f"{t}: not in the Census five-year file")
+        moe = lambda keys: round(sum(max(int(a[k + "M"]), 0) ** 2 for k in keys) ** 0.5)
+        out[t] = {"month": f"{month.title()} {year}", "report": url, "acs": f"{ACS_YEAR - 4}–{ACS_YEAR}",
+                  "read": TODAY.isoformat(), "dta": dta.get(t),
+                  "medicaid": [sum(int(a[k + "E"]) for k in medicaid), moe(medicaid)],
+                  "ssi_households": [int(a["B19056_002E"]), moe(["B19056_002"])]}
+    return out
+
+
+def build(town, d, income, pt, wt, number, state_price, shelter, rates, tx, codes, beds, pay, aid_people):
     print(f"{town} ...", flush=True)
     if town not in d["inc"]:
         sys.exit(f"{town!r} is not a DLS municipality name")
@@ -928,6 +985,7 @@ def build(town, d, income, pt, wt, number, state_price, shelter, rates, tx, code
         "shelter_town": {"dates": beds["dates"], "sources": beds["sources"], "state": beds["state"],
                          "families": beds["towns"][town]},
         "checkbook": checkbook(town, pay),
+        "assistance": aid_people,
         "charges": {k: cs[k] for k in cs.get("_charges", {})},
     }
     (REPO / "data/towns").mkdir(exist_ok=True)
@@ -1018,12 +1076,15 @@ def main():
     tx, codes = taxpayer_tables(), regional_codes()
     print("shelter reports, state checkbook ...", flush=True)
     beds, pay = shelter_towns(sorted(d["inc"])), state_payments()
+    print("DTA caseload, Census programs ...", flush=True)
+    helps = assistance(sorted(d["inc"]))
     failed = {}
 
     def one(town):
         try:
             build(town, d, income, pt, wt, numbers.get(town), state_price,
-                  hav["shelter_statewide"], hav["affordability"]["pmms30_annual_avg"], tx, codes, beds, pay)
+                  hav["shelter_statewide"], hav["affordability"]["pmms30_annual_avg"], tx, codes, beds, pay,
+                  helps.get(town))
         except (Exception, SystemExit) as e:    # one bad town must not stop the other 350
             failed[town] = repr(e)
 
