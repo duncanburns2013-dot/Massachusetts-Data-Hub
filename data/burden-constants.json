@@ -386,29 +386,29 @@
         }
       },
       "unfundedLiabilityStock": {
-        "value": 55800000000,
-        "note": "VERIFIED CONTEXT, not used directly in the model. Total unfunded pension + OPEB: MTRS $25.5B, SERS $14.1B, OPEB $13.7B, Boston Teachers $2.6B, MBTA $1.8B. Pension-only is $42.1B. Per household that is $19,719 total / $14,877 pension-only. NOTE the asymmetry when comparing with NH: this figure INCLUDES $13.7B of OPEB (retiree health), while the NH figure below is NHRS pension only. Compare pension-to-pension or the cross-border read is wrong.",
-        "source": "Commonwealth ACFR FY2024; PERAC valuations; see pension-dashboard.html",
-        "url": "https://www.mass.gov/orgs/public-employee-retirement-administration-commission",
-        "verified": "2026-08-08"
+        "value": 52694159000,
+        "note": "VERIFIED CONTEXT, not used directly in the model. Total unfunded pension + OPEB = $52.69B: pension $39.97B (PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026, detail table: MTRS $24.00B, SERS $13.61B, Boston Teachers $2.31B, local COLA $46M) + state OPEB $12.72B (Commonwealth ACFR FY2025, GASB 74 net OPEB liability of the State Retiree Benefits Trust at 30 June 2025). Two bases on purpose: each is the newest published figure for its liability; the pension figure is an actuarial funding valuation and the OPEB figure a GASB accounting measure. MBTA ($1.8B) is not included. Per household that is $18,634 total / $14,136 pension-only, dividing by 2,827,794 households (Census ACS 2025 1-year, B11001, the divisor this note has always used; MASTER_DATA.md 'MA households'). Was $55.8B / $19,719 on the ACFR FY2024 basis until 2026-12-13. NOTE the asymmetry when comparing with NH: this figure INCLUDES $12.7B of OPEB (retiree health), while the NH figure below is NHRS pension only. Compare pension-to-pension or the cross-border read is wrong.",
+        "source": "PERAC Commonwealth Actuarial Valuation Report as of January 1, 2026 (signed 19 Nov 2026); Commonwealth ACFR FY2025 (GASB 74 note); see pension-dashboard.html",
+        "url": "https://www.mass.gov/doc/commonwealth-valuation-report-2026/download",
+        "verified": "2026-12-13"
       },
       "annualPensionAppropriation": {
-        "value": 4900000000,
-        "note": "VERIFIED CONTEXT. FY2026 appropriation toward the unfunded liability -- roughly 8% of the entire state budget. Critically, this is ALREADY PAID through current taxes, so it sits in Layer 1 and must NOT be counted again in Layer 5.",
-        "source": "Commonwealth budget FY2026; see pension-dashboard.html",
-        "url": "https://www.mass.gov/orgs/public-employee-retirement-administration-commission",
-        "verified": "2026-08-08"
+        "value": 5130518640,
+        "note": "VERIFIED CONTEXT. FY2027 pension transfer toward the unfunded liability, $5,130,518,640, set by Section 28 of the FY2027 budget (amending G.L. c.32 s.22C(1)); FY2026 was $4,933,190,770. The schedule filed January 2026 raises it 4.0% a year to FY2038, with the final amortization payment in FY2039. Critically, this is ALREADY PAID through current taxes, so it sits in Layer 1 and must NOT be counted again in Layer 5.",
+        "source": "FY2027 enacted budget, outside Section 28 (budget.digital.mass.gov); PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026; see pension-dashboard.html",
+        "url": "https://budget.digital.mass.gov/summary/fy27/outside-section-all/",
+        "verified": "2026-12-13"
       },
       "unfundedPensionOnlyStock": {
-        "value": 42100000000,
-        "note": "VERIFIED CONTEXT. Pension shortfall excluding OPEB -- MTRS $25.5B + SERS $14.1B + Boston Teachers $2.6B. $14,877 per household. Use THIS, not the $55.8B total, for any NH comparison, since the NH figure excludes OPEB. Still not perfectly comparable: this omits most of the ~104 municipal systems PERAC tracks, while NHRS is a single statewide system covering municipal employees too.",
-        "source": "Commonwealth ACFR FY2024; PERAC; see pension-dashboard.html",
-        "url": "https://www.mass.gov/orgs/public-employee-retirement-administration-commission",
-        "verified": "2026-08-08"
+        "value": 39973752000,
+        "note": "VERIFIED CONTEXT. Pension shortfall excluding OPEB, $39.97B, PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026 (detail table): MTRS $24.00B (65.2% funded) + SERS $13.61B (75.2%) + Boston Teachers $2.31B (55.5%) + local COLA $46M; 69.1% funded overall. PERAC's own executive-summary table shows $39.65B / 69.2%, $325M lower; the detail table is used. $14,136 per household (divided by 2,827,794, Census ACS 2025 1-year, the household count this file uses). Was $42.1B / $14,877 (ACFR FY2024 sum) until 2026-12-13. Use THIS, not the $52.7B total, for any NH comparison, since the NH figure excludes OPEB. Still not perfectly comparable: this omits most of the ~104 municipal systems PERAC tracks, while NHRS is a single statewide system covering municipal employees too.",
+        "source": "PERAC Commonwealth Actuarial Valuation Report as of January 1, 2026 (signed 19 Nov 2026); see pension-dashboard.html",
+        "url": "https://www.mass.gov/doc/commonwealth-valuation-report-2026/download",
+        "verified": "2026-12-13"
       },
       "unfundedAccrualPerHousehold": {
         "value": 0,
-        "note": "DELIBERATELY ZERO -- excluded from the burden total on purpose, not missing. This is a household calculator, and the test for inclusion is whether the household actually pays the figure. An unfunded pension liability is not billed to anyone: it is a claim on future tax capacity, and to the extent it IS being collected it comes through the $4.9B appropriation funded by the income and property taxes Layer 1 already counts. Including it double-counts. It is also the only layer that cannot be sourced symmetrically against NH (MA carries OPEB that NH omits; NH carries municipal systems that MA's headline omits), and the gross-vs-net framing swings the answer thirtyfold -- a line that unstable informs no decision. The obligation is real and is disclosed beside Layer 5 as a per-household STOCK, and told properly in pension-dashboard.html. Layer 5's deferred argument is carried by federal borrowing, which is audited, unambiguous and identical on both sides of the border. The input remains editable for anyone who disagrees.",
+        "note": "DELIBERATELY ZERO -- excluded from the burden total on purpose, not missing. This is a household calculator, and the test for inclusion is whether the household actually pays the figure. An unfunded pension liability is not billed to anyone: it is a claim on future tax capacity, and to the extent it IS being collected it comes through the $5.13B FY2027 appropriation funded by the income and property taxes Layer 1 already counts. Including it double-counts. It is also the only layer that cannot be sourced symmetrically against NH (MA carries OPEB that NH omits; NH carries municipal systems that MA's headline omits), and the gross-vs-net framing swings the answer thirtyfold -- a line that unstable informs no decision. The obligation is real and is disclosed beside Layer 5 as a per-household STOCK, and told properly in pension-dashboard.html. Layer 5's deferred argument is carried by federal borrowing, which is audited, unambiguous and identical on both sides of the border. The input remains editable for anyone who disagrees.",
         "source": "Deliberate scope decision; stock disclosed separately above",
         "url": "https://www.mass.gov/orgs/public-employee-retirement-administration-commission",
         "verified": "2026-08-08"
@@ -619,7 +619,7 @@
       },
       "unfundedLiabilityStock": {
         "value": 5580000000,
-        "note": "VERIFIED CONTEXT. NHRS Unfunded Actuarial Accrued Liability as of 30 June 2024, at a 68.6% funded ratio. Per household that is $9,778 against Massachusetts's $14,877 pension-only -- so MA carries roughly 1.5x the per-household pension hole. CAVEAT: this is NHRS PENSION ONLY. New Hampshire's retiree health (OPEB) unfunded liability is not included here, while the MA figure has a separate $13.7B OPEB line. Until NH OPEB is sourced, compare against MA's pension-only $42.1B, never its $55.8B total.",
+        "note": "VERIFIED CONTEXT. NHRS Unfunded Actuarial Accrued Liability as of 30 June 2024, at a 68.6% funded ratio. Per household that is $9,778 against Massachusetts's $14,136 pension-only (PERAC, 1 Jan 2026) -- so MA carries roughly 1.4x the per-household pension hole. CAVEAT: this is NHRS PENSION ONLY. New Hampshire's retiree health (OPEB) unfunded liability is not included here, while the MA figure has a separate $12.7B OPEB line. Until NH OPEB is sourced, compare against MA's pension-only $40.0B, never its $52.7B total.",
         "source": "NHRS ACFR and GASB 67/74 schedules, FY2025 release (valuation date 30 June 2024)",
         "url": "https://www.nhrs.org/docs/default-source/gasb/2025-nhrs-combined-acfr-and-gasb67-74-(final)abfe78ba-fd19-426b-a7a7-d693dedd1c1d.pdf",
         "verified": "2026-08-08"

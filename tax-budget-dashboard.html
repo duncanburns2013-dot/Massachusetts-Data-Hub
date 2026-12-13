@@ -313,9 +313,9 @@ footer a:hover{color:var(--gold)}
     <div class="stat-card"><div class="label">Base Rate</div><div class="value blue">5%</div><div class="sub">Flat on all income</div></div>
     <div class="stat-card"><div class="label">Surtax Rate</div><div class="value red">+4%</div><div class="sub">On income > $1.11M (TY2026)</div></div>
     <div class="stat-card"><div class="label">Top Combined Rate</div><div class="value red">9%</div><div class="sub">Short-term cap gains: 12.5%</div></div>
-    <div class="stat-card"><div class="label">FY2024 Surtax Revenue</div><div class="value amber">$2.199B</div><div class="sub">Beat the $1.0B benchmark by 120%</div></div>
-    <div class="stat-card"><div class="label">FY2025 Surtax Revenue</div><div class="value red">$2.987B</div><div class="sub">$1.687B above the $1.300B benchmark</div></div>
-    <div class="stat-card"><div class="label">FY2026 Surtax Revenue</div><div class="value red">$3.380B</div><div class="sub">$980M above the $2.400B benchmark</div></div>
+    <div class="stat-card"><div class="label">FY2024 Surtax Revenue</div><div class="value amber">$2.416B</div><div class="sub">Beat the $1.0B benchmark by 142% (DOR revised, Dec 2025)</div></div>
+    <div class="stat-card"><div class="label">FY2025 Surtax Revenue</div><div class="value red">$3.049B</div><div class="sub">$1.749B above the $1.300B benchmark (DOR final, Dec 2025)</div></div>
+    <div class="stat-card"><div class="label">FY2026 Surtax Revenue</div><div class="value red">$3.380B</div><div class="sub">$980M above the $2.400B benchmark (DOR preliminary)</div></div>
   </div>
   <div class="alert">
     <h4>⚠️ The Surtax Squeeze</h4>
@@ -340,7 +340,7 @@ footer a:hover{color:var(--gold)}
         <tr style="background:rgba(26,68,128,0.04);font-weight:600"><td>FY2026 ★</td><td class="good">+$1.928B (4.4%)</td><td class="good">+$980M<br><span style="font-size:0.75rem;color:var(--text-muted)">$3.380B vs $2.400B</span></td><td class="good">+$889M<br><span style="font-size:0.75rem;color:var(--text-muted)">$3.216B vs $2.327B</span></td><td style="font-weight:700">+$58M (0.1%)</td></tr>
       </tbody>
     </table>
-    <div class="source">Source: MA DOR fiscal-year revenue closes — FY2024 (8 Aug 2024), FY2025 (8 Aug 2025), FY2026 (13 Aug 2026); retrieved 2026-11-21. The &ldquo;everything else&rdquo; column is DOR&rsquo;s own figure for collections excluding the combined impact of surtax and capital gains, measured against the benchmark excluding both: $38.282B in FY2025 and $38.945B in FY2026. DOR did not publish that figure for FY2024, so the −$232M there is derived by subtracting the surtax overage from the total overage. Surtax and capital gains are preliminary estimates certified in July and revised in the following December and November respectively.</div>
+    <div class="source">Source: MA DOR fiscal-year revenue closes — FY2024 (8 Aug 2024), FY2025 (8 Aug 2025), FY2026 (13 Aug 2026); retrieved 2026-11-21. The &ldquo;everything else&rdquo; column is DOR&rsquo;s own figure for collections excluding the combined impact of surtax and capital gains, measured against the benchmark excluding both: $38.282B in FY2025 and $38.945B in FY2026. DOR did not publish that figure for FY2024, so the −$232M there is derived by subtracting the surtax overage from the total overage. Surtax and capital gains are preliminary estimates certified in July and revised in the following December and November respectively. This table keeps the August-close figures so each row still adds up; DOR has since revised surtax to $2.416B for FY2024 and $3.049B for FY2025 (December certification, 15 Dec 2025).</div>
   </div>
   <div class="info-box" style="background:var(--amber-bg);border-color:rgba(184,134,11,0.15);border-left-color:var(--amber)">
     <h4 style="color:var(--amber)">💡 Two Taxes, Two Sets of Restrictions</h4>
@@ -352,33 +352,33 @@ footer a:hover{color:var(--gold)}
     <div class="chart-card">
       <h3>Surtax Revenue Collections</h3>
       <div class="chart-area"><canvas id="chartSurtax"></canvas></div>
-      <div class="source">Source: MA DOR fiscal-year revenue closes. Surtax collections certified by DOR on 24 Jul 2024 (FY2024, $2.199B), 21 Jul 2025 (FY2025, $2.987B) and 20 Jul 2026 (FY2026, $3.380B); the FY2024 benchmark of $1.000B is from the revised revenue estimate of 12 Jan 2024. Retrieved 2026-11-21.</div>
+      <div class="source">Source: MA DOR. Surtax collections as revised in DOR&rsquo;s December certification of 15 Dec 2025 (FY2024 $2.416B, FY2025 $3.049B; the July preliminaries were $2.199B and $2.987B) and the July 2026 preliminary for FY2026 ($3.380B, final report due by 15 Dec 2026); the FY2024 benchmark of $1.000B is from the revised revenue estimate of 12 Jan 2024. Retrieved 2026-11-21.</div>
     </div>
     <div class="chart-card">
-      <h3>FY2026 Surtax Spending Allocation ($2.4B appropriated)</h3>
+      <h3>FY2026 Surtax Spending Plan (sized to DOR&rsquo;s $2.4B revenue benchmark)</h3>
       <div class="chart-area"><canvas id="chartSurtaxSpend"></canvas></div>
-      <div class="source">Source: MA FY2026 Budget, Fair Share Fund allocations. This is the $2.4B <em>appropriated</em> from the fund, not the $3.380B DOR certified as collected in FY2026 — collections above the appropriation stay in the Education and Transportation Fund.</div>
+      <div class="source">Source: MA FY2026 Budget, Fair Share Fund allocations. <strong>$2.4B is DOR&rsquo;s FY2026 surtax revenue benchmark, not an appropriation.</strong> The FY2026 General Appropriations Act&rsquo;s surtax line items (1596 series) total $1.50B ($1,495.8M, mass.gov <em>gaabudgets.xlsx</em>); with supplementals, CTHRU shows $2.70B appropriated from funds 2017 and 2019. The category split shown has not been reconciled to an appropriation record. Corrected 2026-12-13: this chart was labelled &ldquo;$2.4B appropriated&rdquo;.</div>
     </div>
   </div>
   <div class="data-card">
     <h3>Collected vs Actually Spent — the Comptroller’s Ledger</h3>
     <table class="data-table">
       <thead>
-        <tr><th>Fiscal year</th><th>Surtax collected (DOR)</th><th>Into the Education &amp; Transportation Fund</th><th>Actually spent</th><th>Share spent</th></tr>
+        <tr><th>Fiscal year</th><th>Surtax collected (DOR)</th><th>Into the Education &amp; Transportation Fund</th><th>Appropriated</th><th>Actually spent</th><th>Transferred out, spent elsewhere</th><th>Carried into next year</th><th>Share of collections spent</th></tr>
       </thead>
       <tbody>
-        <tr><td>FY2024</td><td>$2.199B</td><td>$2.215B</td><td class="highlight">$0.902B</td><td class="highlight">41%</td></tr>
-        <tr><td>FY2025</td><td>$2.987B</td><td>$3.016B</td><td class="highlight">$1.218B</td><td class="highlight">41%</td></tr>
-        <tr><td>FY2026 ★</td><td>$3.380B</td><td>$2.961B</td><td>$2.281B</td><td>67%</td></tr>
-        <tr style="font-weight:700;border-top:2px solid var(--navy)"><td>FY2024–26</td><td>$8.566B</td><td>$8.192B</td><td class="highlight">$4.401B</td><td class="highlight">51%</td></tr>
+        <tr><td>FY2024</td><td>$2.416B</td><td>$2.215B</td><td>$1.000B</td><td class="highlight">$0.902B</td><td>$0.025B</td><td>$0.071B</td><td class="highlight">37%</td></tr>
+        <tr><td>FY2025</td><td>$3.049B</td><td>$3.016B</td><td>$2.461B</td><td class="highlight">$1.218B</td><td>$0.101B</td><td>$1.212B</td><td class="highlight">40%</td></tr>
+        <tr><td>FY2026 ★</td><td>$3.380B<br><span style="font-size:0.75rem;color:var(--text-muted)">DOR preliminary</span></td><td>$2.961B</td><td>$2.705B</td><td>$2.281B</td><td>$0.311B</td><td>$1.301B</td><td>67%</td></tr>
+        <tr style="font-weight:700;border-top:2px solid var(--navy)"><td>FY2024–26</td><td>$8.846B</td><td>$8.192B</td><td>$6.166B</td><td class="highlight">$4.401B</td><td>$0.437B</td><td>$1.301B at end of FY2026</td><td class="highlight">50%</td></tr>
       </tbody>
     </table>
-    <div class="source">Source: surtax collected — MA DOR fiscal-year certifications (24 Jul 2024, 21 Jul 2025, 20 Jul 2026). Fund inflows and spending — MA Comptroller via CTHRU, Socrata <em>kcy7-ivxi</em> (revenue) and <em>kv7m-35wn</em> (spending), read 22 Nov 2026, feeds refreshed 20 Nov 2026. Spending covers the Education and Transportation Fund (2017) and the Education and Transportation Innovation and Capital Fund (2019). Inflows are counted once, at fund 2017: funds 2018 and 2019 also receive operating transfers, but those are sweeps of fund 2017’s unspent balance rather than new surtax, and adding them would have put FY2025 receipts at $4.5B against DOR’s certified $2.987B. What establishes 2017 as the surtax fund is that its inflow matches DOR to within about 1% in FY2024 and FY2025, not an assumption. FY2027 is part-year and excluded; $0.841B had been spent by 22 Nov 2026.</div>
+    <div class="source">Source: surtax collected — MA DOR, FY2024 and FY2025 as revised in the December certification of 15 Dec 2025, FY2026 the July 2026 preliminary (★; DOR&rsquo;s final FY2026 report is due by 15 Dec 2026). Fund inflows, appropriations, transfers and spending — MA Comptroller via CTHRU, Socrata <em>kcy7-ivxi</em> (revenue) and <em>kv7m-35wn</em> (budget vs actual; appropriated = original enacted + supplemental), re-read 13 Dec 2026, rows updated 8 Dec 2026. Spending covers the Education and Transportation Fund (2017) and the Education and Transportation Innovation and Capital Fund (2019). Inflows are counted once, at fund 2017: funds 2018 and 2019 also receive operating transfers, but those are sweeps of fund 2017’s unspent balance rather than new surtax, and adding them would have put FY2025 receipts at $4.5B against DOR’s $3.049B. What establishes 2017 as the surtax fund is that its inflow matched DOR&rsquo;s July certifications to within about 1% in FY2024 and FY2025, not an assumption; against DOR&rsquo;s December 2025 revisions the gap is 8.3% in FY2024 and 1.1% in FY2025. FY2027 is part-year and excluded; $0.841B had been spent by 22 Nov 2026.</div>
   </div>
   <div class="info-box" style="background:var(--amber-bg);border-color:rgba(184,134,11,0.15);border-left-color:var(--amber)">
     <h4 style="color:var(--amber)">🏦 Surtax Collected Against Surtax Spent, FY2024–26</h4>
-    <p>Across FY2024–26 the surtax raised <strong>$8.566B</strong> and <strong id="fsSpent">—</strong> of it was actually spent — <strong id="fsShare">—</strong>. The rest sits in the funds. The <strong>Education and Transportation Reserve Fund</strong> took in $518M of transfers plus interest over those three years and has <strong>never recorded a single dollar of spending</strong>: it does not appear in the Comptroller’s spending dataset at all.<br><br>
-    The pace is picking up. FY2024 and FY2025 each spent about 41% of what came in that year; FY2026 spent 67%, and five months into FY2027 another <strong id="fsYtd">—</strong> has gone out, most of it from the Innovation and Capital Fund. An unspent balance is not the same as a misused one — a new fund ramping up will lag, and money carried forward is still committed to the two purposes the Constitution allows. But it does mean the gap between &ldquo;raised&rdquo; and &ldquo;delivered&rdquo; is real and is worth stating before either side of the argument is made.</p>
+    <p>Across FY2024–26 the surtax raised <strong>$8.846B</strong> (DOR&rsquo;s revised figures; FY2026 still preliminary) and <strong id="fsSpent">—</strong> of it was spent from the surtax funds — <strong id="fsShare">—</strong>. That share understates what went out the door. Lawmakers appropriated <strong>$6.17B</strong> of it: <strong>$4.40B</strong> was spent from the surtax funds, <strong>$436.5M</strong> was transferred to other accounts and spent there (the largest piece, $184.8M, on MBTA safety and workforce in FY2026), and <strong>$1.30B</strong> was carried into FY2027. The real gap is the <strong>$2.68B never appropriated</strong> by 30 June 2026, a choice by the Legislature rather than slow spending. About <strong>$549M</strong> of it sits in the <strong>Education and Transportation Reserve Fund</strong> ($517.6M of transfers plus $31.2M of interest), which has <strong>never recorded a single dollar of spending</strong>: it does not appear in the Comptroller&rsquo;s spending dataset at all. Most of the rest is in the Innovation and Capital Fund.<br><br>
+    The pace is picking up. FY2024 spent 37% and FY2025 40% of what came in that year; FY2026 spent 67%, and five months into FY2027 another <strong id="fsYtd">—</strong> has gone out, most of it from the Innovation and Capital Fund. An unspent balance is not the same as a misused one, and money carried forward is still committed to the two purposes the Constitution allows.</p>
   </div>
   <div class="data-card">
     <h3>Where FY2026 Surtax Spending Went</h3>
@@ -1602,16 +1602,17 @@ const FY27_GAA = 63.416;       // FY2027 enacted GAA, signed 9 Jul 2026, no veto
 const CPI_FY2018 = 248.131;
 const CPI_FY2026 = 327.645;
 
-// MA DOR 4% surtax collections, $B, fiscal year, as certified by DOR after each
-// fiscal year closes. chartSurtax and chartSurtaxVsMig plot these. Certification
-// dates: FY24 24 Jul 2024, FY25 21 Jul 2025, FY26 20 Jul 2026. Each is a
-// preliminary estimate revised in the following December's final report, so
-// re-read these every August when the fiscal-year close is published.
+// MA DOR 4% surtax collections, $B, fiscal year. chartSurtax and chartSurtaxVsMig
+// plot these. FY24 and FY25 are DOR's revised figures from the December
+// certification of 15 Dec 2025 (mass.gov/doc/fy25-surtax-december-certification);
+// FY26 is the July 2026 preliminary (certified 20 Jul 2026). Each July figure is
+// revised in the following December's final report, so re-read every December,
+// not only in August. Until 2026-12-13 FY24 and FY25 carried the July preliminaries.
 // The benchmark each was measured against, same releases: FY24 $1.000B,
 // FY25 $1.300B, FY26 $2.400B. Collections have beaten the benchmark every year.
-const SURTAX_FY24_ACTUAL = 2.199;
-const SURTAX_FY25_ACTUAL = 2.987;
-const SURTAX_FY26_ACTUAL = 3.380;
+const SURTAX_FY24_ACTUAL = 2.416;   // DOR December certification, 15 Dec 2025 ($2,416.45M; July 2024 preliminary was 2.199)
+const SURTAX_FY25_ACTUAL = 3.049;   // DOR December certification, 15 Dec 2025 ($3,048.97M; July 2025 preliminary was 2.987)
+const SURTAX_FY26_ACTUAL = 3.380;   // July 2026 PRELIMINARY; final due by 15 Dec 2026 -- re-read then
 const SURTAX_FY26_BENCHMARK = 2.400;   // budgeted; the $980M gap is the story
 
 // ITEP "Who Pays?" 7th Ed. (2024): effective ALL state+local tax rate by income
@@ -1641,7 +1642,7 @@ const SPEND_ACTUAL_FY2018 = 39.879;   // $B, CTHRU total_expenses ex-transfers
 const SPEND_ACTUAL_FY2026 = 64.196;   // $B, same basis
 const SPEND_ACTUAL_GROWTH = (SPEND_ACTUAL_FY2026 / SPEND_ACTUAL_FY2018 - 1) * 100;  // +61.0%
 const FY25_OVERRUN = GAA_FY25_ACTUAL - GAA_FY25_ENACTED_LFL;  // $5.736B supplemental spending above enacted
-const SURTAX_CUM_ACTUAL = SURTAX_FY24_ACTUAL + SURTAX_FY25_ACTUAL + SURTAX_FY26_ACTUAL;  // $8.6B (FY24–FY26, actuals only)
+const SURTAX_CUM_ACTUAL = SURTAX_FY24_ACTUAL + SURTAX_FY25_ACTUAL + SURTAX_FY26_ACTUAL;  // $8.8B (FY24–FY26; was $8.6B on the July preliminaries)
 
 // Surtax money actually SPENT, from the Comptroller's CTHRU ledger (Socrata
 // kv7m-35wn, `total_expenses` by fiscal year and fund; read 2026-11-22, feed
@@ -1655,7 +1656,7 @@ const SURTAX_SPENT_FY24 = 0.902;
 const SURTAX_SPENT_FY25 = 1.218;
 const SURTAX_SPENT_FY26 = 2.281;   // fund 2017 $2.157B + fund 2019 $0.124B
 const SURTAX_SPENT_CUM = SURTAX_SPENT_FY24 + SURTAX_SPENT_FY25 + SURTAX_SPENT_FY26;  // $4.4B
-const SURTAX_SPENT_SHARE = SURTAX_SPENT_CUM / SURTAX_CUM_ACTUAL * 100;               // ~51%
+const SURTAX_SPENT_SHARE = SURTAX_SPENT_CUM / SURTAX_CUM_ACTUAL * 100;               // ~50%
 const SURTAX_SPENT_FY27_YTD = 0.841;  // fund 2017 $0.235B + fund 2019 $0.606B, part-year
 
 // BEA Total Personal Income in Massachusetts (FRED MAOTOT), quarterly, seasonally

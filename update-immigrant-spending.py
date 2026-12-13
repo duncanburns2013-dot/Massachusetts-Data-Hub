@@ -148,8 +148,13 @@ FIRST_FY = 2022
 # source (the FY27 budget documents' FY26 projected column). Nothing checked
 # it, so it survived six weeks and reached three pages. These are now written
 # from CTHRU by this script and must not be edited by hand.
+# 1599-0924 (Immigration and Refugee Reserve) was missing until 2026-12-13. It
+# spent $3.27M in FY23 and $36.79M in FY24, so both years were understated
+# (FY24 $803.74M -> $840.53M). Found by a ledger check against CTHRU
+# (E:/Research/Keller-2026-12-13/shelter-surtax-check.md, table 1b).
 SHELTER_SYSTEM = ["70040101", "70040108", "70040109", "70040110",
-                  "15990514", "15991213", "15992625", "15990122", "15990925"]
+                  "15990514", "15991213", "15992625", "15990122", "15990924",
+                  "15990925"]
 EA_LINE = "70040101"
 HOMEBASE = "70040108"
 

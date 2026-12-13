@@ -27,7 +27,7 @@ Interactive dashboards and data analysis covering housing, immigration, educatio
 | [Tax Burden](tax-burden-dashboard.html) | All five layers of government burden — billed, withheld, embedded, metered, deferred | ✅ Live | IRS, DOR, DLS, CBO, DPU, Census |
 | [MA vs NH Burden](tax-burden-nh-comparison.html) | Same household, both sides of the border, all five layers | ✅ Live | NH DRA, MA DOR, DLS, CBO, Census |
 | [Tax & Budget](tax-budget-dashboard.html) | Income tax + surtax, state budget, rankings, cost of living | ✅ Live | DOR, BEA, BLS, Census |
-| [Pensions](pension-dashboard.html) | $55.8B unfunded, PRIT, 99 municipal systems | ✅ Live | ACFR, PERAC, PPD, PRIT |
+| [Pensions](pension-dashboard.html) | $52.7B unfunded (pensions $40.0B, PERAC 1 Jan 2026; OPEB $12.7B, ACFR FY2025), PRIT, 99 municipal systems | ✅ Live | ACFR, PERAC, PPD, PRIT |
 | [Energy](energy-dashboard.html) | RGGI carbon cost, electricity rates, Mass Save, GSEP | ✅ Live | EIA, RGGI Inc, ISO-NE, DPU |
 | [Pay-to-Play](pay-to-play-dashboard.html) | OCPF donations from lobbying firms, sector rankings | ✅ Live | OCPF, OpenSecrets, SOC |
 | [Corporate Ledger](corporate-ledger.html) | Government penalties beside state payments, employee donations and lobbying, company by company | Snapshot | Agency releases, CTHRU, OCPF, FEC, SOC |
@@ -163,7 +163,7 @@ Including it double-counts.
 
 It is also the one item that cannot be sourced symmetrically across the border: the MA
 figure omits most of the ~104 municipal systems PERAC tracks while NHRS is a single
-statewide system covering municipal employees, and MA carries $13.7B of OPEB with no NH
+statewide system covering municipal employees, and MA carries $12.7B of OPEB with no NH
 counterpart sourced. Including it would tilt the comparison by construction.
 
 The obligations are real, so both are **disclosed beside Layer 5** as per-household

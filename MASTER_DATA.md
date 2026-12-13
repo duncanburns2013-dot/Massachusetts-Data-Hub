@@ -135,21 +135,25 @@ vintage step.
 > **Shelter system** = CTHRU (Comptroller budget-vs-actual, Socrata `kv7m-35wn`, field
 > `total_expenses`) summed over EA shelter 7004-0101, HomeBASE 7004-0108, shelter workforce
 > 7004-0109, family shelter diversion 7004-0110 (new FY27), and the shelter and immigrant
-> reserves 1599-0514, 1599-1213, 1599-2625, 1599-0122, 1599-0925. **EA line** = 7004-0101 alone.
+> reserves 1599-0514, 1599-1213, 1599-2625, 1599-0122, 1599-0924, 1599-0925. **EA line** = 7004-0101 alone.
 > Neither includes trust fund 7004-4778, which CTHRU budget-vs-actual does not carry.
-> Query: https://cthru.data.socrata.com/resource/kv7m-35wn.json (rows updated 2026-09-30).
+> Query: https://cthru.data.socrata.com/resource/kv7m-35wn.json (rows updated 2026-12-08).
+> **1599-0924 (Immigration and Refugee Reserve) was missing until 2026-12-13.** It spent
+> $3.27M in FY23 and $36.79M in FY24, so FY23 read $343.55M (now $346.82M) and FY24 read
+> $803.74M (now $840.53M). FY22, FY25 and FY26 do not change. Added to `SHELTER_SYSTEM` in
+> `update-immigrant-spending.py`, so every year carries it.
 
 | Metric | Figure | Source | How it is held up |
 |--------|--------|--------|----------|
 | Shelter system, FY2022 actual | $228.53M | CTHRU kv7m-35wn | 🔄 written by `update-immigrant-spending.py` |
-| Shelter system, FY2023 actual | $343.55M | CTHRU kv7m-35wn | 🔄 written by `update-immigrant-spending.py` |
-| Shelter system, FY2024 actual | $803.74M | CTHRU kv7m-35wn | 🔄 written by `update-immigrant-spending.py` |
+| Shelter system, FY2023 actual | $346.82M | CTHRU kv7m-35wn | 🔄 written by `update-immigrant-spending.py` |
+| Shelter system, FY2024 actual | $840.53M | CTHRU kv7m-35wn | 🔄 written by `update-immigrant-spending.py` |
 | Shelter system, FY2025 actual | $1,042.45M | CTHRU kv7m-35wn | 🔄 written by `update-immigrant-spending.py` |
 | Shelter system, FY2026 actual | $360.92M | CTHRU kv7m-35wn | 🔄 written by `update-immigrant-spending.py` |
 | Shelter system, FY2027 to date | $135.88M | CTHRU kv7m-35wn | 🔄 written by `update-immigrant-spending.py` |
-| Shelter system, FY24 + FY25 | $1.85B ($1,846.18M, derived) | CTHRU kv7m-35wn | 🔄 written by `update-immigrant-spending.py` |
-| Shelter system, FY22–FY25 | $2.42B ($2,418.26M, derived) | CTHRU kv7m-35wn | 🔄 written by `update-immigrant-spending.py` |
-| Shelter system, FY22–FY26 | $2.78B ($2,779.18M, derived) | CTHRU kv7m-35wn | 🔄 written by `update-immigrant-spending.py` |
+| Shelter system, FY24 + FY25 | $1.88B ($1,882.97M, derived) | CTHRU kv7m-35wn | 🔄 written by `update-immigrant-spending.py` |
+| Shelter system, FY22–FY25 | $2.46B ($2,458.32M, derived) | CTHRU kv7m-35wn | 🔄 written by `update-immigrant-spending.py` |
+| Shelter system, FY22–FY26 | $2.82B ($2,819.25M, derived) | CTHRU kv7m-35wn | 🔄 written by `update-immigrant-spending.py` |
 | EA line 7004-0101, actual | FY22 $202.56M · FY23 $274.38M · FY24 $643.25M · FY25 $326.07M · FY26 $259.54M · FY27 YTD $72.42M | CTHRU kv7m-35wn | 🔄 written by `update-immigrant-spending.py` |
 | HomeBASE 7004-0108, actual | FY22 $25.97M · FY23 $49.41M · FY24 $37.22M · FY25 $57.32M · FY26 $57.29M · FY27 YTD $62.88M — CTHRU transfer_in into 7004-0108 is $2,575 in FY2026, not a material top-up | CTHRU kv7m-35wn | 🔄 written by `update-immigrant-spending.py` |
 | HomeBASE growth, FY22 → FY26 | +121% (derived, $25.97M → $57.29M) | CTHRU kv7m-35wn | 🔄 written by `update-immigrant-spending.py` |
@@ -164,7 +168,7 @@ vintage step.
 | $100K fee per shelter family | Proposed | Legislature | 🔒 a filed legislative proposal, not a measurement. |
 
 - **HomeBASE spending is reported.** The 8 Sep 2026 EA report carries FY26 "exits" spending ($153.7M), a category that includes HomeBASE; CTHRU carries 7004-0108.
-- **No official migrant share of EA families is published** (checked Sep 2026). Do not apply one.
+- **A migrant count was published once, and is not current.** The biweekly EA report of 29 Jul 2024 (SD.3359, malegislature.gov/Bills/193/SD3359.pdf) counted **3,720 families "who entered as migrants, refugees, or asylum seekers"**, an estimate as of 25 Jul 2024. The current reports (SD.4220, SD.4288, SD.4381) no longer carry it, so there is no current official figure. Do not apply the 2024 count to today's caseload. (Corrected 2026-12-13: this line said no official migrant share had ever been published.)
 - **The immigration dashboard's $1.88B FY25 estimate** = emergency shelter $1.06B + wraparound $150M + modelled CIS K-12 $575M + healthcare $95M. Its shelter part covers every family in emergency shelter, so it is not a count of people here unlawfully. CTHRU's FY25 shelter-system actual is $1.04B, not $1.06B.
 
 ### Massachusetts — H-1B Workers
@@ -793,9 +797,9 @@ them had no register row.
 | MA avg single-family tax bill FY2026 | $8,104 | DLS Municipal Databank, Average Single-Family Tax Bill, all 351 communities (read 2026-11-08) | dls-gw.dor.state.ma.us/reports/rdPage.aspx?rdReport=AverageSingleTaxBill.SingleFamTaxBill_wRange | ⏳ re-read by 2027-03-31 — DLS City & Town, which publishes the average bill each February |
 | MA avg single-family assessed value FY2026 | $742,001 → 1.092% effective | DLS Municipal Databank, all 351 communities (read 2026-11-08) | same | ⏳ re-read by 2027-03-31 — DLS City & Town, which publishes the average bill each February |
 | MA corporate & business excise FY2025 | $4.662B (superseded on `tax-burden-dashboard.html` by the FY2026 row below, Nov 2026) | DOR FY2025 close, Aug 2025 | mass.gov/news/fiscal-year-2025-revenue-collections-totaled-43708-billion | ⏳ re-read by 2027-09-30 — the DOR fiscal-year revenue close, published each August |
-| MA 4% surtax collections FY2024 | **$2.199B** (vs $1.000B benchmark) | DOR, certified 24 Jul 2024; FY2024 close 9 Aug 2024 | mass.gov/news/fiscal-year-2024-revenue-collections-totaled-40800-billion | 🔒 a closed fiscal year, final report published Dec 2024. |
-| MA 4% surtax collections FY2025 | **$2.987B** (vs $1.300B benchmark) | DOR, certified 21 Jul 2025; FY2025 close 8 Aug 2025 | mass.gov/news/fiscal-year-2025-revenue-collections-totaled-43708-billion | 🔒 a closed fiscal year, final report published Dec 2025. |
-| MA 4% surtax collections FY2026 | **$3.380B** (vs $2.400B benchmark, +$980M) | DOR, certified 20 Jul 2026; FY2026 close 13 Aug 2026 | mass.gov/news/fiscal-year-2026-revenue-collections-totaled-45542-billion | ⏳ re-read by 2026-12-31 — DOR’s July certification is preliminary; the final FY2026 surtax report lands in December 2026, and capital gains in November |
+| MA 4% surtax collections FY2024 | **$2.416B** ($2,416.45M, vs $1.000B benchmark); DOR's July 2024 preliminary was $2.199B | DOR December surtax certification, 15 Dec 2025, appendix (adjusted FY2024 figure); July preliminary certified 24 Jul 2024 | mass.gov/doc/fy25-surtax-december-certification/download | 🔒 a closed fiscal year as adjusted by DOR on 15 Dec 2025. Re-read 2026-12-13. Corrected 2026-12-13: this row carried the July preliminary. |
+| MA 4% surtax collections FY2025 | **$3.049B** ($3,048.97M, vs $1.300B benchmark); DOR's July 2025 preliminary was $2.987B | DOR December surtax certification, 15 Dec 2025 (final FY2025 figure); July preliminary certified 21 Jul 2025 | mass.gov/doc/fy25-surtax-december-certification/download | 🔒 a closed fiscal year, DOR's final December report. Re-read 2026-12-13. Corrected 2026-12-13: this row carried the July preliminary. |
+| MA 4% surtax collections FY2026 | **$3.380B** ($3,380.32M, vs $2.400B benchmark, +$980M) — **DOR preliminary** | DOR, certified 20 Jul 2026 (period 4); FY2026 close 13 Aug 2026 | mass.gov/doc/fy26-surtax-certification-period-4/download | ⏳ re-read by 2026-12-15 — DOR’s July certification is preliminary; the final FY2026 surtax report is due by 15 Dec 2026 (M.G.L. c.29 §5I) and was not posted when checked on 2026-12-13 |
 | MA capital gains tax FY2026 | **$3.216B** (vs $2.327B benchmark, +$889M) | DOR, certified 20 Jul 2026 | same | ⏳ re-read by 2026-12-31 — DOR’s July certification is preliminary; the final FY2026 surtax report lands in December 2026, and capital gains in November |
 | MA total tax revenue FY2026 | **$45.542B**, +$1.928B / +4.4% vs benchmark | DOR FY2026 close, Aug 2026 | same | ⏳ re-read by 2027-09-30 — the DOR fiscal-year revenue close, published each August |
 | **MA FY2026 revenue excluding surtax & capital gains** | **$38.945B, +$58M / +0.1% vs benchmark** | DOR FY2026 close — DOR publishes this subtraction itself | same | ⏳ re-read by 2027-09-30 — the DOR fiscal-year revenue close, published each August |
@@ -814,8 +818,9 @@ them had no register row.
 | **Federal corporate income tax receipts FY2026** | **$381,414,689,058** (net) — −15.6% on FY2025, a second consecutive double-digit fall | U.S. Treasury, Final Monthly Treasury Statement Sept 2026, Table 4 | api.fiscaldata.treasury.gov — mts_table_4 | ⏳ re-read by 2027-11-30 — the Final MTS for the federal fiscal year, published about three weeks after the 30 September close |
 | Federal corporate receipts FY2025 | $452,089,303,420 — FY26 is −15.6% | same | same | 🔒 a closed federal fiscal year's final Treasury figure. Confirmed by the FY2026 call's own `prior_fytd_net_rcpt_amt`, to the cent. |
 | Federal corporate receipts FY2024 | $529,866,802,638 — FY25 was −14.7% | same | same | 🔒 a closed federal fiscal year's final Treasury figure. |
-| MA unfunded pension + OPEB (stock) | $55.8B total · $42.1B pension-only · $19,719/household | Commonwealth ACFR FY2024; PERAC | See pension-dashboard.html | ⏳ re-read by 2027-03-31 — the annual comprehensive financial report |
+| MA unfunded pension + OPEB (stock) | $52.7B total ($52,694,159,000) · $40.0B pension-only · $18,634/household (÷ 2,827,794 households, Census ACS 2025 1-yr B11001, the figure data/burden-constants.json and the dashboards use) | Pension: PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026, detail table, $39,973,752K. OPEB: Commonwealth ACFR FY2025, GASB 74 net OPEB liability of the State Retiree Benefits Trust at 30 Jun 2025, $12,720,407K. Two bases, each the newest published for its liability; MBTA excluded. Was $55.8B / $19,719 on the ACFR FY2024 basis until 2026-12-13 | mass.gov/doc/commonwealth-valuation-report-2026/download; macomptroller.org/wp-content/uploads/acfr_fy-2025.pdf | ⏳ re-read by 2027-03-31 — the FY2026 ACFR (OPEB at 30 Jun 2026; not posted when checked 2026-11-23). Re-read 2026-12-13. |
 | MA annual pension appropriation FY2026 | $4.9B — ~8% of the state budget, **already in Layer 1** | Commonwealth budget FY2026 | same | 🔒 an enacted appropriation for a closed fiscal year. |
+| **MA annual pension transfer FY2027** | **$5,130,518,640** ($5.13B, +4.0% on FY2026's $4,933,190,770) — **already in Layer 1**; the schedule filed January 2026 raises it 4.0% a year to FY2038, final amortization payment FY2039 | FY2027 enacted budget, outside Section 28, amending G.L. c.32 §22C(1); PERAC valuation as of 1 Jan 2026 | budget.digital.mass.gov/summary/fy27/outside-section-all/ | 🔒 an enacted transfer for the current fiscal year, set in statute. Re-read 2026-12-13. |
 | **MA residential electricity, all-in** | **30.97¢/kWh** (Sep 2026) | EIA Electric Power Monthly Table 5.6.A via API v2 | api.eia.gov/v2/electricity/retail-sales/data/ | 🔄 written by `update-energy-dashboard.py` |
 | **NH residential electricity, all-in** | **29.17¢/kWh** (Sep 2026) | same | same | 🔄 written by `update-energy-dashboard.py` |
 | US / New England residential electricity | 18.17¢ (Sep 2026) / 28.14¢ (May 2026 — the newest New England figure in this repo. The MA and US cells are stamped from the EIA fetch by update-energy-dashboard.py; this one is not fetched, so it stays put until a newer New England figure is actually published here) | same | same | 🔄 written by `update-energy-dashboard.py` |
@@ -827,7 +832,7 @@ them had no register row.
 | **MA gas policy charges** | **60.39¢/therm** — EE 32.99 + GSEP 27.40, from 1 Nov 2026 (was 59.08 = EE 41.70 + GSEP 17.38) | Eversource Summary of NSTAR Gas Rates, R-1/R-3, eff. 1 Nov 2026 | eversource.com/docs/default-source/rates-tariffs/summary-rates-gas.pdf | ⏳ re-read by 2027-01-31 — the filed tariff, when the next rate change takes effect |
 | MA gas commodity cost | **83.41¢/therm** (NSTAR GAF, 1 Dec 2026 - 30 Apr 2027; 86.44¢ in Nov) — **more than the policy riders in winter**; was 38.42¢ from 1 May 2026, less than the riders in summer | DPU, Information on Gas Supply and Delivery Charges (docket 13036) | mass.gov/info-details/information-on-gas-supply-and-delivery-charges | ⏳ re-read by 2027-05-31 — the next seasonal cost of gas, 1 May |
 | MA electric distribution / transmission | 9.443¢ / 4.673¢ per kWh — excluded as infrastructure | same tariff | same | ⏳ re-read by 2027-01-31 — the filed tariff, when the next rate change takes effect |
-| MA pension-only unfunded (stock) | $42.1B · $14,877/household | Commonwealth ACFR FY2024; PERAC | See pension-dashboard.html | ⏳ re-read by 2027-03-31 — the annual comprehensive financial report |
+| MA pension-only unfunded (stock) | $40.0B ($39,973,752,000) · 69.1% funded · $14,136/household (÷ 2,827,794, ACS 2025 1-yr) — SERS $13.61B (75.2%), MTRS $24.00B (65.2%), Boston Teachers $2.31B (55.5%), local COLA $46M. PERAC's executive-summary table shows $39.65B / 69.2%, $325M lower; the detail table is used. Was $42.1B / $14,877 (ACFR FY2024 sum) until 2026-12-13 | PERAC Commonwealth Actuarial Valuation Report as of 1 Jan 2026 (signed 19 Nov 2026), Section 3 detail table | mass.gov/doc/commonwealth-valuation-report-2026/download | ⏳ re-read by 2027-11-30 — PERAC's next Commonwealth valuation (1 Jan 2027), expected Oct–Nov 2027. Re-read 2026-12-13. |
 | MA state/local accrual in the burden model | **$0 — excluded by design**, see note below | Scope decision | — | 🔒 a scope decision this project made and records, not a measurement. It changes only if the model's boundary changes. |
 
 ### ⚠️ The two MA median-income figures — do not merge them
@@ -1028,15 +1033,40 @@ outturn ($64.0B) minus the signed headline ($57.8B), two different scopes.
 
 ### Fair Share surtax — collected against actually spent
 
-All CTHRU (Socrata), read 2026-11-22, feeds refreshed 2026-11-20. Spending
-`kv7m-35wn` (`total_expenses`); revenue `kcy7-ivxi` (`revenue_collected`).
+Collections are DOR's newest figures: FY2024 and FY2025 as revised in DOR's December
+certification of 15 Dec 2025 (mass.gov/doc/fy25-surtax-december-certification/download),
+FY2026 the July 2026 **preliminary** (mass.gov/doc/fy26-surtax-certification-period-4/download).
+Fund flows are CTHRU (Socrata): spending `kv7m-35wn` (`total_expenses`), appropriation =
+`original_enacted_budget` + `supplemental_budget_appropriations`; revenue `kcy7-ivxi`.
+Spending, appropriation, transfer and carry-forward columns re-read 2026-12-13 (rows
+updated 2026-12-08) in E:/Research/Keller-2026-12-13/shelter-surtax-check.md, Task 2a.
 
-| FY | Collected (DOR) | Into fund 2017 | Spent (funds 2017+2019) | Share spent |
-|---|---:|---:|---:|---:|
-| FY2024 | $2.199B | $2.215B | $0.902B | 41% |
-| FY2025 | $2.987B | $3.016B | $1.218B | 41% |
-| FY2026 | $3.380B | $2.961B | $2.281B | 67% |
-| **FY2024–26** | **$8.566B** | **$8.192B** | **$4.401B** | **51%** |
+| FY | Collected (DOR) | Into fund 2017 | Appropriated (funds 2017+2019) | Spent (funds 2017+2019) | Transferred out, spent elsewhere | Carried into next FY | Share of collections spent |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| FY2024 | $2.416B | $2.215B | $1.000B | $0.902B | $0.025B | $0.071B | 37% |
+| FY2025 | $3.049B | $3.016B | $2.461B | $1.218B | $0.101B | $1.212B | 40% |
+| FY2026 ★ | $3.380B (DOR preliminary) | $2.961B | $2.705B | $2.281B | $0.311B | $1.301B | 67% |
+| **FY2024–26** | **$8.846B** | **$8.192B** | **$6.166B** | **$4.401B** | **$0.437B** | **$1.301B** at end of FY2026 | **50%** |
+
+★ FY2026 collections are DOR's July preliminary. ⏳ Re-read by 2026-12-15, when DOR's
+final FY2026 surtax report is due (M.G.L. c.29 §5I); it was not posted on 2026-12-13.
+**Corrected 2026-12-13:** this table carried DOR's July preliminaries for FY2024 and
+FY2025 ($2.199B, $2.987B; total $8.566B, 51% spent). DOR revised both upward on
+15 Dec 2025.
+
+**Where the $8.846B went, FY2024–26** (each leg from the columns above; $M):
+- **$6,166.1M appropriated.** Of it, **$4,400.5M spent** from the surtax funds,
+  **$436.5M transferred out and spent from other accounts** (MBTA Workforce/Safety
+  Reserve 1596-2427 $36.0M + $184.8M; EEC rate increase 1596-2434 $25.0M + $65.0M;
+  Child Care Supports 1596-2452 $83.0M; state university formula 1596-2601 $21.7M;
+  community college formula 1596-2602 $21.0M), **$1,300.9M carried into FY2027**, and
+  $28.2M reverted. 4,400.5 + 436.5 + 1,300.9 + 28.2 = 6,166.1.
+- **$2,679.6M never appropriated** by 30 Jun 2026 (8,845.7 − 6,166.1). About
+  **$548.8M** of it sits in the Education and Transportation Reserve Fund 2018
+  ($517.6M of transfers plus $31.2M of interest), and most of the rest in fund 2019.
+- Spent plus transferred-and-spent is $4,837.0M, 54.7% of collections and 78.4% of
+  appropriations. The gap is mostly money the Legislature has not appropriated, not
+  money appropriated and left unspent.
 
 FY2027 is part-year: $0.841B spent by 2026-11-22 (fund 2017 $0.235B, fund 2019
 $0.606B).
@@ -1052,8 +1082,8 @@ as a judgement rather than folded in silently.
 > **Four funds carry surtax money and the fourth is easy to miss.** 2017
 > Education and Transportation Fund (the main one); 2018 Education and
 > Transportation Reserve Fund — **revenue only, has never appeared in the
-> spending dataset at all**, $518M of transfers plus interest over FY2024–26 and
-> not a dollar out; 2019 Education and Transportation Innovation and Capital
+> spending dataset at all**, $548.8M over FY2024–26 ($517.6M of transfers plus
+> $31.2M of interest) and not a dollar out; 2019 Education and Transportation Innovation and Capital
 > Fund; and 2006 Student Opportunity Act Investment Fund, which **predates the
 > surtax** (receipts from FY2022) and is excluded.
 
@@ -1061,14 +1091,16 @@ as a judgement rather than folded in silently.
 > OPERATING TRANSFERS — $1.019B/$1.462B/$0.470B into 2019 and
 > $0.180B/$0.255B/$0.083B into 2018 — but those are sweeps of fund 2017's
 > unspent balance, not new surtax. Adding them puts FY2025 receipts at $4.5B
-> against DOR's certified $2.987B. The arithmetic confirms the sweep: 2017 took
+> against DOR's $3.049B. The arithmetic confirms the sweep: 2017 took
 > in $3.016B and spent $1.218B, leaving $1.798B, against $1.717B swept out.
 
 > **What makes 2017 the surtax fund is evidence, not assumption.** Its inflow
-> matches DOR's certification to within ~1% two years running ($2.215B vs
-> $2.199B; $3.016B vs $2.987B). The money arrives as OPERATING TRANSFERS, not tax
-> receipts, because DOR banks the surtax in the General Fund first. FY2026 is the
-> loose year, $2.961B against $3.380B certified.
+> matched DOR's July certifications to within ~1% two years running ($2.215B vs
+> $2.199B; $3.016B vs $2.987B). Against DOR's revised figures of 15 Dec 2025 the
+> match is looser: $2.215B vs $2.416B in FY2024 (−8.3%) and $3.016B vs $3.049B in
+> FY2025 (−1.1%). The money arrives as OPERATING TRANSFERS, not tax receipts,
+> because DOR banks the surtax in the General Fund first. FY2026 is also loose,
+> $2.961B against $3.380B certified.
 
 > **Spending is summed across 2017 and 2019 and needs no netting.** Fund 2017's
 > only account matching "transfer" is MTTF Transfer for RTA Workforce
@@ -1143,10 +1175,10 @@ It also cannot be sourced symmetrically across the border, in two opposite direc
 
 | | Massachusetts | New Hampshire |
 |---|---|---|
-| OPEB (retiree health) | **included** in the $55.8B — $13.7B, only 15.6% funded | **not sourced** |
-| Municipal systems | **mostly excluded** — the $42.1B is MTRS + SERS + Boston Teachers; PERAC tracks ~104 | **included** — NHRS is one statewide system |
+| OPEB (retiree health) | **included** in the $52.7B — $12.7B, only 18.1% funded (ACFR FY2025) | **not sourced** |
+| Municipal systems | **mostly excluded** — the $40.0B is MTRS + SERS + Boston Teachers (+ $46M local COLA); PERAC tracks ~104 | **included** — NHRS is one statewide system |
 
-Use **$42.1B MA vs $5.58B NH** for any pension-to-pension read, and carry the caveat.
+Use **$40.0B MA vs $5.58B NH** for any pension-to-pension read, and carry the caveat.
 The stocks are disclosed beside Layer 5 on both dashboards; the full story lives in
 `pension-dashboard.html`.
 
@@ -1235,8 +1267,8 @@ Figures on `pension-dashboard.html`. Maintained by hand against the actuarial re
 
 | Figure | Source | Updated |
 |--------|--------|---------|
-| Unfunded Liabilities by Category | Commonwealth ACFR FY2024; MBTA Audited Financials FY2024 | FY2024 |
-| Funded Ratio by System | PERAC 2024 Actuarial Valuations; ACFR FY2024 | FY2024 |
+| Unfunded Liabilities by Category | PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026 (SERS $13.6B, MTRS $24.0B, Boston Teachers $2.3B); Commonwealth ACFR FY2025, GASB 74 (state OPEB $12.7B, 30 June 2025); MBTA Audited Financials FY2024 ($1.8B) | 1 Jan 2026 / FY2025 / FY2024 |
+| Funded Ratio by System | PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026 (SERS 75.2%, MTRS 65.2%, Boston Teachers 55.5%); PERAC Jan 2025 Funded Ratio List (municipal median 75.3%); ACFR FY2025 (state OPEB 18.1%); MBTA FY2024 | 1 Jan 2026 / FY2025 |
 | Employer Pension Cost as % of Payroll (SERS), 2001–2024 | Public Plans Database (publicplansdata.org), PPD ID 50 | — |
 | Net State Deficit Trend (FY2015–2024) | Commonwealth ACFR FY2015–FY2024 | FY2015–FY2024 |
 | SERS Funded Ratio vs. National Average, 2001–2024 | Public Plans Database (PPD ID 50) | — |
@@ -1251,10 +1283,10 @@ Figures on `pension-dashboard.html`. Maintained by hand against the actuarial re
 | Annual Net Cash Flow (SERS, $M) — Benefits Paid Minus Contributions | Public Plans Database — negative = paying out more than taking in | — |
 | Municipal Systems by Funded Ratio Category | PERAC January 1, 2025 Funded Ratio List | January 2025 |
 | Assumed Rate of Return Distribution | PERAC Jan 2025 — median ARR is 7.0% | 2025 |
-| Statewide OPEB Summary | PERAC OPEB Summary (May 2024); ACFR FY2024 | FY2024 |
+| Statewide OPEB Summary | State row: Commonwealth ACFR FY2025, GASB 74 ($15.5B / $2.8B / $12.7B / 18.1%). Municipal and all-entities rows: PERAC OPEB Summary (May 2024), which still carries the earlier state figure inside its total | FY2025 / May 2024 |
 | State Retiree Benefits Trust Fund — Annual Deposit ($M) | enacted General Appropriations Acts FY2024–FY2027, line 1595-6152, via the official mass.gov GAA export ( | FY2024–FY2027 |
 | Net Deficit Trajectory (FY2015–2024) | Commonwealth ACFR FY2015–FY2024 | FY2015–FY2024 |
-| Pension Funded Ratios — MA vs. Selected States | Public Plans Database; individual state ACFRs | — |
+| Pension Funded Ratios — MA vs. Selected States | Public Plans Database; individual state ACFRs. MA bars are PERAC 1 Jan 2024 (SERS 72.5%, MTRS 60.7%), the FY2024 basis of the comparison; MTRS read 60.4% until 2026-12-13, which matched no primary figure | FY2024 |
 | MA SERS vs. National Avg, 2001–2024 | Public Plans Database | — |
 
 **PRIT Fund assets.** Feed-backed, and carried here because the figure was on the page
@@ -1284,8 +1316,15 @@ and a precise citation that might be wrong is worse here than an honest general 
 
 | Figure | Value | Publisher | Vintage |
 |--------|-------|-----------|---------|
-| SERS (State Employees) — 72.5% funded · $37B assets | $14.1B | PERAC — Public Employee Retirement Administration Commission (mass.gov); Office of the Comptroller, Commonwealth ACFR (macomptroller.org) | FY2024 |
-| MTRS (Teachers) — 60.4% funded · $39B assets | $25.5B | PERAC — Public Employee Retirement Administration Commission (mass.gov); Office of the Comptroller, Commonwealth ACFR (macomptroller.org) | FY2024 |
+| SERS (State Employees) — 75.2% funded · $41.3B assets | $13.6B | PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026, detail table ($13,610,292K; assets are actuarial value, $41,290,483K) | 1 Jan 2026 |
+| MTRS (Teachers) — 65.2% funded · $45.1B assets | $24.0B | PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026, detail table ($24,002,674K; assets $45,050,426K). Corrected 2026-12-13: this read $25.5B on the cards and $25.4B in the table (ACFR FY2024 was $25.356B), and 60.4% matched no primary figure (PERAC 1 Jan 2024 was 60.7%) | 1 Jan 2026 |
+| Boston Teachers — 55.5% funded | $2.3B | PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026, detail table ($2,314,886K) | 1 Jan 2026 |
+| Unfunded Pension + OPEB (hero) | $52.7B | $39.97B PERAC pension (1 Jan 2026) + $12.72B state OPEB (ACFR FY2025, 30 Jun 2025) | 1 Jan 2026 / FY2025 |
+| Pension Shortfall (hero) · Unfunded Pensions (debt tab) | $40.0B | PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026, detail table | 1 Jan 2026 |
+| Retiree Healthcare (hero) · OPEB card · Unfunded OPEB | $12.7B | Commonwealth ACFR FY2025, GASB 74, State Retiree Benefits Trust at 30 Jun 2025 ($12,720,407K, 18.1% funded) | FY2025 |
+| FY2027 Appropriation (hero) | $5.13B | FY2027 enacted budget, outside Section 28 ($5,130,518,640) | FY2027 |
+| Payoff year — funding schedule filed January 2026 | FY2039 (was FY2036 in the 2023 schedule) | PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026 | January 2026 |
+| The Full Debt Picture (debt tab total) | $104.5B | Derived: bonded $48.0B (ACFR FY2024) + pensions $40.0B + OPEB $12.7B + MBTA pension and OPEB $3.8B (FY2024). Was $107.6B | mixed, stated |
 | FY2024 — Pension appropriation | $4.10B | Enacted General Appropriations Acts, mass.gov GAA export | FY2024 |
 | FY2025 — +9.6% | $4.50B | Enacted General Appropriations Acts, mass.gov GAA export | FY2025 |
 | FY2026 — +9.6% | $4.93B | Enacted General Appropriations Acts, mass.gov GAA export | FY2026 |
@@ -1306,8 +1345,8 @@ and a precise citation that might be wrong is worse here than an honest general 
 | Municipal Unfunded — 99 systems (FY2023) | $15.2B | PERAC — Public Employee Retirement Administration Commission (mass.gov) | FY2023 |
 | All 105 Systems — State + municipal | $43.4B | PERAC — Public Employee Retirement Administration Commission (mass.gov) | January 2025 |
 | Median Funded Ratio — Up from 73.6% | 75.3% | PERAC — Public Employee Retirement Administration Commission (mass.gov) | January 2025 |
-| Legal Deadline — G.L. c. 32, §22F | FY2040 | G.L. c. 32, §22F | statute |
-| State OPEB Liability — Total promised | $16.2B | State Retiree Benefits Trust Fund (mass.gov); PERAC — Public Employee Retirement Administration Commission (mass.gov) | FY2024 |
+| Legal Deadline — G.L. c. 32, §22F (local systems); §22C(1) for SERS and MTRS | FY2040 | G.L. c. 32, §22F(a) for systems other than SERS and MTRS; §22C(1) for the Commonwealth's own schedule ("to zero by June 30, 2040"). Corrected 2026-12-13: the Commonwealth deadline was cited to §22F alone | statute |
+| State OPEB Liability — Total promised | $15.5B | Commonwealth ACFR FY2025, GASB 74 note: total OPEB liability $15,527,409K, fiduciary net position $2,807,002K ($2.8B, the State OPEB Assets card), 18.1% (the State Funded % card) | FY2025 |
 | Statewide Total — All entities combined | $56.1B | State Retiree Benefits Trust Fund (mass.gov); PERAC — Public Employee Retirement Administration Commission (mass.gov) | FY2024 |
 | Bonded Debt — GO + special obligation | $48.0B | Office of the Comptroller, Commonwealth ACFR (macomptroller.org) | FY2024 |
 | Net Deficit — Liabilities − assets | -$60.2B | Office of the Comptroller, Commonwealth ACFR (macomptroller.org) | FY2024 |
