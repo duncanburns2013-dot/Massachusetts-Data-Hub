@@ -70,6 +70,18 @@ DATA = [
     # script fetches this and none can, so it is declared hand-maintained in
     # scripts/test-freshness-cadence-survivable.py rather than left silent.
     ("data/pension-bills.json",          400, "PERAC appropriation letters, read by hand from the scans"),
+    # The feed behind all 351 town pages AND the /towns/ picker card. The pages
+    # are shells: towns/town.js fetches data/towns/<slug>.json at runtime, so
+    # their freshness is ENTIRELY this directory's, and regenerating the HTML
+    # does nothing for it. Untracked until 2026-12-13 because the audit that
+    # found the other gaps globbed data/*.json and never looked in data/towns/.
+    #
+    # 45d encodes an assumption, not a measurement: that update-town-profiles.py
+    # --all gets run about monthly. Nothing schedules it -- it makes per-town
+    # Socrata calls for all 351 towns, which is why it ships a --cache flag for
+    # development -- so this limit is the only thing that will say it stopped.
+    # Tighten it the day a workflow runs it; the cadence guard will then price it.
+    ("data/towns/index.json",            45,  "all 351 town pages and the /towns/ card; update-town-profiles.py --all, run by hand"),
     # Was 45 days on "worst real gap 13d". That gap was the cron, not the data:
     # meta.generated was rewritten every run so the file committed monthly whether
     # or not BEA had published. With that heartbeat removed the file only moves
