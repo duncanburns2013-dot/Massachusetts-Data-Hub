@@ -1053,6 +1053,7 @@ PAGE = """<!DOCTYPE html>
 <body data-town="{slug}">
 <div id="app"><p class="loading">Loading {town}&hellip;</p></div>
 <script src="../town.js?v={ver}"></script>
+<script defer src="../../assets/credit-footer.js"></script>
 </body>
 </html>
 """
