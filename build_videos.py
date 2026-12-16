@@ -24,6 +24,7 @@ that it shows its working.
 import io, json, re, html, os
 
 VIDEOS = [
+ ('bATYgEhTr98','explainer',"Bloomberg's housing recession story, tested claim by claim on Massachusetts sales, jobs and rates."),
  ('PpOusX0hPoM','explainer','Gen X anger since the 2008 bailouts, and the Gen Z children who landed good jobs and still live at home.'),
  ('IntOBsU5SUg','explainer','For whoever is at the kitchen table with the bills: the problem is upstream, and few say so.'),
  ('qV369v4lllI','parody',   "A single coined word for the Governor's immigration record, borrowed from a parody account on X."),
