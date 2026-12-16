@@ -297,9 +297,9 @@ Values below are that file as of **2026-12-16**. (Feed is PrimeMLS, not Paragon.
 
 | Region | Median Price | Avg Sale | Avg DOM | SP/LP |
 |--------|-------------|----------|---------|-------|
-| NH Statewide | $448,612 | $536,497 | 29 days | 100.28% |
+| NH Statewide | $448,629 | $536,496 | 29 days | 100.28% |
 
-- **Active inventory:** 2,326 listings · median list $585,000 · avg list $802,060
+- **Active inventory:** 2,330 listings · median list $582,450 · avg list $800,469
 - Also tracked per-market: Portsmouth, Salem, Derry, Windham
 
 ### Boston — Commercial Real Estate (CMBS)
