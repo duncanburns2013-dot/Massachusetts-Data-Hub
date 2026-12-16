@@ -23,6 +23,37 @@
 name: Rebuild Generated Pages
 
 on:
+  # Chained to the data jobs, not only timed against them. The schedule below
+  # orders this BEFORE the 13:00 freshness run, which is correct for the one
+  # scheduled firing and does nothing for the other eighteen: freshness also
+  # runs on workflow_run from every committing workflow, so a data job landing
+  # at any other hour met a method.html up to seven hours behind the register.
+  # That is what went red on 2026-12-16 when the MBTA 3A updater committed at
+  # 05:11 UTC. check-stats-documented.py no longer FAILS on that gap, but the
+  # gap itself is still real, so close it in minutes rather than leave the
+  # published page a release behind until lunchtime.
+  #
+  # "Rebuild Generated Pages" is deliberately absent from its own list.
+  workflow_run:
+    workflows:
+      - "Refresh Loop"
+      - "SEO Re-stamp"
+      - "Update All Data Sources"
+      - "Update CBP Encounters"
+      - "Update Census Data (ACS)"
+      - "Update Cumulative CPI Data"
+      - "Update Domestic Migration"
+      - "Update Employment Dashboard"
+      - "Update Energy Data"
+      - "Update IRS SOI Migration"
+      - "Update MBTA Communities (s 3A)"
+      - "Update MCAS, absence and graduation (DESE)"
+      - "Update town profiles"
+      - "Update MLS Figures"
+      - "Update NH Figures"
+      - "Update PRIT Fund Figures"
+      - "Update Shelter & Immigrant Spending"
+    types: [completed]
   schedule:
     # 08:40 ET. Must run AFTER the daily data jobs (the latest is
     # update-immigrant-spending at 11:15 UTC) and BEFORE the freshness check at

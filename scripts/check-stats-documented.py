@@ -405,19 +405,35 @@ def main():
         for k in sorted(fixed)[:12]:
             print("   " + k)
 
+    # A figure that is in MASTER_DATA.md but not yet in method.html is NOT
+    # undocumented: the register IS the documentation, and method.html is
+    # generated from it. All that lag says is that build_method.py has not run
+    # since the register moved -- a rebuild problem, owned by
+    # rebuild-generated.yml, not a documentation gap for a reader to chase.
+    #
+    # Until 2026-12-16 those figures were counted as new and failed the build.
+    # The job printed "this list is misleading" and then exited 1 on the
+    # misleading list anyway. On 2026-12-16 the MBTA 3A updater committed three
+    # moved figures at 05:11 UTC and freshness went red on them eight minutes
+    # later; the scheduled rebuild closed the gap and the next run was green,
+    # with nothing wrong at any point. A watchdog that cries wolf on its own
+    # build order is a watchdog that stops being read, and this is the one job
+    # here that is meant to be noisy.
     if new:
-        print()
         behind = stale_basis(new)
         if behind:
-            print("STOP -- %d of these are already in MASTER_DATA.md but not yet in"
-                  % len(behind))
-            print("method.html, so the rebuild is behind the register and this list")
-            print("is misleading. Run build_method.py, and check that")
-            print("rebuild-generated.yml is still scheduled BEFORE freshness.yml.")
-            for i in behind:
-                print("   in the register, missing from method.html:  %s  (%s)"
-                      % (i["value"], i["page"]))
             print()
+            print("%d figure(s) are in MASTER_DATA.md but not yet in method.html."
+                  % len(behind))
+            print("They are documented -- the register is the documentation -- so")
+            print("they are not counted as undocumented. rebuild-generated.yml")
+            print("regenerates method.html and closes the gap:")
+            for i in behind:
+                print("   awaiting rebuild:  %s  (%s)" % (i["value"], i["page"]))
+            new = [i for i in new if i not in behind]
+
+    if new:
+        print()
         print("NEW undocumented statistics. An id or a data-field attribute no")
         print("longer counts -- it says a field exists, not that anyone fills it.")
         print("Each needs one of: data-owned-by=\"<script>.py|.js\" on the CARD,")
