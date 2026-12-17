@@ -462,6 +462,25 @@ The MA vintage. Lands ~3 weeks after the national release, which is why the MA b
 | Charter schools | **+13.5%** (SY2019→SY2026) | MA DESE, `rdxw-mfv3` (School Attending Children) via educationtocareer.data.mass.gov, statewide row `town_code=00000000`, retrieved 2026-11-11 | ⏳ re-read by 2027-06-30 — DESE `rdxw-mfv3` statewide row for SY2027. The dataset's rows were last updated 2026-05-26 with SY2026 already in them, so a new school year lands by late spring; this date adds a month of slack. Re-derive the whole set together, not one row. Verified 2026-11-11: 42,097 → 47,780. Published +11% matches the SY2019→SY2025 figure of +11.7%. |
 | Homeschooling | **+66.9%** (SY2019→SY2026) | MA DESE, `rdxw-mfv3` (School Attending Children) via educationtocareer.data.mass.gov, statewide row `town_code=00000000`, retrieved 2026-11-11 | ⏳ re-read by 2027-06-30 — DESE `rdxw-mfv3` statewide row for SY2027. The dataset's rows were last updated 2026-05-26 with SY2026 already in them, so a new school year lands by late spring; this date adds a month of slack. Re-derive the whole set together, not one row. Verified 2026-11-11: 7,624 → 12,721. Published +56% is short of the SY2019→SY2025 figure of +60.1% as well. |
 
+### Statewide public enrollment, 2026-27 (`education-statewide.html`)
+
+Added 2026-12-16. Boston's SY2027 district row in `t8td-gens` (44,520) now includes Horace
+Mann charter students and is not comparable with earlier years. DESE's comparable figure is
+42,383, which is also what its school rows sum to. The State row is unaffected.
+
+| Figure | Value | Source | How it is held up |
+|--------|-------|--------|----------|
+| **Public school enrollment, SY2027** | **881,095** | MA DESE via educationtocareer.data.mass.gov, `t8td-gens`, State row, SY2027; dataset updated 2026-12-15, read 2026-12-16. Public only, so NOT the same basis as the `rdxw-mfv3` rows above | ⏳ re-read by 2027-12-31 — DESE posts the October 1 count each December. |
+| Change on SY2026 | -19,392 (-2.2%) | same; 900,487 → 881,095 | ⏳ re-read by 2027-12-31 — DESE posts the October 1 count each December. |
+| Change over two years, SY2025 to SY2027 | -34,837 | same; 915,932 → 881,095 | ⏳ re-read by 2027-12-31 — DESE posts the October 1 count each December. |
+| Lowest since | SY1994 (879,663) | same dataset, every State row 1994 to 2027; SY1995 was 895,886 | ⏳ re-read by 2027-12-31 — DESE posts the October 1 count each December. |
+| Enrollment trend SY2017 to SY2027 | 953,748; 954,034; 951,631; 948,828; 911,465; 911,529; 913,735; 914,959; 915,932; 900,487; 881,095 | same; matches the table in DESE's board slides | ⏳ re-read by 2027-12-31 — DESE posts the October 1 count each December. |
+| Kindergarten, SY2025 to SY2027 | -2,751 | same; 61,806 → 59,055 | ⏳ re-read by 2027-12-31 — DESE posts the October 1 count each December. |
+| English learners, SY2027 | 108,745 (12.3%), -12,039 on SY2026 | same; 120,784 → 108,745. Includes students reclassified as proficient, so it is not a count of departures | ⏳ re-read by 2027-12-31 — DESE posts the October 1 count each December. |
+| Selected populations, SY2027 | 54.3% high needs, 39.4% low income, 21.7% disabilities, 12.3% English learners | same | ⏳ re-read by 2027-12-31 — DESE posts the October 1 count each December. |
+| New students entering grades 1-12 | 25,300 in SY2027; 41,540 in SY2025 | DESE, "Student Enrollment for the 2026-2027 School Year", BESE item 4 slides, 2026-12-15 (doe.mass.edu/bese/docs/fy2027/2026-12/), read 2026-12-16. SY2026 was 30,784 | ⏳ re-read by 2027-12-31 — DESE posts the October 1 count each December. |
+| Sector counts SY2019 to SY2026 | local public -63,293; private -7,980; homeschool +5,097; charter +5,683; regional vocational +5,555; all children -70,202 | MA DESE `rdxw-mfv3`, same rows as the table above, read 2026-12-16 | ⏳ re-read by 2027-06-30 — with the sector table above. |
+
 ### Headline figures on `education-statewide.html` (MCAS 2026)
 
 Added 2026-11-22. Every one of these was published on the page with no register row,
@@ -497,7 +516,8 @@ mean of district percentages: the unweighted mean gives 25.7% ELA against the pa
 | 4-year graduation rate, English Learners, Class of 2025 | 71.1% (cohort 10,182) | same; 0.711 | ⏳ re-read by 2027-03-31 — as above. |
 | 4-year graduation rate, Students with Disabilities, Class of 2025 | 78.7% (cohort 15,308) | same; 0.787 | ⏳ re-read by 2027-03-31 — as above. |
 | Graduation change vs Class of 2024 | +0.9 pt | same dataset: Class of 2024 All Students 0.884 against 0.893. Verified 2026-11-22 | ⏳ re-read by 2027-03-31 — as above. |
-| **Per-pupil expenditure, FY2024** | **$23,165** total ($23,165.11); in-district $22,413.93 | DESE Per Pupil Expenditure state report, profiles.doe.mass.edu; held in `data/mcas-latest.json` as `per_pupil`, checked 2026-09-23. FY2024 is the newest year DESE has published | ⏳ re-read by 2027-06-30 — DESE publishes a fiscal year roughly two years after it closes. |
+| **Per-pupil expenditure, FY2024** | **$23,165** total ($23,165.11); in-district $22,413.93 | DESE Per Pupil Expenditure state report, profiles.doe.mass.edu; held in `data/mcas-latest.json` as `per_pupil`, checked 2026-09-23, re-checked 2026-12-17. FY2024 is the newest year DESE publishes a STATEWIDE TOTAL for; its district-level file `8szy-v4ed` runs a year further, to FY2025 (row below) | ⏳ re-read by 2027-06-30 — DESE publishes a fiscal year roughly two years after it closes. |
+| Per-pupil expenditure, FY2025, total basis | **$24,352** (hub calculation, NOT a DESE total) | Sum of all 319 district rows in MA DESE `8szy-v4ed` via educationtocareer.data.mass.gov, SY2025, read 2026-12-17: `sum(tot_exp)` $22,857,629,510 ÷ `sum(tot_fte)` 938,649.0 FTE. DESE publishes no statewide total for FY2025, so this is ours, on the TOTAL basis — not comparable with the in-district $22,413.93 or the in-district chart on the page. Method checked against the year DESE does publish: the same sum for FY2024 gives $23,181 against DESE's $23,165.11, a $16 difference (0.07%), and in-district gives $22,414.56 against $22,413.93, 63 cents | ⏳ re-read by 2027-06-30 — replace with DESE's own FY2025 statewide total once profiles.doe.mass.edu/statereport/ppx.aspx publishes it; until then re-derive from `8szy-v4ed`. |
 
 ### Gateway Cities vs. Wealthy Towns (DESE FY2024 / MCAS 2025)
 

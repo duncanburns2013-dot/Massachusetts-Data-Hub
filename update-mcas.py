@@ -1193,18 +1193,33 @@ def main():
         "source": "MA DESE via educationtocareer.data.mass.gov resource i9w6-niyt",
         "url": f"{API}?$where=sy='{sy}' AND org_type='State'",
         # Per-pupil expenditure is a DIFFERENT DESE release on its own cadence.
-        # Checked 2026-09-23: profiles.doe.mass.edu/statereport/ppx.aspx offers
-        # 2024 as its newest year, and its State Total row is exactly the
+        # Re-checked 2026-12-17: profiles.doe.mass.edu/statereport/ppx.aspx still
+        # offers 2024 as its newest year, and its State Total row is exactly the
         # $22,413.93 in-district / $23,165.11 total the page shows. So FY2024 is
-        # current, not stale. It is recorded here so the watchdog ages it and
-        # says so when FY2025 lands.
+        # still the newest STATEWIDE TOTAL, not stale. It is recorded here so the
+        # watchdog ages it and says so when DESE's FY2025 statewide figure lands.
         #
-        # Do NOT compute a state figure from the Socrata spending tables to get
-        # ahead of that release. The in-district DOLLARS reproduce DESE to
-        # 0.0002% ($19,453,832,785 against $19,453,875,893), but the FTE
-        # denominators do not -- 920,220 against DESE's 867,936.7 -- so the
-        # per-pupil result misses by about 0.5% and would be a number no DESE
-        # page agrees with.
+        # This block used to say a state figure could NOT be summed out of the
+        # Socrata spending tables, because the FTE denominators came to 920,220
+        # against DESE's 867,936.7 and the result missed by ~0.5%. That is wrong,
+        # and the cause was summing the wrong column: tot_fte is the TOTAL basis.
+        # Measured 2026-12-17 on 8szy-v4ed, FY2024, 319 district rows:
+        #
+        #   sum(in_dist_exp) $19,453,832,786 / sum(in_dist_fte) 867,910.5
+        #       = $22,414.56   vs DESE $22,413.93   -- 63 cents, 0.003%
+        #   sum(tot_exp)     $22,003,589,463 / sum(tot_fte)     949,192.7
+        #       = $23,181      vs DESE $23,165.11   -- $16, 0.07%
+        #
+        # So the sum DOES reproduce DESE, on either basis, to well under a tenth
+        # of a percent. FY2025 exists in that file and FY2025 does not exist in
+        # the state report, and the page now publishes the summed FY2025 total
+        # ($24,352) LABELLED as a hub calculation, separated from this DESE
+        # figure and never plotted against the in-district chart.
+        #
+        # Still do NOT write that summed figure into PER_PUPIL or into the ppx-*
+        # fields below. Those carry DESE's own published numbers, and mixing an
+        # arithmetic of ours into them is how a derived figure stops being
+        # labelled as one. It lives in MASTER_DATA.md, with its method.
         "per_pupil": dict(PER_PUPIL),
         "note": ("ALL (03-08) SCI covers grades 5 and 8 only. test_grade is "
                  "authoritative for the span; do not infer it from row counts."),

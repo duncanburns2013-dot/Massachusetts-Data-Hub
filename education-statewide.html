@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="data-checked" content="2026-11-22"><!-- bump when this page is reconciled against its publisher; scripts/check-freshness.py ages it -->
+<meta name="data-checked" content="2026-12-16"><!-- bump when this page is reconciled against its publisher; scripts/check-freshness.py ages it -->
+<!-- 2026-12-16: the Enrollment tab only was reconciled, against DESE t8td-gens (SY2027),
+     rdxw-mfv3 (SY2026) and the BESE item 4 slides. Everything else is as of the note below. -->
 <!-- meta.currency, checked 2026-11-22. Says what was ACTUALLY reconciled.
 
      Every headline figure on this page was re-derived from DESE’s own API today, not
@@ -24,7 +26,9 @@
        4-year graduation, Class of 2025: 89.3% (cohort 76,414), English Learners 71.1%
          (10,182), Students with Disabilities 78.7% (15,308), +0.9pt on the Class of
          2024 (88.4%). n2xa-p822; 2025 is the newest school year in the dataset.
-       Per-pupil FY2024 $23,165.11, the newest year DESE has published.
+       Per-pupil FY2024 $23,165.11, the newest year DESE publishes a statewide TOTAL for.
+         Its district file 8szy-v4ed runs to FY2025; summed, that is $24,352 on the total
+         basis, which is our arithmetic and not a DESE figure. Re-checked 2026-12-17.
 
      CORRECTED: rest-of-state MATH read 47.1%. From student counts it is 136,698 of
      289,600 = 47.20%. The same method reproduces the ELA figure to the decimal, so
@@ -113,6 +117,7 @@ nav button.active{color:var(--navy);border-bottom-color:var(--gold)}
    --------------------------------------------------------------------------- */
 .card.full{grid-column:1/-1}
 .chart-wrap.short{height:240px}
+.source{font-size:.72rem;line-height:1.5;color:var(--muted);margin-top:8px}
 .insight{margin-top:12px;padding:12px 14px;background:var(--surface2);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;font-size:.76rem;line-height:1.6;color:var(--text)}
 .insight strong{color:var(--navy)}
 /* Not used on this page yet, but carried so the vocabulary matches its two
@@ -179,7 +184,7 @@ tr:hover{background:rgba(15,41,66,.02)}
       "name": "Massachusetts"
     }
   ],
-  "dateModified": "2026-12-12"
+  "dateModified": "2026-12-14"
 }
 </script>
 </head>
@@ -194,7 +199,7 @@ tr:hover{background:rgba(15,41,66,.02)}
 <!-- DESE State Total, FY2024: in-district $22,413.93, total $23,165.11. This read
      $21,886 with no year or basis named, which matched neither. -->
 <div class="stat-box"><div class="num"><span data-field="ppx-total">$23,165</span></div><div class="lbl">Per Pupil<br>Total, <span data-field="ppx-fy">FY2024</span></div></div>
-<div class="stat-box"><div class="num">-8.7%</div><div class="lbl">Traditional<br>Public School</div></div>
+<div class="stat-box"><div class="num">-2.2%</div><div class="lbl">Public Enrollment<br>2026-27, One Year</div></div>
 </div>
 </div>
 
@@ -245,24 +250,38 @@ tr:hover{background:rgba(15,41,66,.02)}
 </div>
 </div>
 
-<!-- ═══ ENROLLMENT ═══ -->
+<!-- ═══ ENROLLMENT ═══
+     Rebuilt 2026-12-16 on DESE's 2026-27 release. Two different bases live here and
+     must not be mixed:
+       t8td-gens  public schools only, Oct 1 count, through SY2027 (cards, trend, populations)
+       rdxw-mfv3  ALL children in school as towns report them, through SY2026 (sector chart)
+     The sector chart used to plot 56/18/11/-1/-3.5/-6.4, which contradicted the cards
+     above it and MASTER_DATA.md. It now carries the registered figures. -->
 <div class="tab" id="enrollment">
 <div class="kpi-grid">
-<div class="kpi red"><div class="val">-8.7%</div><div class="lbl">Traditional<br>Public Schools</div></div>
-<div class="kpi green"><div class="val">+66.9%</div><div class="lbl">Homeschooling<br>Increase</div></div>
-<div class="kpi green"><div class="val">+20.4%</div><div class="lbl">Vocational-Tech<br>Growth</div></div>
-<div class="kpi blue"><div class="val">+13.5%</div><div class="lbl">Charter School<br>Enrollment</div></div>
+<div class="kpi red"><div class="val">881,095</div><div class="lbl">Public School<br>Students, 2026-27</div></div>
+<div class="kpi red"><div class="val">-19,392</div><div class="lbl">Change in<br>One Year (-2.2%)</div></div>
+<div class="kpi orange"><div class="val">-12,039</div><div class="lbl">English Learners<br>Change in One Year</div></div>
+<div class="kpi orange"><div class="val">25,300</div><div class="lbl">New Students, Grades 1-12<br>(41,540 in 2024-25)</div></div>
 </div>
 <div class="grid grid-2">
 <div class="card full">
-<h3>K-12 Enrollment Change (SY2019–SY2026)</h3>
-<div class="chart-wrap short"><canvas id="enrollChart"></canvas></div>
-<div class="insight"><strong>Families voting with their feet:</strong> Traditional public schools lost 8.7% of their enrolment and private schools lost 11.0%, while homeschooling rose 66.9%. Parents are fleeing a failing system.</div>
+<h3>Public School Enrollment, 2016-17 to 2026-27</h3>
+<div class="chart-wrap short"><canvas id="enrollTrend"></canvas></div>
+<div class="insight"><strong>The lowest count since 1994:</strong> Public schools lost 34,837 students in two years. Each year more seniors leave than kindergartners start: 70,385 twelfth graders in 2025-26, then 59,055 kindergartners in 2026-27. New arrivals used to fill that gap. New students entering grades 1-12 fell from 41,540 to 25,300 in two years.</div>
+<div class="source">DESE Enrollment by Grade and Selected Populations (October 1 count, updated December 15, 2026); new-student counts from DESE's presentation to the Board of Elementary and Secondary Education, December 15, 2026. The vertical axis starts at 860,000.</div>
 </div>
 <div class="card full">
-<h3>Who Massachusetts Serves — Selected Populations, 2025-26</h3>
+<h3>Change by Type of School, 2018-19 to 2025-26</h3>
+<div class="chart-wrap short"><canvas id="enrollChart"></canvas></div>
+<div class="insight"><strong>Most of the missing students did not switch schools:</strong> Local public schools lost 63,293 students. Homeschooling gained 5,097, charters 5,683 and regional vocational schools 5,555, while private schools lost 7,980. Counting every type of school, 70,202 fewer Massachusetts children were enrolled.</div>
+<div class="source">DESE School Attending Children, as reported by cities and towns. 2025-26 is the latest year published for this series.</div>
+</div>
+<div class="card full">
+<h3>Who Massachusetts Serves &mdash; Selected Populations, 2026-27</h3>
 <div class="chart-wrap short"><canvas id="enrollPop"></canvas></div>
-<div class="insight"><strong>More than half the state is high-needs:</strong> 55.4% of Massachusetts students are classified high needs, 41.1% low income, 21.1% students with disabilities and 13.4% English learners. Any statewide average is an average of that population, not of the districts people picture.</div>
+<div class="insight"><strong>More than half the state is high-needs:</strong> 54.3% of Massachusetts students are classified high needs, 39.4% low income, 21.7% students with disabilities and 12.3% English learners. English learners fell from 120,784 to 108,745 in a year. Some of that is students who became proficient and left the category.</div>
+<div class="source">DESE Enrollment by Grade and Selected Populations, 2026-27. A student can be in more than one group.</div>
 </div>
 </div>
 </div>
@@ -423,7 +442,7 @@ tr:hover{background:rgba(15,41,66,.02)}
 <div class="card">
 <h3>Per-Pupil Spending, FY2022&ndash;FY2024</h3>
 <div class="chart-wrap"><canvas id="spendTrend"></canvas></div>
-<div class="source">DESE Per-Pupil Expenditure, in-district basis. FY2024 is the latest year DESE has published.</div>
+<div class="source">DESE Per-Pupil Expenditure, <strong>in-district basis</strong>. FY2024 is the latest year DESE publishes a statewide total for. Its district-level file runs through FY2025: those 319 districts sum to $24,352 per pupil on the <strong>total</strong> basis (our calculation from DESE district data, not a DESE total). Total and in-district are different measures, so that figure is not comparable with this chart &mdash; on the total basis FY2024 was $23,165.</div>
 </div>
 <div class="card">
 <h3>MCAS Proficiency, <span data-field="mcas-first-year">2022</span>&ndash;<span data-field="mcas-year">2026</span></h3>
@@ -611,15 +630,21 @@ backgroundColor:[C.r,C.r,C.r,C.r,C.b,C.o,C.o]}]
 }
 
 function initEnrollment(){
+new Chart(document.getElementById('enrollTrend'),{type:'line',data:{
+labels:['2016-17','2017-18','2018-19','2019-20','2020-21','2021-22','2022-23','2023-24','2024-25','2025-26','2026-27'],
+datasets:[{label:'Public school students',data:[953748,954034,951631,948828,911465,911529,913735,914959,915932,900487,881095],borderColor:C.r,borderWidth:3,tension:0,pointRadius:4,pointBackgroundColor:C.r}]
+},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+scales:{y:{min:860000,max:960000,ticks:{stepSize:20000,callback:v=>(v/1000)+'K'},grid:{color:GC}},x:{grid:{display:false}}}}});
+
 new Chart(document.getElementById('enrollChart'),{type:'bar',data:{
-labels:['Homeschooling','Vocational-Tech','Charter Schools','Private Schools','Overall K-12','Traditional Public'],
-datasets:[{data:[56,18,11,-1,-3.5,-6.4],backgroundColor:[C.g,C.g,C.g,C.y,C.o,C.r]}]
+labels:['Homeschooling','Regional vocational','Charter schools','All children in school','Local public schools','Private schools'],
+datasets:[{data:[66.9,20.4,13.5,-7.0,-8.7,-11.0],backgroundColor:[C.g,C.g,C.g,C.o,C.r,C.r]}]
 },options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
 scales:{x:{grid:{color:GC},ticks:{callback:v=>v+'%'}},y:{grid:{display:false}}}}});
 
 new Chart(document.getElementById('enrollPop'),{type:'bar',data:{
 labels:['High needs','Low income','Students with disabilities','English learners'],
-datasets:[{data:[55.4,41.1,21.1,13.4],backgroundColor:[C.r,C.o,C.y,C.b]}]
+datasets:[{data:[54.3,39.4,21.7,12.3],backgroundColor:[C.r,C.o,C.y,C.b]}]
 },options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
 scales:{x:{max:60,grid:{color:GC},ticks:{callback:v=>v+'%'}},y:{grid:{display:false}}}}});
 }
