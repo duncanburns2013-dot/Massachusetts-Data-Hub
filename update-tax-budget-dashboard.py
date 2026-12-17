@@ -90,6 +90,19 @@ def fail(msg):
     failures.append(msg)
 
 
+def published_chart_period(html):
+    """The month chartElectricity already publishes, as 'YYYY-MM', or None.
+
+    Read from the chart's own title, which this script moves with the data, so
+    it cannot drift from the bars beneath it.
+    """
+    m = re.search(r"EIA Residential Electricity Rates [^(]*\(¢/kWh, ([A-Z][a-z]{2}) (\d{4})\)",
+                  html)
+    if not m or m.group(1) not in MONTHS:
+        return None
+    return "%s-%02d" % (m.group(2), MONTHS.index(m.group(1)))
+
+
 # ── Fetchers ────────────────────────────────────────────────────────────────
 
 def eia_fetch(state):
@@ -580,8 +593,32 @@ def main():
                 fail(f"chartElectricity: labels {labels} != expected {expected} -- NOT updated")
             elif len(rates) != len(CHART_STATES):
                 missing = [s for _n, s in CHART_STATES if s not in rates]
-                fail(f"chartElectricity: no EIA data for {missing} -- array left at its "
-                     "published vintage rather than mixing months")
+                # An upstream timeout is only a FAILURE if it cost a release.
+                #
+                # The states that did answer carry EIA's newest period, because
+                # every request asks for length=1 sorted by period descending.
+                # If that is the month the chart already publishes, then the
+                # page already shows it for all nine bars and the timeout cost
+                # nothing -- there was no newer figure to miss.
+                #
+                # On 2026-12-16 EIA's API spiked (an identical request measured
+                # 1.0s, 22.0s and 0.5s against this script's 25s timeout), RI
+                # and NH timed out, and this exited 1. EIA's newest RI figure
+                # was 2026-09 / 29.93 -- exactly what the page already said. The
+                # run emailed a failure for not fetching data it already had.
+                # A watchdog that cries wolf stops being read, and genuine
+                # staleness is caught separately by scripts/check-freshness.py,
+                # which ages the figure regardless of what this run did.
+                shown = published_chart_period(html)
+                if period and shown and shown == period:
+                    print(f"  note: EIA timed out for {missing}, but {period} is "
+                          "already published on every bar -- no release missed, "
+                          "not a failure")
+                else:
+                    fail(f"chartElectricity: no EIA data for {missing} -- array left at its "
+                         "published vintage rather than mixing months"
+                         + (f" (EIA has {period}, chart shows {shown})"
+                            if period else ""))
             else:
                 vals = ",".join(f"{rates[s]:.2f}" for _n, s in CHART_STATES)
                 html, _ = sub_once(
