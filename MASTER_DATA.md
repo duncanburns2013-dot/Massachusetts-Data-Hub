@@ -68,16 +68,22 @@ FIRST, then update the relevant dashboard.
 
 | Year | NIM (persons) | Source | How it is held up |
 |------|--------------|--------|----------|
-| 2020 | 19,892 | Census Vintage 2025 | ⏳ re-read by 2026-12-31 — Census Vintage 2026, due December |
-| 2021 | 376,026 | Census Vintage 2025 | ⏳ re-read by 2026-12-31 — Census Vintage 2026, due December |
-| 2022 | 1,672,112 | Census Vintage 2025 | ⏳ re-read by 2026-12-31 — Census Vintage 2026, due December |
-| 2023 | 2,264,137 | Census Vintage 2025 | ⏳ re-read by 2026-12-31 — Census Vintage 2026, due December |
-| 2024 | 2,734,468 | Census Vintage 2025 | ⏳ re-read by 2026-12-31 — Census Vintage 2026, due December |
-| 2025 | 1,262,202 | Census Vintage 2025 | ⏳ re-read by 2026-12-31 — Census Vintage 2026, due December |
+| 2020 | 19,889 | Census Vintage 2026 | ⏳ re-read by 2027-12-31 — Census Vintage 2027, due December |
+| 2021 | 376,010 | Census Vintage 2026 | ⏳ re-read by 2027-12-31 — Census Vintage 2027, due December |
+| 2022 | 1,672,104 | Census Vintage 2026 | ⏳ re-read by 2027-12-31 — Census Vintage 2027, due December |
+| 2023 | 2,264,060 | Census Vintage 2026 | ⏳ re-read by 2027-12-31 — Census Vintage 2027, due December |
+| 2024 | 2,734,459 | Census Vintage 2026 | ⏳ re-read by 2027-12-31 — Census Vintage 2027, due December |
+| 2025 | 1,256,385 | Census Vintage 2026 | ⏳ re-read by 2027-12-31 — Census Vintage 2027, due December |
+| **2026** | **-28,344** | Census Vintage 2026 | ⏳ re-read by 2027-12-31 — Census Vintage 2027, due December |
 
-Read from `NST-EST2025-ALLDATA.csv`, United States row, `INTERNATIONALMIG2020`
-through `INTERNATIONALMIG2025`, retrieved 2026-10-04 — the same file and URL
+Read from `NST-EST2026-ALLDATA.csv`, United States row, `INTERNATIONALMIG2020`
+through `INTERNATIONALMIG2026`, retrieved 2026-12-17 — the same file and URL
 template `update-domestic-migration.py` already uses.
+
+**2026 is the first NEGATIVE net international migration in the series: -28,344.**
+Vintage 2026 left 2020-2024 almost untouched (the largest move is -77 on 2023) and
+cut 2025 by 5,817, so the reversal is a real turn and not a restatement artefact.
+US population still grew, by 507,881, but on natural increase alone (+536,225).
 
 **Every row of this table used to disagree with the vintage it named.** It read
 818,000 / 1,041,000 / 2,020,000 / 2,358,000 / 2,384,000 / 321,000 for 2020–25,
@@ -218,15 +224,15 @@ The 18,758 is outflow 100,573 against inflow 81,815 (returns, 2023-24; data/irs-
 
 | Metric | Figure | Source | How it is held up |
 |--------|--------|--------|----------|
-| Net domestic out-migration, 2020-2025 | 182,145 people | US Census Bureau, Population Estimates (NST-EST2025 components of change) | 🔄 the FEED is written by `update-domestic-migration.py`; this row is hand-copied from it and compared with `data/domestic-migration-latest.json` by `scripts/check-consistency.py` every run, so it cannot drift. Neither that script nor update-census-data.py writes this file — the glyph meant "guarded", not "written", and said so to nobody until 2026-11-22. |
-| Net international migration, 2020-2025 | +286,765 people (2024-25: +40,240; 2023-24: +77,957) | US Census Bureau, Population Estimates (NST-EST2025 components of change) | 🔄 the FEED is written by `update-domestic-migration.py`; this row is hand-copied from it and compared with `data/domestic-migration-latest.json` by `scripts/check-consistency.py` every run, so it cannot drift. Neither that script nor update-census-data.py writes this file — the glyph meant "guarded", not "written", and said so to nobody until 2026-11-22. |
-| Net migration, domestic plus international, 2020-2025 | +104,620 people | US Census Bureau, Population Estimates (NST-EST2025 components of change) | 🔄 the FEED is written by `update-domestic-migration.py`; this row is hand-copied from it and compared with `data/domestic-migration-latest.json` by `scripts/check-consistency.py` every run, so it cannot drift. Neither that script nor update-census-data.py writes this file — the glyph meant "guarded", not "written", and said so to nobody until 2026-11-22. |
-| Natural change (births less deaths), 2020-2025 | +26,617 people | US Census Bureau, Population Estimates (NST-EST2025 components of change) | 🔄 the FEED is written by `update-domestic-migration.py`; this row is hand-copied from it and compared with `data/domestic-migration-latest.json` by `scripts/check-consistency.py` every run, so it cannot drift. Neither that script nor update-census-data.py writes this file — the glyph meant "guarded", not "written", and said so to nobody until 2026-11-22. |
-| Population change, 2020-2025 | +120,972 people (2024-25: +15,524; July 2025 population 7,154,084) | US Census Bureau, Population Estimates (NST-EST2025 components of change) | 🔄 the FEED is written by `update-domestic-migration.py`; this row is hand-copied from it and compared with `data/domestic-migration-latest.json` by `scripts/check-consistency.py` every run, so it cannot drift. Neither that script nor update-census-data.py writes this file — the glyph meant "guarded", not "written", and said so to nobody until 2026-11-22. |
+| Net domestic out-migration, 2020-2026 | 229,442 people | US Census Bureau, Population Estimates (NST-EST2026 components of change, released 2026-12-17) | 🔄 the FEED is written by `update-domestic-migration.py`; this row is hand-copied from it and compared with `data/domestic-migration-latest.json` by `scripts/check-consistency.py` every run, so it cannot drift. Neither that script nor update-census-data.py writes this file — the glyph meant "guarded", not "written", and said so to nobody until 2026-11-22. |
+| Net international migration, 2020-2026 | +313,715 people (2025-26: +18,281; 2024-25: +40,888) | US Census Bureau, Population Estimates (NST-EST2026 components of change, released 2026-12-17) | 🔄 the FEED is written by `update-domestic-migration.py`; this row is hand-copied from it and compared with `data/domestic-migration-latest.json` by `scripts/check-consistency.py` every run, so it cannot drift. Neither that script nor update-census-data.py writes this file — the glyph meant "guarded", not "written", and said so to nobody until 2026-11-22. |
+| Net migration, domestic plus international, 2020-2026 | +84,273 people | US Census Bureau, Population Estimates (NST-EST2026 components of change, released 2026-12-17) | 🔄 the FEED is written by `update-domestic-migration.py`; this row is hand-copied from it and compared with `data/domestic-migration-latest.json` by `scripts/check-consistency.py` every run, so it cannot drift. Neither that script nor update-census-data.py writes this file — the glyph meant "guarded", not "written", and said so to nobody until 2026-11-22. |
+| Natural change (births less deaths), 2020-2026 | +33,949 people | US Census Bureau, Population Estimates (NST-EST2026 components of change, released 2026-12-17) | 🔄 the FEED is written by `update-domestic-migration.py`; this row is hand-copied from it and compared with `data/domestic-migration-latest.json` by `scripts/check-consistency.py` every run, so it cannot drift. Neither that script nor update-census-data.py writes this file — the glyph meant "guarded", not "written", and said so to nobody until 2026-11-22. |
+| Population change, 2020-2026 | **-8,556 in 2025-26** — the first annual fall in the series; +107,378 cumulative (July 2026 population 7,140,516, against 7,149,072 a year earlier) | US Census Bureau, Population Estimates (NST-EST2026 components of change, released 2026-12-17) | 🔄 the FEED is written by `update-domestic-migration.py`; this row is hand-copied from it and compared with `data/domestic-migration-latest.json` by `scripts/check-consistency.py` every run, so it cannot drift. Neither that script nor update-census-data.py writes this file — the glyph meant "guarded", not "written", and said so to nobody until 2026-11-22. |
 | Net AGI loss, latest year (2023-24) | $3.64B | IRS SOI | 🔄 the FEED is written by `update-irs-soi-migration.py`; this row is hand-copied from it and compared with `data/irs-soi-migration-latest.json` by `scripts/check-consistency.py` every run. That script names MASTER_DATA.md only in a notice telling a human to update it, so it has never written this file. |
 | Average AGI per return, leaving vs arriving (2023-24) | $113,057 leaving (11,370,483K / 100,573) vs $94,458 arriving (7,728,054K / 81,815) — a 20% premium, down from 29% in 2022-23 | IRS SOI State-to-State Migration Data, data/irs-soi-migration-latest.json | 🔄 the FEED is written by `update-irs-soi-migration.py`; this row is hand-copied from it and compared with `data/irs-soi-migration-latest.json` by `scripts/check-consistency.py` every run. That script names MASTER_DATA.md only in a notice telling a human to update it, so it has never written this file. |
-| 2024 US growth from immigration | 84% | Census | ⏳ re-read by 2026-12-31 — Census Vintage 2026, due December |
-| MA NIM "nosedive" (2025 proj) | Historic decline | Census Vintage 2025 | ⏳ re-read by 2026-12-31 — Census Vintage 2026, due December |
+| 2024 US growth from immigration | 84% | Census Vintage 2026, `NST-EST2026-ALLDATA.csv`, US row: NIM 2,734,459 of 3,249,351 total growth, read 2026-12-17. CONFIRMED unchanged by the new vintage | ⏳ re-read by 2027-12-31 — Census Vintage 2027. The comparable 2026 share is **-6%**: NIM turned negative while population still grew on natural increase |
+| MA net international migration, 2024 to 2026 | **75,866 → 40,888 → 18,281** — a 76% fall in two years. This row was "Historic decline (2025 proj)" against Vintage 2025; Vintage 2026 measures it rather than projecting it | Census Vintage 2026, `NST-EST2026-ALLDATA.csv`, Massachusetts row, read 2026-12-17 | ⏳ re-read by 2027-12-31 — Census Vintage 2027, due December |
 
 ---
 
