@@ -342,7 +342,7 @@ def vintage(data):
 def gate_pool_split(data):
     """Where a verified combined total exists, the modelled sub-pools must sum to it.
 
-    NH DAS publishes Business Taxes as one line ($1,102.6M for FY2025); the model needs
+    NH DAS publishes Business Taxes as one line ($1,095.6M for FY2025); the model needs
     it split into BPT (profits, capital incidence) and BET (compensation base, labour
     incidence). The split is an assumption, but it must not silently drift away from the
     audited total it is dividing.

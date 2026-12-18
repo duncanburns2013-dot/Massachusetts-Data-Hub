@@ -565,6 +565,220 @@
     "method.html"
    ],
    "allow_note": "Only the retired list, its checker, and method.html may name these. method.html is generated from MASTER_DATA.md, which wraps the correction history in <!--retired-quote--> markers; build_method.py HTML-escapes those markers, so the generated copy cannot be matched by them. Same reason the HomeBASE entries allow it. MASTER_DATA.md itself is NOT allowed -- the markers work there, and that is where the history is written."
+  },
+  {
+   "id": "haverhill-income-needed-2026-12",
+   "subject": "Annual income needed to buy a Haverhill condo or single-family home at the register's stated assumptions",
+   "wrong": [
+    "~$124K",
+    "$124K",
+    "$124,000",
+    "~$86K",
+    "$86K",
+    "$86,000"
+   ],
+   "right": "~$87K condo ($86,662) and ~$130K single-family ($130,025): MLS PIN medians $399,900 and $600,000 read 2026-12-17, 6.5%, 20% down, 28% DTI, 30-year fixed, principal and interest only",
+   "context": "(?i)income needed|haverhill",
+   "context_window": 900,
+   "why": "The register carried ~$124K for single-family, which no median near $600,000 reproduces at the stated assumptions (they give $130,025), and ~$86K for the condo against a computed $86,662.",
+   "retired_on": "2026-12-17",
+   "allow": [
+    "data/retired-figures.json",
+    "scripts/check-retired-figures.py",
+    "method.html"
+   ]
+  },
+  {
+   "id": "trepp-cmbs-june-2026",
+   "subject": "Trepp CMBS delinquency rates, office and all-property, when June 2026 was still presented as current",
+   "wrong": [
+    "11.57%",
+    "7.35%"
+   ],
+   "right": "11.87% office and 7.73% all-property, Trepp November 2026 report, published 2026-12-01, read 2026-12-17",
+   "context": "(?i)cmbs|trepp|delinquen",
+   "context_window": 900,
+   "why": "Five months stale. June 2026 readings were still standing as the current rate after Trepp had published July through November; the rate has moved 38 basis points overall and 30 on office.",
+   "retired_on": "2026-12-17",
+   "allow": [
+    "data/retired-figures.json",
+    "scripts/check-retired-figures.py",
+    "method.html"
+   ]
+  },
+  {
+   "id": "ma-ces-2025-sector-changes",
+   "subject": "2025 sector job changes from BLS CES (health care, professional and business services, manufacturing)",
+   "wrong": [
+    "+713,000",
+    "713K",
+    "-97,000",
+    "−97,000",
+    "-68,000",
+    "−68,000"
+   ],
+   "right": "+686,000 health care and social assistance, -160,000 professional and business services, -113,000 manufacturing, December 2024 to December 2025, BLS CES CES6562000001 / CES6000000001 / CES3000000001, seasonally adjusted, read via the BLS API 2026-12-17",
+   "context": "(?i)health ?care|professional|business services|manufacturing|CES",
+   "context_window": 900,
+   "why": "No window of the current BLS series reproduces any of the three figures; the healthcare one is nearest to November-to-November (+714,000) on a different vintage. Each now states its series and window.",
+   "retired_on": "2026-12-17",
+   "allow": [
+    "data/retired-figures.json",
+    "scripts/check-retired-figures.py",
+    "method.html"
+   ]
+  },
+  {
+   "id": "federal-jobs-since-peak-277k",
+   "subject": "Federal government jobs lost since peak, BLS CES",
+   "wrong": [
+    "-277,000",
+    "−277,000",
+    "-9.2%",
+    "−9.2%"
+   ],
+   "right": "-343,000 (-11.4%): 3,013k in October 2024 to 2,670k in November 2026, BLS CES CES9091000001, seasonally adjusted, read 2026-12-17",
+   "context": "(?i)federal (government )?(jobs|employment|workforce)|since peak",
+   "context_window": 900,
+   "why": "-277,000 was January 2025 (3,010k) to November 2025. The series kept falling and the figure was never rolled forward.",
+   "retired_on": "2026-12-17",
+   "allow": [
+    "data/retired-figures.json",
+    "scripts/check-retired-figures.py",
+    "method.html"
+   ]
+  },
+  {
+   "id": "ma-jolts-peak-5-5",
+   "subject": "Massachusetts job openings rate peak",
+   "wrong": [
+    "~5.5%"
+   ],
+   "right": "7.2% 2022 annual average, 8.5% in May 2022, BLS JOLTS JTS000000250000000JOR, read via the BLS API 2026-12-17",
+   "context": "(?i)job openings|JOLTS",
+   "context_window": 900,
+   "why": "~5.5% could not be reproduced from any year or month of the state series, whose 2019-2025 annual averages are 4.3, 4.0, 6.4, 7.2, 6.3, 5.0 and 4.2.",
+   "retired_on": "2026-12-17",
+   "allow": [
+    "data/retired-figures.json",
+    "scripts/check-retired-figures.py",
+    "method.html"
+   ]
+  },
+  {
+   "id": "challenger-lowest-since-2009",
+   "subject": "Challenger private-sector hiring plans comparison",
+   "wrong": [
+    "Lowest since 2009",
+    "lowest since 2009"
+   ],
+   "right": "678,188 announced through November 2026, up 36% from 497,151, Challenger, Gray & Christmas November 2026 report, 2026-12-03",
+   "context": "(?i)hiring plans|challenger",
+   "context_window": 900,
+   "why": "A 2025 comparison carried into 2026. The November 2026 report says hiring plans are up 36% and makes no lowest-since claim.",
+   "retired_on": "2026-12-17",
+   "allow": [
+    "data/retired-figures.json",
+    "scripts/check-retired-figures.py",
+    "method.html"
+   ]
+  },
+  {
+   "id": "ma-capital-gains-fy26-preliminary",
+   "subject": "MA capital gains tax FY2026, DOR's July preliminary",
+   "wrong": [
+    "$3.216B",
+    "3,216,362,109",
+    "3216362109",
+    "$889M",
+    "+$889M"
+   ],
+   "right": "$3.136B ($3,135,966,138.95), DOR's final certification under G.L. c.29 section 5G, letter of 2026-11-30, read 2026-12-17",
+   "context": "(?i)capital gains",
+   "context_window": 900,
+   "why": "The July certification was preliminary and DOR's own letter said so. The final November letter is $80.4M lower, and states no benchmark, so the +$889M gap against $2.327B is not DOR's figure.",
+   "retired_on": "2026-12-17",
+   "allow": [
+    "data/retired-figures.json",
+    "scripts/check-retired-figures.py",
+    "method.html"
+   ]
+  },
+  {
+   "id": "nh-fy2025-preliminary-accrual",
+   "subject": "NH FY2025 business taxes, Interest & Dividends and General + Education revenue, preliminary accrual",
+   "wrong": [
+    "$1,102.6M",
+    "1,102.6",
+    "1102.6",
+    "1,102,600,000",
+    "1102600000",
+    "$670.5M",
+    "$432.1M",
+    "$90.8M",
+    "90,800,000",
+    "$3,122.7M",
+    "3,122.7",
+    "819,231,800",
+    "819231800",
+    "283,368,200",
+    "283368200",
+    "$819.2M",
+    "$283.4M",
+    "down 50.7%",
+    "−9.5%",
+    "−12.4%",
+    "12.4% below"
+   ],
+   "right": "$1,095.6M business taxes, $72.7M Interest & Dividends and $3,101.1M General + Education receipts, FY2025 final (ACFR amounts) as printed in the comparator column of NH DAS's June FY2026 Preliminary Accrual report, read 2026-12-17; model pools $814.0M BPT and $281.6M BET",
+   "context": "(?i)NH |New Hampshire|BPT|BET|business (profits|enterprise)|business tax|Interest (&|and|&amp;) Dividends|DAS",
+   "context_window": 900,
+   "why": "Published as 'audited' on the burden dashboard, but they were NH DAS's June FY2025 preliminary accrual. The audited amounts printed a year later are $1,095.6M, $72.7M and $3,101.1M.",
+   "retired_on": "2026-12-17",
+   "allow": [
+    "data/retired-figures.json",
+    "scripts/check-retired-figures.py",
+    "method.html"
+   ]
+  },
+  {
+   "id": "fbi-crime-2025-first-read",
+   "subject": "FBI CDE 2025 rate series for Boston, Massachusetts and the US as first read on 2026-11-23",
+   "wrong": [
+    "3.6,22.8",
+    "27.3,33.4,239.1",
+    "4.4,37.4,49.9",
+    "384.8,381,399.3",
+    "360.6,398.1,385.5"
+   ],
+   "right": "Boston 3.7 / 23.1 / 113.5 / 443.8, Massachusetts 1.4 / 27.4 / 33.4 / 239.0, national 4.3 / 37.5 / 49.9 / 238.2, FBI Crime Data Explorer summarized API read 2026-12-17",
+   "context": "(?i)boston|homicide|robbery|assault|violent",
+   "context_window": 900,
+   "why": "CDE revises as agencies file late reports; the same endpoint now returns values up to 0.2 per 100,000 different (Boston's 2025 homicide count went from 24 to 25) and the national series moved by up to 1.4 per 100,000 for 2021.",
+   "retired_on": "2026-12-17",
+   "allow": [
+    "data/retired-figures.json",
+    "scripts/check-retired-figures.py",
+    "method.html"
+   ],
+   "allow_note": "data/towns/*.json are written by update-town-profiles.py and still carry the 2026-11-23 read until its next scheduled run, so single numbers that also occur there (443.3 is a substring of 1443.3 in another town's series) are not watched; only the all-things-boston chart arrays are."
+  },
+  {
+   "id": "snap-residents-share-fy2024",
+   "subject": "Share of Massachusetts residents receiving SNAP",
+   "wrong": [
+    "15.6%"
+   ],
+   "right": "15.2%: USDA-FNS FY2025 average persons 1,087,752 over the 2025 population 7,154,084 (Census ACS 1-year 2025, B01003), read 2026-12-17",
+   "context": "(?i)\\bSNAP\\b",
+   "context_window": 300,
+   "why": "FY2024 persons over the 2024 population, left standing after the ACS 1-year 2025 and USDA's FY2025 figures were both published.",
+   "retired_on": "2026-12-17",
+   "allow": [
+    "data/retired-figures.json",
+    "scripts/check-retired-figures.py",
+    "method.html"
+   ]
   }
  ]
 }

@@ -300,14 +300,14 @@
         "note": "FY2026 corporate and business tax collections, $4.170B, PRELIMINARY as published by DOR on Aug 13, 2026: $498M or 10.7% less than FY2025, which DOR attributes mostly to lower estimated payments and higher refunds. DOR's corporate/business category is the corporate, financial institutions, insurance and public utility excises, the same scope as the FY2025 figure below. Replace with the final figure when the DOR FY2026 annual report lands. FY2025 HISTORY: $4.662B. COMPOSITION, per the DOR FY2025 Annual Report collections-by-type table: Corporations $4,036,624K + Insurance $613,268K + Financial Institutions $19,949K = $4.670B, reconciling to this figure. That matters for any Layer 3 expansion: insurance and financial institution excises are ALREADY IN HERE. Adding them as separate pools would double-count about $633M, roughly 14% of the MA pool. See LAYER3-SCOPE.md.",
         "source": "MA DOR FY2026 revenue collections (preliminary), August 13, 2026",
         "url": "https://www.mass.gov/news/fiscal-year-2026-revenue-collections-totaled-45542-billion",
-        "verified": "2026-11-28"
+        "verified": "2026-12-17"
       },
       "enterpriseTaxPool": {
         "value": 0,
         "note": "MA has no payroll-base business tax analogous to the NH BET.",
         "source": "n/a",
         "url": "n/a",
-        "verified": "2026-08-08"
+        "verified": "2026-12-17"
       },
       "avgSingleFamilyBill": {
         "value": 8104,
@@ -515,32 +515,32 @@
         "verified": "2026-08-08"
       },
       "businessTaxesTotal": {
-        "value": 1102600000,
-        "note": "VERIFIED. Combined Business Profits Tax + Business Enterprise Tax, FY2025 preliminary accrual: General Fund $670.5M + Education Fund $432.1M = $1,102.6M. Down 9.5% from FY2024's $1,217.9M and 12.4% below the $1,259.0M plan. NH DAS reports BPT and BET together as 'Business Taxes' and does not split them in this report. Matches MA's FY2025 vintage.",
-        "source": "NH DAS Monthly Revenue Focus, June FY2025 Preliminary Accrual",
-        "url": "https://www.das.nh.gov/accounting/FY%2025/FY2025_Monthly_Revenue_June_Preliminary_Accrual.pdf",
-        "verified": "2026-08-08"
+        "value": 1095600000,
+        "note": "VERIFIED. Combined Business Profits Tax + Business Enterprise Tax, FY2025 final ($1,095.6M, the Annual Comprehensive Financial Report amount, read from the comparator column of NH DAS's June FY2026 Preliminary Accrual report on 2026-12-17; that report does not split it between the General and Education Funds). Down 10.0% from FY2024's $1,217.9M and 13.0% below the $1,259.0M plan (derived, with FY2024 and the plan as read in the FY2025 report). FY2026 preliminary accrual is $1,124.9M, +2.7%; the model stays on FY2025 to match Massachusetts' vintage. NH DAS reports BPT and BET together as 'Business Taxes' and does not split them in this report. Matches MA's FY2025 vintage.",
+        "source": "NH DAS Monthly Revenue Focus, June FY2026 Preliminary Accrual (FY2025 final comparator column)",
+        "url": "https://www.das.nh.gov/accounting/FY%2026/FY26_June_Revenue_Focus_Preliminary_Accrual.pdf",
+        "verified": "2026-12-17"
       },
       "corporateExcisePool": {
-        "value": 819231800,
-        "note": "Business Profits Tax portion = 74.3% of the audited $1,102.6M combined total. METHOD: NH DAS publishes BPT and BET only as one 'Business Taxes' line, so the audited TOTAL is primary and the DIVISION comes from NHFPI's five-year average (TY2019-2023), which puts BET at 25.7% of business tax revenue. Not a FY2025-specific split -- a sourced ratio applied to a primary total. The division matters because BPT is a profits tax (largely capital incidence) while BET's base is compensation (largely labour incidence).",
+        "value": 814030800,
+        "note": "Business Profits Tax portion = 74.3% of the audited $1,095.6M combined total. METHOD: NH DAS publishes BPT and BET only as one 'Business Taxes' line, so the audited TOTAL is primary and the DIVISION comes from NHFPI's five-year average (TY2019-2023), which puts BET at 25.7% of business tax revenue. Not a FY2025-specific split -- a sourced ratio applied to a primary total. The division matters because BPT is a profits tax (largely capital incidence) while BET's base is compensation (largely labour incidence).",
         "source": "NH DAS FY2025 total; BPT/BET ratio from NH Fiscal Policy Institute (five-year TY2019-2023 average)",
         "url": "https://nhfpi.org/resource/business-enterprise-tax-rate-decreases-have-lowered-revenue-with-limited-economic-benefit/",
         "verified": "2026-08-08"
       },
       "enterpriseTaxPool": {
-        "value": 283368200,
-        "note": "Business Enterprise Tax portion = 25.7% of the audited $1,102.6M total. Rate 0.55% under RSA 77-E (history: 0.75% pre-2016, 0.72% 2016-17, 0.675% 2018, 0.6% 2019-21, 0.55% since 2022). Base is compensation plus interest and dividends paid. CAVEAT the model does not capture: BET credits equal to roughly 74% of BET liability are applied against BPT liability, so a firm paying both effectively pays the greater of the two rather than the sum. That makes the two pools less independent than treating them as separate incidence buckets implies -- the labour-incidence share of NH business taxes is directionally right but the magnitude is soft. TY2023 BET revenue was $253M for scale.",
+        "value": 281569200,
+        "note": "Business Enterprise Tax portion = 25.7% of the audited $1,095.6M total. Rate 0.55% under RSA 77-E (history: 0.75% pre-2016, 0.72% 2016-17, 0.675% 2018, 0.6% 2019-21, 0.55% since 2022). Base is compensation plus interest and dividends paid. CAVEAT the model does not capture: BET credits equal to roughly 74% of BET liability are applied against BPT liability, so a firm paying both effectively pays the greater of the two rather than the sum. That makes the two pools less independent than treating them as separate incidence buckets implies -- the labour-incidence share of NH business taxes is directionally right but the magnitude is soft. TY2023 BET revenue was $253M for scale.",
         "source": "NH DAS FY2025 total; BET share and rate history from NH Fiscal Policy Institute",
         "url": "https://nhfpi.org/resource/business-enterprise-tax-rate-decreases-have-lowered-revenue-with-limited-economic-benefit/",
         "verified": "2026-08-08"
       },
       "interestDividendsRevenue": {
-        "value": 90800000,
-        "note": "CONTEXT, not used in the model. FY2025 Interest & Dividends tax revenue, down 50.7% from FY2024's $184.3M as the repeal phased in (5% -> 4% -> 3% -> 0%). This is the size of what New Hampshire actually gave up on 1 Jan 2025, in the state's own accrual figures -- useful for the dashboard's copy about which gap is new.",
-        "source": "NH DAS Monthly Revenue Focus, June FY2025 Preliminary Accrual",
-        "url": "https://www.das.nh.gov/accounting/FY%2025/FY2025_Monthly_Revenue_June_Preliminary_Accrual.pdf",
-        "verified": "2026-08-08"
+        "value": 72700000,
+        "note": "CONTEXT, not used in the model. FY2025 Interest & Dividends tax revenue (final), down 60.6% from FY2024's $184.3M (derived; FY2024 as read in the FY2025 report) as the repeal phased in (5% -> 4% -> 3% -> 0%). This is the size of what New Hampshire actually gave up on 1 Jan 2025, in the state's own accounts -- useful for the dashboard's copy about which gap is new.",
+        "source": "NH DAS Monthly Revenue Focus, June FY2026 Preliminary Accrual (FY2025 final comparator column)",
+        "url": "https://www.das.nh.gov/accounting/FY%2026/FY26_June_Revenue_Focus_Preliminary_Accrual.pdf",
+        "verified": "2026-12-17"
       },
       "avgSingleFamilyBill": {
         "value": null,

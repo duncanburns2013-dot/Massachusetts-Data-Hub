@@ -169,10 +169,10 @@ vintage step.
 | EOHLC all-in FY2026 (shelter $286.8M + exits incl. HomeBASE $153.7M) | $440.5M, incl. $83.0M from trust fund 7004-4778 not in CTHRU | A&F/EOHLC biweekly EA report, 8 Sep 2026 (SD.4220) | ⏳ re-read by 2027-01-31 — the next EOHLC all-in report |
 | FY2026 **projected** — budget documents, NOT a CTHRU actual | EA 7004-0101 $276,421,903 · HomeBASE $91,386,678. **Do not publish either as spending.** CTHRU actuals for FY2026 are EA $259.54M and HomeBASE $57.29M; see the rows above, which a script writes. The HomeBASE projection exceeds its $57,322,001 appropriation by $34,064,677, and that difference was once published as a transfer into the account. CTHRU's `transfer_in` for 7004-0108 in FY2026 is $2,575. | budget.digital.mass.gov FY27 line-item data | 🔒 the FY27 budget documents' FY2026 projected column. A published document for a year that has since closed. Kept, clearly labelled, because mistaking this projection for a CTHRU actual is exactly what produced the wrong HomeBASE figure. |
 | FY2027 GAA | EA 7004-0101 $259,900,648 · HomeBASE 7004-0108 $82,322,001 · 7004-0110 $5,000,000 | budget.digital.mass.gov FY27 line-item data | ⏳ re-read by 2027-07-31 — the FY2028 budget documents, when the FY2027 column becomes final |
-| EA caseload, 1 Oct 2026 | 1,536 families in shelter + 47 in clinical safety sites | Biweekly EA report to House and Senate Ways and Means, 5 Oct 2026 (SD.4288), malegislature.gov/Bills/194/SD4288.pdf | ⏳ re-read by 2026-12-31 — the newest biweekly EA report |
+| EA caseload, 12 Nov 2026 | 1,467 families in shelter + 44 in clinical safety sites | Biweekly EA report to House and Senate Ways and Means, memo dated 16 Nov 2026, data as of 12 Nov 2026 (SD.4381), malegislature.gov/Bills/194/SD4381.pdf | ⏳ re-read by 2027-01-15 — the newest biweekly EA report; reports reach the Legislature about three weeks after their data date. Re-read 2026-12-17: SD.4381 (placed on file 3 Dec 2026) is the newest found, but a later one could not be ruled out. It replaces 1,536 + 47 as of 1 Oct 2026 (SD.4288). |
 | EA caseload, 25 Jul 2024 | 7,367 families in shelters, hotels or motels (Appendix A total) + 340 in overflow | Biweekly EA report, 29 Jul 2024 (SD.3359), malegislature.gov/Bills/193/SD3359.pdf | 🔒 a dated snapshot from the biweekly EA report SD.3359. The report for that date will not be reissued. |
-| Caseload change, Jul 2024 to Oct 2026 | -79% (7,367 to 1,536, derived) | SD.3359, SD.4288 | ⏳ re-read by 2026-12-31 — derived from the two caseload rows |
-| Cost per family per week, current | $1,241 (average shelter provider rates, FY27 contracts) | EA report SD.4288 | ⏳ re-read by 2026-12-31 — the next biweekly EA report |
+| Caseload change, Jul 2024 to Nov 2026 | -80% (7,367 to 1,467, derived) | SD.3359, SD.4381 | ⏳ re-read by 2027-01-15 — derived from the two caseload rows. It was -79% (7,367 to 1,536) at 1 Oct 2026. |
+| Cost per family per week, current | $1,285 (average shelter provider rates, FY27 contracts, effective 1 Nov 2026) | EA report SD.4381 | ⏳ re-read by 2027-01-15 — the next biweekly EA report. It was <!--retired-quote-->$1,241<!--/retired-quote--> in SD.4288, before the 1 Nov 2026 rate change. |
 | Cost per family per week | $3,496 | State Auditor | ⏳ re-read by 2027-02-28 — the State Auditor's next shelter review |
 | $100K fee per shelter family | Proposed | Legislature | 🔒 a filed legislative proposal, not a measurement. |
 
@@ -292,12 +292,12 @@ Boston $1,286,321. Quote it with its as-of date or not at all.
 
 | Metric | Value | Source | How it is held up |
 |--------|-------|--------|----------|
-| Median household income | $88,326 | Census QuickFacts ACS 2020-2024 | ⏳ re-read by 2026-12-31 — Census ACS 5-year, next release |
+| Median household income | $88,326 | Census ACS 5-year 2020-2024, table B19013, Haverhill city | ⏳ re-read by 2027-01-31 — the ACS 2021-2025 5-year, which Census says it is working toward releasing in January 2027 (statement of 2026-12-04, census.gov/newsroom/press-releases/2026/statement-on-2021-2025-acs-5-year.html). Re-read 2026-12-17 through the Census API: Haverhill city (Essex County, cousub 29405) B19013_001E = $88,326 (±$4,293), still the newest vintage; the 2025 vintage endpoint returns 404. |
 | MA median household income | $103,960 | ACS 2024 (5-yr), `data/census-latest.json` | 🔄 Jul 2026 |
-| Condo median (Haverhill) | $399,900 | MLS | ⏳ re-read by 2026-12-31 — MLS PIN, quarterly pull |
-| SF median (Haverhill) | $600,000 | MLS | ⏳ re-read by 2026-12-31 — MLS PIN, quarterly pull |
-| Income needed for condo | ~$86K | Calc: 6.5%, 20% down, 28% DTI | ⏳ re-read by 2026-12-31 — derived from the condo median above and the stated rate assumptions; re-derive when either moves |
-| Income needed for SF | ~$124K | Calc: 6.5%, 20% down, 28% DTI | ⏳ re-read by 2026-12-31 — derived from the SF median above and the stated rate assumptions; re-derive when either moves |
+| Condo median (Haverhill) | $399,900 | MLS PIN closed sales, trailing 12 months to 2026-12-17 (Bridge Data Output) | ⏳ re-read by 2027-03-31 — MLS PIN quarterly pull. Re-read 2026-12-17: median $399,900 on 206 closed sales, unchanged. |
+| SF median (Haverhill) | $600,000 | MLS PIN closed sales, trailing 12 months to 2026-12-17 (Bridge Data Output) | ⏳ re-read by 2027-03-31 — MLS PIN quarterly pull. Re-read 2026-12-17: median $600,000 on 343 closed sales, unchanged. |
+| Income needed for condo | ~$87K | Calc: 6.5%, 20% down, 28% DTI, 30-year fixed, principal and interest only | ⏳ re-read by 2027-03-31 — derived from the condo median above and the stated rate assumptions; re-derive when either moves. Re-derived 2026-12-17: $399,900 less 20% down is $319,920, payment $2,022/month, which at 28% of gross is $86,662 a year. The register held <!--retired-quote-->~$86K<!--/retired-quote-->. The term and the principal-and-interest-only basis were never written down, so they are the reconstruction that reproduces the stated medians. |
+| Income needed for SF | ~$130K | Calc: 6.5%, 20% down, 28% DTI, 30-year fixed, principal and interest only | ⏳ re-read by 2027-03-31 — derived from the SF median above and the stated rate assumptions; re-derive when either moves. Re-derived 2026-12-17: $600,000 less 20% down is $480,000, payment $3,034/month, which at 28% of gross is $130,025 a year. The register held <!--retired-quote-->~$124K<!--/retired-quote-->, which no median near $600,000 reproduces under these assumptions. |
 
 ### New Hampshire — Market Data (PrimeMLS)
 
@@ -319,8 +319,8 @@ Values below are that file as of **2026-12-17**. (Feed is PrimeMLS, not Paragon.
 | Office vacancy (Colliers) | 23.7% | Colliers Q2 2026 | ⏳ re-read by 2027-01-31 — Colliers Q4 2026 |
 | Office vacancy (CBRE) | 18.7% | CBRE Q2 2026 | ⏳ re-read by 2027-01-31 — CBRE Q4 2026 |
 | National office vacancy | 20.1% | Cushman & Wakefield Q2 2026 | ⏳ re-read by 2027-01-31 — Cushman & Wakefield Q4 2026 |
-| CMBS office delinquency | 11.57% | Trepp, June 2026 | ⏳ re-read by 2026-12-31 — Trepp monthly delinquency report |
-| CMBS all-property delinquency | 7.35% | Trepp, June 2026 | ⏳ re-read by 2026-12-31 — Trepp monthly delinquency report |
+| CMBS office delinquency | 11.87% | Trepp, November 2026 (published 2026-12-01), trepp.com/trepptalk/cmbs-delinquency-rate-falls-14-basis-points-to-7.73-in-november-2026 | ⏳ re-read by 2027-01-31 — Trepp monthly delinquency report; the December report lands in early January. Re-read 2026-12-17: office fell 46 basis points to 11.87% in November. The register held <!--retired-quote-->11.57%<!--/retired-quote--> from June 2026. |
+| CMBS all-property delinquency | 7.73% | Trepp, November 2026 (published 2026-12-01), same page | ⏳ re-read by 2027-01-31 — Trepp monthly delinquency report. Re-read 2026-12-17: overall fell 14 basis points to 7.73% in November, after a September peak of 8.02%. The register held <!--retired-quote-->7.35%<!--/retired-quote--> from June 2026. |
 | Pre-COVID vacancy | ~7.5% | Multiple sources | ⏳ re-read by 2027-06-30 — a baseline drawn from several sources; re-read when any of them restates it |
 
 > **Vacancy definitions differ by brokerage — these are not competing estimates of one
@@ -365,36 +365,36 @@ Read 2026-11-22. Shown on tax-budget-dashboard.html (budget tab, `PUBLIC_MONEY`)
 | SSI recipients, MA | 162,498, of which 49,288 also get OASDI | SSA, SSI Recipients by State and County, Dec 2025, table 1 | 🔒 same |
 | Social Security + SSI, unduplicated | 1,522,242 | derived: 1,409,032 + 162,498 − 49,288 | ⏳ re-read by 2027-09-30, when SSA publishes Dec 2026 |
 | Public pension retired members, 104 PERAC systems | 245,580 | PERAC 2025 Annual Report (sum of 105 board profiles; Boston City and Teachers separate) | ⏳ re-read by 2027-09-30, the PERAC 2026 report. Counts retirees wherever they live |
-| Government jobs, MA (federal 42,000; state 137,600; local 297,300) | 476,900 | BLS CES SMS25000009000000001, Oct 2026, SA, preliminary | ⏳ re-read by 2026-12-31 — BLS publishes MA state employment monthly; the November reference month lands 2026-12-18 per `data/bls-release-schedule.json`. Preliminary until revised. Verified against the BLS API 2026-11-22: SMS25000009000000001 = 476.9k for Oct 2026, with federal 42.0k, state 137.6k, local 297.3k, so this row is at the newest published month. |
-| Private-sector jobs, MA | 3,238,100 | BLS CES SMS25000000500000001, Oct 2026, SA, preliminary | ⏳ re-read by 2026-12-31 — same CES release and schedule as the row above. Verified against the BLS API 2026-11-22: SMS25000000500000001 = 3,238.1k for Oct 2026, and 3,238.1 + 476.9 = 3,715.0k, reconciling to MA total nonfarm. |
-| MassHealth members | 1,866,686 (children 0–20: 673,654) | MassHealth Caseload Snapshot, 31 Jul 2026 (xlsx) | ⏳ re-read by 2026-12-31 — monthly snapshot. Verified 2026-11-22 against the publisher’s own index, mass.gov/lists/masshealth-enrollment-and-caseload-metrics: July 2026 is the newest of 218 files listed, so a four-month-old date here is the publisher’s lag, not ours. |
-| Medicare–Medicaid dual eligibles, MA | 377,930 (full 287,701; partial 90,229) | CMS Medicare Monthly Enrollment, Jul 2026 | ⏳ re-read by 2026-12-31 — CMS Medicare Monthly Enrollment. Verified 2026-11-22 on data.cms.gov: July 2026 is still the newest month published, so this is current despite the gap. |
-| Public money, total | 3,733,478 (53.6% of public + private) | derived; 48.6% without MassHealth children | ⏳ re-read by 2026-12-31 — derived; it moves with the four rows above and carries their earliest date. No independent source to re-read. |
+| Government jobs, MA (federal 42,000; state 137,600; local 297,300) | 476,900 | BLS CES SMS25000009000000001, Oct 2026, SA, preliminary | ⏳ re-read by 2026-12-24 — BLS publishes MA state employment monthly; the November reference month lands 2026-12-18 per `data/bls-release-schedule.json`. Preliminary until revised. Verified against the BLS API 2026-11-22: SMS25000009000000001 = 476.9k for Oct 2026, with federal 42.0k, state 137.6k, local 297.3k, so this row is at the newest published month. Re-read 2026-12-17 against the BLS API: October 2026 (preliminary) is still the newest published month and the values are unchanged; the November MA release is scheduled for 2026-12-18 (data/bls-release-schedule.json), so this row moves by one week, not a quarter. |
+| Private-sector jobs, MA | 3,238,100 | BLS CES SMS25000000500000001, Oct 2026, SA, preliminary | ⏳ re-read by 2026-12-24 — same CES release and schedule as the row above. Verified against the BLS API 2026-11-22: SMS25000000500000001 = 3,238.1k for Oct 2026, and 3,238.1 + 476.9 = 3,715.0k, reconciling to MA total nonfarm. Re-read 2026-12-17 against the BLS API: October 2026 (preliminary) is still the newest published month and the values are unchanged; the November MA release is scheduled for 2026-12-18 (data/bls-release-schedule.json), so this row moves by one week, not a quarter. |
+| MassHealth members | 1,875,624 (children (all): 677,416) | MassHealth Caseload Snapshot and Enrollment Summary, 31 Oct 2026 (xlsx), mass.gov/doc/masshealth-caseload-snapshot-and-enrollment-summary-october-2026/download | ⏳ re-read by 2027-01-31 — monthly snapshot; the publisher's own index (mass.gov/lists/masshealth-enrollment-and-caseload-metrics) listed October 2026 as the newest on 2026-12-17, after September, August and July. The register held 1,866,686 and 673,654 for 31 Jul 2026. The 673,654 was labelled children 0–20 but is the workbook's separate "Children (all)" grouping; the workbook's "Children 0-20" grouping is a different, smaller number, so the label here now names the grouping actually used. Totals read by a research agent from the workbook; July reproduced exactly by the same method. |
+| Medicare–Medicaid dual eligibles, MA | 380,985 (full 289,418; partial 91,567) | CMS Medicare Monthly Enrollment, Aug 2026 (data.cms.gov dataset d7fabe1e-d19b-4333-9eff-e80e0643f2fd, State level, MA) | ⏳ re-read by 2027-01-31 — CMS Medicare Monthly Enrollment. Re-read 2026-12-17 through the data API: August 2026 is the newest month for Massachusetts. The register held 377,930 (287,701 / 90,229) for July; the API now returns 380,983 (290,767 / 90,216) for July, so CMS revised July or the earlier pull differed. |
+| Public money, total | 3,739,361 (53.6% of public + private) | derived: 1,522,242 + 245,580 + 476,900 + 1,875,624 − 380,985; 48.6% without MassHealth children | ⏳ re-read by 2026-12-24 — derived; it moves with the rows above and carries the earliest date of its inputs. Re-derived 2026-12-17 from the October MassHealth and August CMS rows (it was 3,733,478); the two BLS jobs rows it also uses are due 2026-12-24, when the November state figures publish. |
 
-Not removable (no official overlap count): public retirees also on Social Security; SSI recipients on MassHealth (up to 113,210 SSI-only); MassHealth members who also hold a job. SNAP (878,922, DTA Aug 2026) left out because it mostly overlaps MassHealth.
+Not removable (no official overlap count): public retirees also on Social Security; SSI recipients on MassHealth (up to 113,210 SSI-only); MassHealth members who also hold a job. SNAP (873,457, DTA Sep 2026) left out because it mostly overlaps MassHealth.
 
 ### Massachusetts — JOLTS (historical, pre-discontinuation)
 
 | Metric | Value | Source | How it is held up |
 |--------|-------|--------|----------|
-| Job openings rate (peak) | ~5.5% | BLS JOLTS | ⏳ re-read by 2026-12-31 — BLS JOLTS via FRED |
-| Job openings rate (2025) | ~4.2% | BLS JOLTS | ⏳ re-read by 2026-12-31 — BLS JOLTS via FRED |
-| MA premium over national rate | Nearly gone | BLS JOLTS | ⏳ re-read by 2026-12-31 — BLS JOLTS state tables |
+| Job openings rate (peak) | 7.2% (2022 annual average; highest month 8.5%, May 2022) | BLS JOLTS Massachusetts job openings rate, series JTS000000250000000JOR, 2019-2025 read through the BLS API 2026-12-17 | 🔒 closed history. The state series ends at December 2025: the API returns no 2026 observations for Massachusetts as of 2026-12-17, so nothing further will land. The register's earlier <!--retired-quote-->"~5.5%"<!--/retired-quote--> peak could not be reproduced from any year or month of this series (2019-2025 annual averages: 4.3, 4.0, 6.4, 7.2, 6.3, 5.0, 4.2); only 2019 onward was read, so "peak" means within that window. |
+| Job openings rate (2025) | ~4.2% (4.22, average of the twelve 2025 monthly rates) | BLS JOLTS, JTS000000250000000JOR, read 2026-12-17 | 🔒 closed calendar year 2025 of a state series that has no 2026 observations. Unchanged on re-read. |
+| MA premium over national rate | Nearly gone: 4.22% MA against 4.27% national (2025 average of monthly rates, a 0.05-point gap) | BLS JOLTS, JTS000000250000000JOR and JTS000000000000000JOR, read 2026-12-17 | 🔒 closed calendar year 2025 compared on both series. Unchanged on re-read. |
 
 ### National — Labor Market (2025)
 
 | Metric | Value | Source | How it is held up |
 |--------|-------|--------|----------|
 | NFP downward revision (Apr 2024–Mar 2025) | -911,000 jobs | BLS benchmark | 🔒 the BLS annual benchmark revision for a closed period. Final. |
-| Healthcare jobs added (2025) | +713,000 | BLS CES | ⏳ re-read by 2026-12-31 — BLS CES via FRED |
-| Business/professional services lost | -97,000 | BLS CES | ⏳ re-read by 2026-12-31 — BLS CES via FRED |
-| Manufacturing lost | -68,000 | BLS CES | ⏳ re-read by 2026-12-31 — BLS CES via FRED |
-| Federal government jobs lost since peak | -277,000 (-9.2%) | BLS CES | ⏳ re-read by 2026-12-31 — BLS CES via FRED |
-| Perceived job-finding probability | 43.1% (record low) | NY Fed SCE Dec 2025 | ⏳ re-read by 2026-12-31 — NY Fed Survey of Consumer Expectations, monthly |
-| Private sector hiring plans | Lowest since 2009 | Challenger/BLS | ⏳ re-read by 2026-12-31 — Challenger Gray monthly report |
+| Healthcare jobs added (2025) | +686,000 (health care and social assistance, December 2024 to December 2025) | BLS CES `CES6562000001`, seasonally adjusted, BLS API read 2026-12-17 | ⏳ re-read by 2027-02-28 — the BLS annual benchmark revision lands in February 2027 and re-states 2025. The register held <!--retired-quote-->+713,000<!--/retired-quote-->; no window of the current series reproduces it (the nearest, November 2024 to November 2025, is +714,000), so the calendar-2025 window is stated outright here. |
+| Business/professional services lost | -160,000 (professional and business services, December 2024 to December 2025) | BLS CES `CES6000000001`, seasonally adjusted, BLS API read 2026-12-17 | ⏳ re-read by 2027-02-28 — benchmark revision, as above. The register held <!--retired-quote-->-97,000<!--/retired-quote-->, which matches no professional-and-business-services window of the current series. |
+| Manufacturing lost | -113,000 (December 2024 to December 2025) | BLS CES `CES3000000001`, seasonally adjusted, BLS API read 2026-12-17 | ⏳ re-read by 2027-02-28 — benchmark revision, as above. The register held <!--retired-quote-->-68,000<!--/retired-quote-->, which matches no calendar-2025 window of the current series. |
+| Federal government jobs lost since peak | -343,000 (-11.4%): 3,013k in October 2024 to 2,670k in November 2026 | BLS CES `CES9091000001`, seasonally adjusted, BLS API read 2026-12-17 | ⏳ re-read by 2027-01-31 — the December jobs report lands in early January. The register held <!--retired-quote-->-277,000 (-9.2%)<!--/retired-quote-->, which was January 2025 (3,010k) against November 2025; the series has fallen further since. |
+| Perceived job-finding probability | 46.6% (November 2026); record low 43.1% (December 2025) | NY Fed Survey of Consumer Expectations, November 2026, press release 2026-12-07 (newyorkfed.org/newsevents/news/research/2026/20261207) and the SCE data file, sheet "Job finding expectations" | ⏳ re-read by 2027-01-31 — the December SCE lands in early January. Re-read 2026-12-17: November ticked up 0.1 point from October; the series low of 43.13% set in December 2025 stands. The register's 43.1% was that December 2025 reading. |
+| Private sector hiring plans | 678,188 announced through November 2026, up 36% from 497,151 a year earlier; 72% of the 2026 total is seasonal | Challenger, Gray & Christmas, November 2026 report, 2026-12-03 (challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/) | ⏳ re-read by 2027-01-31 — Challenger's December report, due early January. The register held <!--retired-quote-->"lowest since 2009"<!--/retired-quote-->; the November 2026 report makes no such comparison and says hiring plans are up 36%. |
 
 - **Key finding:** "Hiring recession" — low-hire/low-fire environment, worst since 2009 by multiple measures
-- **Healthcare masks weakness:** 713K healthcare jobs > total net gains, meaning all other sectors flat/negative
+- **Healthcare masks weakness:** 686K health care and social assistance jobs (Dec 2024 to Dec 2025) > 116K total nonfarm net gain over the same window, meaning all other sectors flat/negative
 
 ### CPS employment by nativity (national)
 
@@ -403,9 +403,9 @@ row. Verified against the BLS API today, not read off the page.
 
 | Metric | Value | Period | Source |
 |--------|-------|--------|--------|
-| Foreign-born employed, national | **32.06M** (32,062k) | October 2026 | BLS CPS `LNU02073395`, NSA, read 2026-11-22 ⏳ re-read by 2026-12-31 — monthly with the Employment Situation. |
-| Native-born employed, national | **132.12M** (132,121k) | October 2026 | BLS CPS `LNU02073413`, NSA, read 2026-11-22 ⏳ re-read by 2026-12-31 — as above. |
-| Foreign-born unemployment rate | 3.2% | October 2026 | BLS CPS `LNU04073395`, read 2026-11-22 (native-born 4.1%, `LNU04073413`) ⏳ re-read by 2026-12-31 — as above. |
+| Foreign-born employed, national | **31.71M** (31,705k) | November 2026 | BLS CPS `LNU02073395`, NSA, read 2026-12-17; November 2025 was 30,802k; October 2026 was 32,062k ⏳ re-read by 2027-01-31 — monthly with the Employment Situation; the December report lands in January. |
+| Native-born employed, national | **132.29M** (132,288k) | November 2026 | BLS CPS `LNU02073413`, NSA, read 2026-12-17; November 2025 was 133,264k; October 2026 was 132,121k ⏳ re-read by 2027-01-31 — as above. |
+| Foreign-born unemployment rate | 3.3% | November 2026 | BLS CPS `LNU04073395`, read 2026-12-17 (native-born 3.9%, `LNU04073413`; November 2025 was 4.4% and 4.3%; October 2026 was 3.2% and 4.1%) ⏳ re-read by 2027-01-31 — as above. |
 | No October 2025 comparison | — | — | NOT an omission. The API returns NO value for October 2025 on any of these series, so the cards’ "no Oct 25 comparison published" is literally true and must not be filled in with a neighbouring month. Checked 2026-11-22 🔒 a gap in the published series, not in our reading of it. |
 
 ### National — Employment Situation Release Dates
@@ -709,24 +709,24 @@ card put the US premium at 24.2% of income against its own figures' 30.4%, and m
 
 | Metric | Value | Source | How it is held up |
 |--------|-------|--------|----------|
-| MA SNAP persons participating | 889,327 (June 2026, initial) | USDA-FNS SNAP Data Tables, `snap-persons-9.xlsx`, data as of 11 Sep 2026 | ⏳ re-read by 2026-12-31 — USDA-FNS SNAP data tables |
-| MA SNAP persons, a year earlier | 1,079,234 (June 2025) | same file | ⏳ re-read by 2026-12-31 — USDA-FNS SNAP data tables |
-| Change over the year | −17.6% (about −190,000 people) | same file | ⏳ re-read by 2026-12-31 — derived from the two SNAP rows above |
+| MA SNAP persons participating | 873,457 (September 2026, initial) | USDA-FNS SNAP Data Tables, `snap-persons-12.xlsx`, data as of 11 Dec 2026 (fna.usda.gov/pd/supplemental-nutrition-assistance-program-snap); matches the DTA Facts and Figures workbook, 873,457 clients | ⏳ re-read by 2027-01-31 — USDA-FNS SNAP data tables; the October figure follows in January. August 2026 (preliminary) is 883,690. The register held 889,327 for June 2026. |
+| MA SNAP persons, a year earlier | 1,064,245 (September 2025) | same file | ⏳ re-read by 2027-01-31 — USDA-FNS SNAP data tables |
+| Change over the year | −17.9% (about −190,800 people) | same file | ⏳ re-read by 2027-01-31 — derived from the two SNAP rows above. It was <!--retired-quote-->−17.6%<!--/retired-quote--> from June to June. |
 | MA poverty rate | 9.7% | Census ACS 1-year 2024, table S1701 (API, retrieved 4 Oct 2026) | ⏳ re-read by 2027-09-30 — Census ACS 1-year, table S1701 |
-| MA residents receiving SNAP | 15.6% of the state population | USDA-FNS FY2024 persons over 2024 population (derived) | ⏳ re-read by 2026-12-31 — USDA-FNS over Census population |
+| MA residents receiving SNAP | 15.2% of the state population | USDA-FNS FY2025 persons (1,087,752 average of the twelve months, `snap-zip-fy69tocurrent-12.zip`, FY25.xlsx) over 2025 population (7,154,084, Census ACS 1-year 2025, B01003) (derived) | ⏳ re-read by 2027-09-30 — USDA-FNS over Census population; the ACS 1-year 2026 lands in September 2027. Re-derived 2026-12-17: the ACS 1-year 2025 is now on the Census API, so the pair moves from FY2024 over 2024 (1,113,678 over 7,136,171, which reproduces <!--retired-quote-->15.6%<!--/retired-quote-->) to FY2025 over 2025. |
 
-- **The headcount fell hard.** MA SNAP enrolment is down 17.6% year over year on
+- **The headcount fell hard.** MA SNAP enrolment is down 17.9% year over year (September 2026 on September 2025) on
   USDA's own monthly series. The figure this table carried until 4 Oct 2026 was
   1.11M, which overstated it by roughly 190,000 people.
-- **That 15.6% was mislabelled, and this is the correction.** It is the share of
-  Massachusetts *residents* on SNAP, derived as FY2024 persons over 2024
-  population. USDA's own "participation rate" is a different measure entirely —
+- **The 15.2% above is not USDA's participation rate, and the earlier <!--retired-quote-->"15.6%"<!--/retired-quote--> was mislabelled as one.** It is the share of
+  Massachusetts *residents* on SNAP, derived as FY2025 persons over 2025
+  population (it was <!--retired-quote-->15.6%<!--/retired-quote--> on FY2024 over 2024). USDA's own "participation rate" is a different measure entirely —
   the share of *eligible* people who enrol — and for Massachusetts it is reported
   at the 100% cap. The two are not interchangeable and must never be swapped for
   one another. See `E:\Research\MA-SNAP-vs-poverty-2026.md` section 5 for the
   working; the 100% figure is carried from there and has not been re-derived here.
-- On the current headcount the share of residents would be about 12.5% (889,327
-  over roughly 7.1M), but that pairs a June 2026 count with an older population
+- On the current headcount the share of residents would be about 12.2% (873,457
+  over roughly 7.15M), but that pairs a September 2026 count with a 2025 population
   denominator, so it is not published as a figure.
 - **The old "gap (SNAP − poverty) 5.2 pp" row is dropped**, because it
   subtracted a participation rate from a poverty rate — two different
@@ -743,7 +743,7 @@ card put the US premium at 24.2% of income against its own figures' 30.4%, and m
   table directly below invites the inference, so the rule is stated here.
 - **The fall has a cause.** The decline from mid-2025 follows P.L. 119-21, whose
   SNAP provisions states had to implement by 1 Nov 2025. The national drop over
-  the same period was 12.8% against Massachusetts' 17.6%.
+  the same period (September 2025 to September 2026) was 13.6% (35,615,259 against 41,211,631 persons) against Massachusetts' 17.9%.
 - Fuller workings, including the 2020–2026 series, ACS margins of error and the
   EBT-skimming figures, are in `E:\Research\MA-SNAP-vs-poverty-2026.md`
   (retrieved 2026-09-30). Its June-2026 headcount and year-over-year change were
@@ -816,8 +816,8 @@ them had no register row.
 
 | Figure | Value | Source | URL | How it is held up |
 |---|---|---|---|---|
-| Federal standard deduction TY2026 | $16,100 single / $32,200 MFJ | IRS Rev. Proc. 2025-32 | irs.gov/pub/irs-drop/rp-25-32.pdf | ⏳ re-read by 2026-12-31 — the IRS revenue procedure for the next tax year, issued each autumn |
-| Social Security wage base 2026 | $184,500 | SSA contribution & benefit base | ssa.gov/oact/cola/cbb.html | ⏳ re-read by 2026-12-31 — the SSA contribution and benefit base, announced each October |
+| Federal standard deduction TY2026 | $16,100 single / $32,200 MFJ | IRS Rev. Proc. 2025-32 | irs.gov/pub/irs-drop/rp-25-32.pdf | ⏳ re-read by 2027-11-30 — the IRS revenue procedure for the next tax year, issued each autumn. Re-read 2026-12-17: TY2026 confirmed in Rev. Proc. 2025-32 §4.14. The TY2027 revenue procedure is out (Rev. Proc. 2026-35, IR-2026-133, 5 Nov 2026, irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2027-taxpayers-continue-to-benefit-from-the-working-families-tax-cuts): $16,600 single and married filing separately, $33,200 MFJ, $24,925 head of household. |
+| Social Security wage base 2026 | $184,500 | SSA contribution & benefit base | ssa.gov/oact/cola/cbb.html | ⏳ re-read by 2027-10-31 — the SSA contribution and benefit base, announced each October. Re-read 2026-12-17: 2026 confirmed at $184,500; the 2027 base is already published on the same page at $192,300. |
 | MA income tax rate | 5.0% flat | M.G.L. c. 62 §4 | malegislature.gov | 🔒 statutory rate or citation; changes only when the law does |
 | MA 4% surtax threshold TY2026 | $1,107,750 | M.G.L. c. 62 §§4(d), 5A; DOR | mass.gov/info-details/massachusetts-4-surtax-on-taxable-income | 🔒 statutory rate or citation; changes only when the law does |
 | MA interest, dividends & long-term gains | 5% | M.G.L. c. 62 §4(a),(c) | mass.gov/info-details/massachusetts-income-tax-rates | 🔒 statutory rate or citation; changes only when the law does |
@@ -829,7 +829,7 @@ them had no register row.
 | MA 4% surtax collections FY2024 | **$2.416B** ($2,416.45M, vs $1.000B benchmark); DOR's July 2024 preliminary was $2.199B | DOR December surtax certification, 15 Dec 2025, appendix (adjusted FY2024 figure); July preliminary certified 24 Jul 2024 | mass.gov/doc/fy25-surtax-december-certification/download | 🔒 a closed fiscal year as adjusted by DOR on 15 Dec 2025. Re-read 2026-12-13. Corrected 2026-12-13: this row carried the July preliminary. |
 | MA 4% surtax collections FY2025 | **$3.049B** ($3,048.97M, vs $1.300B benchmark); DOR's July 2025 preliminary was $2.987B | DOR December surtax certification, 15 Dec 2025 (final FY2025 figure); July preliminary certified 21 Jul 2025 | mass.gov/doc/fy25-surtax-december-certification/download | 🔒 a closed fiscal year, DOR's final December report. Re-read 2026-12-13. Corrected 2026-12-13: this row carried the July preliminary. |
 | MA 4% surtax collections FY2026 | **$3.380B** ($3,380.32M, vs $2.400B benchmark, +$980M) — **DOR preliminary** | DOR, certified 20 Jul 2026 (period 4); FY2026 close 13 Aug 2026 | mass.gov/doc/fy26-surtax-certification-period-4/download | ⏳ re-read by 2026-12-24 — re-read 2026-12-17 against DOR’s certification list (mass.gov/lists/certification-of-surtax-and-capital-gains-tax): FY26 surtax links still stop at period 4, no December letter posted. Note the §5I December letter is itself a PRELIMINARY certification, not a final one — FY25’s was dated 15 Dec 2025 and moved FY25 from $2,987,020,296.39 (period 4) to $3,048,967,824.29, +$62M/+2.1%, so expect this figure to move |
-| MA capital gains tax FY2026 | **$3.216B** (vs $2.327B benchmark, +$889M) | DOR, certified 20 Jul 2026 | same | ⏳ re-read by 2026-12-31 — DOR’s July certification is preliminary; the final FY2026 surtax report lands in December 2026, and capital gains in November |
+| MA capital gains tax FY2026 | **$3.136B** ($3,135,966,138.95), DOR's final FY2026 certification | DOR, G.L. c.29 §5G letter of 30 Nov 2026, mass.gov/doc/fy26-capital-gains-tax-certification-november-letter/download | ⏳ re-read by 2027-11-30 — the next §5G letter is due each 30 November. Re-read 2026-12-17: the November letter replaces the preliminary <!--retired-quote-->$3.216B ($3,216,362,109.07, certified 20 Jul 2026)<!--/retired-quote-->, which was $80.4M higher. The letter states no benchmark and no surtax figure, so the $2.327B benchmark and the <!--retired-quote-->+$889M<!--/retired-quote--> gap that sat beside the preliminary are not carried; against that $2.327B the final figure would be about +$809M, which is our arithmetic, not DOR's. |
 | MA total tax revenue FY2026 | **$45.542B**, +$1.928B / +4.4% vs benchmark | DOR FY2026 close, Aug 2026 | same | ⏳ re-read by 2027-09-30 — the DOR fiscal-year revenue close, published each August |
 | **MA FY2026 revenue excluding surtax & capital gains** | **$38.945B, +$58M / +0.1% vs benchmark** | DOR FY2026 close — DOR publishes this subtraction itself | same | ⏳ re-read by 2027-09-30 — the DOR fiscal-year revenue close, published each August |
 | MA FY2025 revenue excluding surtax & capital gains | $38.282B, +$52M / +0.1% vs benchmark | DOR FY2025 close, Aug 2025 | mass.gov/news/fiscal-year-2025-revenue-collections-totaled-43708-billion | 🔒 a closed fiscal year. |
@@ -1077,8 +1077,8 @@ updated 2026-12-08) in E:/Research/Keller-2026-12-13/shelter-surtax-check.md, Ta
 | FY2026 ★ | $3.380B (DOR preliminary) | $2.961B | $2.705B | $2.281B | $0.311B | $1.301B | 67% |
 | **FY2024–26** | **$8.846B** | **$8.192B** | **$6.166B** | **$4.401B** | **$0.437B** | **$1.301B** at end of FY2026 | **50%** |
 
-★ FY2026 collections are DOR's July preliminary. ⏳ Re-read by 2026-12-15, when DOR's
-final FY2026 surtax report is due (M.G.L. c.29 §5I); it was not posted on 2026-12-13.
+★ FY2026 collections are DOR's July preliminary. ⏳ Re-read by 2026-12-24, when DOR's
+final FY2026 surtax report is due (M.G.L. c.29 §5I); it was still not posted on 2026-12-17.
 **Corrected 2026-12-13:** this table carried DOR's July preliminaries for FY2024 and
 FY2025 ($2.199B, $2.987B; total $8.566B, 51% spent). DOR revised both upward on
 15 Dec 2025.
@@ -1179,11 +1179,11 @@ are effectively UGGA-only. Use `sect3.xlsx` when districts matter.
 | **NHRS unfunded liability** | **$5.58B**, 68.6% funded (30 Jun 2024) · $9,778/household | NHRS ACFR + GASB 67/74, FY2025 release | nhrs.org/docs/default-source/gasb/ | ⏳ re-read by 2027-03-31 — the annual comprehensive financial report |
 | NH municipal rate range | $2.62 – $36.54 per $1,000 | InDepthNH, Apr 2026 | indepthnh.org | ⏳ re-read by 2027-06-30 — the NHFPI/InDepthNH analysis it rests on |
 | NH property tax share of state+local revenue | 63–64% | InDepthNH / NHFPI, Apr 2026 | same | ⏳ re-read by 2027-06-30 — the NHFPI/InDepthNH analysis it rests on |
-| **NH business taxes FY2025 (BPT+BET)** | **$1,102.6M** — Gen $670.5M + Ed $432.1M | NH DAS Monthly Revenue Focus, June FY2025 accrual | das.nh.gov/accounting/FY%2025/FY2025_Monthly_Revenue_June_Preliminary_Accrual.pdf | ⏳ re-read by 2026-12-31 — the NH DAS monthly revenue focus |
-| NH business taxes FY2024 | $1,217.9M (FY25 is −9.5%, and −12.4% vs the $1,259.0M plan) | same | same | 🔒 a closed New Hampshire fiscal year's final revenue figure. |
+| **NH business taxes FY2025 (BPT+BET)** | **$1,095.6M** FY2025 final (the Annual Comprehensive Financial Report amount); FY2026 preliminary accrual $1,124.9M, Gen $688.0M + Ed $436.9M, +2.7% | NH DAS Monthly Revenue Focus, June FY2026 Preliminary Accrual (its FY2025 comparator column) | das.nh.gov/accounting/FY%2026/FY26_June_Revenue_Focus_Preliminary_Accrual.pdf | ⏳ re-read by 2027-01-31 — NH DAS says audited FY2026 statements follow on or before 31 December 2026, and the preliminary accrual can still change. Re-read 2026-12-17: FY2025 moved from the preliminary accrual <!--retired-quote-->$1,102.6M (Gen $670.5M + Ed $432.1M)<!--/retired-quote--> to the final $1,095.6M. The tax-burden model stays on the FY2025 vintage to match Massachusetts. |
+| NH business taxes FY2024 | $1,217.9M (FY25 final is −10.0%, and −13.0% vs the $1,259.0M plan; derived, with FY2024 and the plan as read in the FY2025 report. Earlier this said <!--retired-quote-->−9.5% and −12.4%<!--/retired-quote--> against the preliminary) | same | same | 🔒 a closed New Hampshire fiscal year's final revenue figure. |
 | NH BPT / BET split | 75% / 25% — **assumed** | DAS publishes them combined; split needs NH DRA | revenue.nh.gov/taxes-glance/business-taxes | ⚠️ Split unverified |
-| NH Interest & Dividends revenue FY2025 | $90.8M, down 50.7% from FY2024's $184.3M | NH DAS, June FY2025 accrual | same | ⏳ re-read by 2026-12-31 — the NH DAS monthly revenue focus |
-| NH General + Education Fund revenue FY2025 | $3,122.7M, 1.3% below plan | NH DAS, June FY2025 accrual | same | ⏳ re-read by 2026-12-31 — the NH DAS monthly revenue focus |
+| NH Interest & Dividends revenue FY2025 | $72.7M FY2025 final, down 60.6% from FY2024's $184.3M (derived; FY2024 as read in the FY2025 report); FY2026 preliminary accrual $0.5M, down 99.3%, the tax having been repealed from 1 January 2025 | NH DAS, June FY2026 Preliminary Accrual (its FY2025 comparator column) | same | ⏳ re-read by 2027-01-31 — as the row above. Re-read 2026-12-17: FY2025 moved from the preliminary accrual <!--retired-quote-->$90.8M, down 50.7%<!--/retired-quote--> to the final $72.7M. |
+| NH General + Education Fund revenue FY2025 | $3,101.1M FY2025 final total receipts; FY2026 preliminary accrual $3,269.6M, +5.4%, $170.0M (5.5%) above plan, including $103.8M of tax-amnesty receipts (December 2025 to February 2026); without amnesty, subtotal receipts of $3,165.8M, $71.2M above plan | NH DAS, June FY2026 Preliminary Accrual (its FY2025 comparator column) | same | ⏳ re-read by 2027-01-31 — as the row above. Re-read 2026-12-17: FY2025 moved from the preliminary accrual <!--retired-quote-->$3,122.7M, 1.3% below plan<!--/retired-quote--> to the final $3,101.1M; FY2025's plan was not re-read, so no versus-plan figure is carried for it. |
 | NH road toll (gas) | **23.75¢** = 22.2¢ toll + ~1.55¢ oil discharge surcharge | RSA 260:32 (base $0.18, +4.2¢ per 2014 SB 367); RSA 146-A | gc.nh.gov/rsa/html/XXI/260/260-32.htm | 🔒 statutory rate or citation; changes only when the law does |
 | NH BET share of business taxes | 25.7% (5-yr TY2019–23 avg); TY2023 BET = $253M | NHFPI | nhfpi.org/resource/business-enterprise-tax-rate-decreases-have-lowered-revenue-with-limited-economic-benefit/ | ⏳ re-read by 2027-06-30 — the NHFPI/InDepthNH analysis it rests on |
 | NH BET rate history | 0.75% → 0.72% (2016) → 0.675% (2018) → 0.6% (2019) → 0.55% (2022–) | NHFPI | same | ⏳ re-read by 2027-06-30 — the NHFPI/InDepthNH analysis it rests on |
@@ -1519,7 +1519,7 @@ Figures on `all-things-boston.html`. The page states its sources in prose rather
 |--------|--------|---------|
 | Department expenditure, budgeted vs actual | City of Boston ACFR, Schedule of Expenditures Compared to Budget (budgetary basis) | FY2020–FY2025 |
 | Employee payroll | City of Boston Employee Earnings Reports, data.boston.gov | CY2019–CY2025 |
-| Crime | FBI Crime Data Explorer (cde.ucr.cjis.gov) and Boston Police Department | **FBI figures now 2025**, read 2026-11-23 through the keyless summarized API the explorer itself calls, no api.data.gov key needed. Rates per 100,000 are the monthly series summed over the year. Boston = ORI MA0130100: CDE serves agency COUNTS but not agency RATES, so Boston rates are counts over the participating population CDE reports for that ORI, 671,262. Boston 2025: homicide 3.6, rape 22.8, robbery 113.5, aggravated assault 443.3. Massachusetts 2025: 1.4 / 27.3 / 33.4 / 239.1. National 2025: 4.4 / 37.4 / 49.9 / 238.1. Violent-crime rate 2016-2025, national 399.5 to 329.8 and Massachusetts 379.8 to 301.1 ⏳ re-read by 2026-12-31 — CDE updates monthly and the annual summary lands each autumn. |
+| Crime | FBI Crime Data Explorer (cde.ucr.cjis.gov) and Boston Police Department | **FBI figures now 2025**, re-read 2026-12-17 (CDE revises as late agency reports arrive; Boston's 2025 homicide count is now 25, and the rates below moved by up to 0.2 per 100,000 from the 2026-11-23 read) through the keyless summarized API the explorer itself calls, no api.data.gov key needed. Rates per 100,000 are the monthly series summed over the year. Boston = ORI MA0130100: CDE serves agency COUNTS but not agency RATES, so Boston rates are counts over the participating population CDE reports for that ORI, 671,262. Boston 2025: homicide 3.7, rape 23.1, robbery 113.5, aggravated assault 443.8. Massachusetts 2025: 1.4 / 27.4 / 33.4 / 239.0. National 2025: 4.3 / 37.5 / 49.9 / 238.2. Violent-crime rate 2016-2025, national 399.5 to 329.9 and Massachusetts 379.8 to 301.1 ⏳ re-read by 2027-03-31 — CDE updates monthly and the annual summary lands each autumn. |
 | Schools | Massachusetts DESE School & District Profiles | — |
 | Immigration enforcement | ICE ERO Boston, with UC Berkeley, the Globe and GBH reporting | — |
 | 311 service requests | data.boston.gov, 311 Service Requests 2025 (CKAN resource 9d7c2214-4709-478a-a2e8-fb2020a5bb94) | **REFRESHED 2026-11-23 to calendar 2025, and most of what was there was wrong.** Recomputed from all 276,093 rows via datastore_search_sql. Calendar year, not fiscal: the city publishes one file per calendar year, so CY needs no splicing and matches the page's own trend chart. Resolution time = mean of closed_dt - open_dt in calendar days, closed cases only. Neighborhood labels rolled up where the city uses several for one place (Allston + Brighton + 'Allston / Brighton'; Mattapan + 'Greater Mattapan'; South Boston + Waterfront); 14,331 rows carry no usable neighborhood. What moved: annual totals were about HALF the real volume throughout (2019 page 121,000 vs 253,782 actual; 2025 page 132,000 vs 276,093); rodent complaints overstated roughly 3x (2024 page 16,234 vs 5,013); Dorchester credited with 25% of all requests against 12.6%; top-category mix wrong, with parking enforcement (22% of all 311) absent entirely. **The page's service-equity claim was refuted and has been corrected.** It said the four neighborhoods holding 80% of shootings wait '3-4x longer'. Like for like, on the SAME request type, those four are served as fast or faster: potholes 5.0 days vs 6.5 elsewhere, street cleaning 1.0 vs 2.0, trash barrels 0.5 either way. The raw neighborhood averages that claim rested on track request MIX: slowest are West Roxbury 14.1, Charlestown 13.3, Roslindale 12.6, which file more tree, sidewalk and sign work. Citywide mean 8.3 days; 29.7% not closed within 30 days, driven by parking enforcement at 75.5% (dispatched, largely never closed out). ⏳ re-read by 2027-02-28 - the 2026 calendar file completes at year end. |
