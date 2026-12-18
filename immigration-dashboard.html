@@ -2006,10 +2006,10 @@ FY2024 was appropriated <span data-field="fy2024-enacted-inline">$627.9M</span> 
 
 <div id="n-census" class="tab" data-section="national">
 <div class="card full">
-<h3>Census Bureau Methodology Revisions — Vintage 2024 (Dec 2024) & Vintage 2025 (Jan 2026)</h3>
+<h3>Census Bureau Methodology Revisions &mdash; what each vintage changed</h3>
 <div class="chart-wrap tall"><canvas id="ch-census"></canvas></div>
-<div class="callout callout-yellow" style="margin-top:1.2rem"><strong>Vintage 2024 (Dec 2024):</strong> Added DHS, State Dept, and IIE records. Retroactive revisions showed they had undercounted NIM by 69–102% for 2021–2023.</div>
-<div class="callout callout-red" style="margin-top:.4rem"><strong>Vintage 2025 (Jan 2026):</strong> Further refined with DOJ immigration court data. NIM peaked at <strong>2.7M in 2024</strong>, declined to <strong>1.3M in 2025</strong>, projected <strong>~321K for 2026</strong>. Total 2020–2024 NIM revised to ~8.9 million — roughly double original estimates.</div>
+<div class="callout callout-yellow" style="margin-top:1.2rem"><strong>What was revised, and what was not:</strong> adding DHS, State Department and IIE records moved <strong>2022 up 67%</strong> (999,267 &rarr; 1,672,104) and <strong>2023 up 99%</strong> (1,138,989 &rarr; 2,264,060). It did <em>not</em> move 2020 or 2021, which changed by three people and two people. The revision is a story about the 2022&ndash;23 surge, not about the whole period.</div>
+<div class="callout callout-red" style="margin-top:.4rem"><strong>Vintage 2026 (Dec 17, 2026):</strong> net international migration peaked at <strong>2,734,459 in 2024</strong>, fell to <strong>1,256,385 in 2025</strong>, and turned <strong>negative in 2026 at -28,344</strong> &mdash; the first net outflow in the series. Total 2020&ndash;2024 NIM stands at <strong>7.07 million</strong>; 2020&ndash;2026 at 8.29 million.</div>
 </div>
 </div>
 
@@ -2458,30 +2458,55 @@ data:[415200,519940,977230,458080,1734680,2378940,2475670,2135000,443671,139983,
         scales:{x:{ticks:{callback:function(v){return(v/1000000).toFixed(1)+'M'},color:'#3E4A4D'},grid:{color:GC}},y:{grid:{display:false},ticks:{color:'#3E4A4D'}}}}});
       break;
     case 'n-census':
+      // Both series read from Census's own NST-EST files on 2026-12-17:
+      // NST-EST2023-ALLDATA.csv and NST-EST2026-ALLDATA.csv, United States row,
+      // INTERNATIONALMIG<year>. The series this chart used to plot matched
+      // NEITHER vintage -- MASTER_DATA.md recorded the same wrong numbers in its
+      // own table and corrected them on 2026-10-04; this chart was missed.
+      // One colour per vintage, never per bar: colour identifies which estimate
+      // a bar is, not whether its value is high or low.
       new Chart(document.getElementById('ch-census'),{type:'bar',data:{
-        labels:['2020','2021','2022','2023','2024'],
+        labels:['2020','2021','2022','2023','2024','2025','2026'],
         datasets:[
-          {label:'Original (Vintage 2023)',data:[477000,706000,1010000,1145000,null],backgroundColor:'#CDD3D1'},
-          {label:'Revised (Vintage 2025)',data:[818000,1041000,2020000,2358000,2700000],backgroundColor:function(ctx){return ctx.index>=3?R:Y}}
+          {label:'Vintage 2023 (as first estimated)',data:[19886,376008,999267,1138989,null,null,null],
+           backgroundColor:'#B07C20',borderRadius:4,borderSkipped:false},
+          {label:'Vintage 2026 (current)',data:[19889,376010,1672104,2264060,2734459,1256385,-28344],
+           backgroundColor:'#14558F',borderRadius:4,borderSkipped:false}
         ]
       },options:{responsive:true,maintainAspectRatio:false,
-        scales:{y:{ticks:{callback:function(v){return(v/1000000).toFixed(1)+'M'},color:'#3E4A4D'},grid:{color:GC}},x:{grid:{display:false},ticks:{color:'#3E4A4D'}}}}});
+        plugins:{legend:{display:true,position:'bottom',labels:{color:'#3E4A4D',boxWidth:12,usePointStyle:true,pointStyle:'rect'}},
+                 tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+(c.raw==null?'not published':c.raw.toLocaleString())}}}},
+        scales:{y:{ticks:{callback:function(v){return(v/1000000).toFixed(1)+'M'},color:'#3E4A4D'},
+                   grid:{color:function(c){return c.tick.value===0?'#5A6467':GC}}},
+                x:{grid:{display:false},ticks:{color:'#3E4A4D'}}}}});
       break;
     case 'n-nosedive':
       var el=document.getElementById('ch-nosedive'),cx=el.getContext('2d');
-      var g=cx.createLinearGradient(0,0,0,300);g.addColorStop(0,'rgba(220,38,38,0.15)');g.addColorStop(1,'rgba(220,38,38,0)');
+      // Census NST-EST2026-ALLDATA.csv, United States row, read 2026-12-17.
+      // Previously plotted 1031000/818000/1041000/2020000/2358000/2700000/
+      // 1300000/321000 -- a series matching no Census vintage, opening on a 2019
+      // point the series does not contain (it begins in 2020) and closing on a
+      // 2026 projection the measured figure has now contradicted in sign. The
+      // same wrong numbers ch-census carried; both corrected together.
+      // One colour for the whole line: it is one series, and it is the SAME
+      // series ch-census plots, so it wears that chart's colour.
+      var g=cx.createLinearGradient(0,0,0,300);g.addColorStop(0,'rgba(20,85,143,0.15)');g.addColorStop(1,'rgba(20,85,143,0)');
       new Chart(el,{type:'line',data:{
-        labels:['2019','2020','2021','2022','2023','2024','2025','2026 proj'],
+        labels:['2020','2021','2022','2023','2024','2025','2026'],
         datasets:[
-          {label:'US Net International Migration',
-            data:[1031000,818000,1041000,2020000,2358000,2700000,1300000,321000],
-            borderColor:R,backgroundColor:g,fill:true,borderWidth:3,
-            pointBackgroundColor:[B,R,B,R,R,R,Y,G],pointBorderColor:'#fff',pointBorderWidth:2,pointRadius:6},
-          {label:'SF Fed Est. (2025)',data:[null,null,null,null,null,null,500000,null],
-            borderColor:Y,backgroundColor:Y,pointRadius:8,pointStyle:'triangle',showLine:false}
+          {label:'US net international migration (Census Vintage 2026)',
+            data:[19889,376010,1672104,2264060,2734459,1256385,-28344],
+            borderColor:'#14558F',backgroundColor:g,fill:true,borderWidth:3,
+            pointBackgroundColor:'#14558F',pointBorderColor:'#fff',pointBorderWidth:2,pointRadius:6},
+          {label:'SF Fed estimate for 2025',data:[null,null,null,null,null,500000,null],
+            borderColor:'#B07C20',backgroundColor:'#B07C20',pointRadius:8,pointStyle:'triangle',showLine:false}
         ]
       },options:{responsive:true,maintainAspectRatio:false,
-        scales:{y:{ticks:{callback:function(v){return(v/1000000).toFixed(1)+'M'},color:'#3E4A4D'},grid:{color:GC}},x:{grid:{display:false},ticks:{color:'#3E4A4D'}}}}});
+        plugins:{legend:{display:true,position:'bottom',labels:{color:'#3E4A4D',boxWidth:12,usePointStyle:true}},
+                 tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+(c.raw==null?'n/a':c.raw.toLocaleString())}}}},
+        scales:{y:{ticks:{callback:function(v){return(v/1000000).toFixed(1)+'M'},color:'#3E4A4D'},
+                   grid:{color:function(c){return c.tick.value===0?'#5A6467':GC}}},
+                x:{grid:{display:false},ticks:{color:'#3E4A4D'}}}}});
       break;
     case 'm-overview':
       new Chart(document.getElementById('ch-ma-overview'),{type:'bar',data:{
