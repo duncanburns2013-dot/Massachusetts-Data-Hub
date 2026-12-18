@@ -86,12 +86,15 @@ cut 2025 by 5,817, so the reversal is a real turn and not a restatement artefact
 US population still grew, by 507,881, but on natural increase alone (+536,225).
 
 **Every row of this table used to disagree with the vintage it named.** It read
-818,000 / 1,041,000 / 2,020,000 / 2,358,000 / 2,384,000 / 321,000 for 2020–25,
+<!--retired-quote-->818,000 / 1,041,000 / 2,020,000 / 2,358,000 / 2,384,000 / 321,000<!--/retired-quote--> for 2020–25,
 plus a 2019 row that Vintage 2025 cannot supply at all, since the series begins
 at 2020. The issues audit of 2026-10-04 flagged two of those rows; checking the
-file showed all of them were wrong.
+file showed all of them were wrong. Those values are now in
+`data/retired-figures.json` as `nim-invented-series`, which is what was missing
+in October: the table was corrected and two charts kept plotting the old series
+for ten more weeks, with nothing able to notice.
 
-Those figures were not invented — they look like an earlier vintage, and 321,000
+Those figures were not invented — they look like an earlier vintage, and <!--retired-quote-->321,000<!--/retired-quote-->
 appears elsewhere in this project as a Federal Reserve Bank of San Francisco
 estimate on a different basis. That is what made it survive: a real number under
 the wrong source label reads as plausible on every line, which is harder to

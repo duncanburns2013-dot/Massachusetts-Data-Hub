@@ -511,6 +511,60 @@
     "MASTER_DATA.md",
     "method.html"
    ]
+  },
+  {
+   "id": "nim-invented-series",
+   "subject": "US net international migration 2019-2024, as plotted on immigration-dashboard.html",
+   "wrong": [
+    "818,000",
+    "818000",
+    "1,041,000",
+    "1041000",
+    "2,358,000",
+    "2358000",
+    "2,700,000",
+    "2700000",
+    "477,000",
+    "477000",
+    "706,000",
+    "706000",
+    "1,031,000",
+    "1031000"
+   ],
+   "right": "Census Vintage 2026, NST-EST2026-ALLDATA.csv, United States row: 2020 19,889; 2021 376,010; 2022 1,672,104; 2023 2,264,060; 2024 2,734,459; 2025 1,256,385; 2026 -28,344. Vintage 2023, for the comparison series: 2020 19,886; 2021 376,008; 2022 999,267; 2023 1,138,989",
+   "context": "(?i)international migration|\\bNIM\\b|vintage 20\\d\\d|net migration",
+   "context_window": 900,
+   "why": "Two charts, ch-census and ch-nosedive, plotted this as NIM and labelled it 'Original (Vintage 2023)' and 'Revised (Vintage 2025)'. It matches NEITHER vintage at any year: Vintage 2025 puts 2020 at 19,892, not 818,000. MASTER_DATA.md carried the same series in its own table, found it matched no vintage and corrected it on 2026-10-04 -- but nothing was retired, so the charts kept plotting it for ten more weeks. 1,031,000 is a 2019 value the series cannot have, because it begins in 2020. This entry is the thing that was missing in October.",
+   "retired_on": "2026-12-17",
+   "allow": [
+    "data/retired-figures.json",
+    "scripts/check-retired-figures.py",
+    "method.html"
+   ],
+   "allow_note": "Only the retired list, its checker, and method.html may name these. method.html is generated from MASTER_DATA.md, which wraps the correction history in <!--retired-quote--> markers; build_method.py HTML-escapes those markers, so the generated copy cannot be matched by them. Same reason the HomeBASE entries allow it. MASTER_DATA.md itself is NOT allowed -- the markers work there, and that is where the history is written."
+  },
+  {
+   "id": "nim-2026-projection",
+   "subject": "US net international migration 2026, when it was still a projection",
+   "wrong": [
+    "321,000",
+    "321000",
+    "321K",
+    "~321K",
+    "1,300,000",
+    "1300000"
+   ],
+   "right": "-28,344 measured, and 1,256,385 for 2025 — Census Vintage 2026, released 2026-12-17",
+   "context": "(?i)international migration|\\bNIM\\b|vintage 20\\d\\d|net migration",
+   "context_window": 900,
+   "why": "Published as '~321K for 2026' in a callout and plotted as the closing point of ch-nosedive, with 1,300,000 for 2025. Census has now measured both: 2025 is 1,256,385 and 2026 is NEGATIVE at -28,344, the first net outflow in the series. A projection contradicted in sign by the measurement is not a figure to leave standing.",
+   "retired_on": "2026-12-17",
+   "allow": [
+    "data/retired-figures.json",
+    "scripts/check-retired-figures.py",
+    "method.html"
+   ],
+   "allow_note": "Only the retired list, its checker, and method.html may name these. method.html is generated from MASTER_DATA.md, which wraps the correction history in <!--retired-quote--> markers; build_method.py HTML-escapes those markers, so the generated copy cannot be matched by them. Same reason the HomeBASE entries allow it. MASTER_DATA.md itself is NOT allowed -- the markers work there, and that is where the history is written."
   }
  ]
 }

@@ -1961,7 +1961,7 @@ FY2024 was appropriated <span data-field="fy2024-enacted-inline">$627.9M</span> 
 <tr><td><strong>Interior Removals</strong></td><td>~1.8M</td><td>~0.5M</td><td>~0.6M</td><td>~340K (MPI est.)</td></tr>
 <tr><td><strong>Net Stayed</strong></td><td>~-0.3M</td><td>~0.9M</td><td style="color:var(--accent);font-weight:700">~7.4M</td><td>TBD</td></tr>
 <tr><td><strong>Ratio In:Out</strong></td><td>0.9:1</td><td>2.8:1</td><td style="color:var(--accent);font-weight:700">13:1</td><td>TBD</td></tr>
-<tr><td><strong>NIM (Census)</strong></td><td>~1.0M/yr</td><td>~1.0M/yr</td><td style="color:var(--accent);font-weight:700">Peak 2.7M</td><td>1.3M→321K proj</td></tr>
+<tr><td><strong>NIM (Census)</strong></td><td>~1.0M/yr</td><td>~1.0M/yr</td><td style="color:var(--accent);font-weight:700">Peak 2.7M</td><td>1.26M &rarr; <strong>-28,344</strong></td></tr>
 <tr><td><strong>USBP Releases</strong></td><td>Low</td><td>Low</td><td style="color:var(--accent);font-weight:700">62K+/mo</td><td style="color:var(--green);font-weight:700">0/mo (7 mos)</td></tr>
 </table>
 <p class="src">*Obama includes "returns" (voluntary). Interior-only: Obama ~1.5-2M | Trump ~0.5M | Biden ~0.15-0.6M. Trump 2.0 ICE est. from MPI FY2025.<br>
@@ -2461,8 +2461,8 @@ data:[415200,519940,977230,458080,1734680,2378940,2475670,2135000,443671,139983,
       // Both series read from Census's own NST-EST files on 2026-12-17:
       // NST-EST2023-ALLDATA.csv and NST-EST2026-ALLDATA.csv, United States row,
       // INTERNATIONALMIG<year>. The series this chart used to plot matched
-      // NEITHER vintage -- MASTER_DATA.md recorded the same wrong numbers in its
-      // own table and corrected them on 2026-10-04; this chart was missed.
+      // NEITHER vintage; the old values are listed in data/retired-figures.json
+      // under nim-invented-series, so they cannot come back here or anywhere.
       // One colour per vintage, never per bar: colour identifies which estimate
       // a bar is, not whether its value is high or low.
       new Chart(document.getElementById('ch-census'),{type:'bar',data:{
@@ -2483,11 +2483,11 @@ data:[415200,519940,977230,458080,1734680,2378940,2475670,2135000,443671,139983,
     case 'n-nosedive':
       var el=document.getElementById('ch-nosedive'),cx=el.getContext('2d');
       // Census NST-EST2026-ALLDATA.csv, United States row, read 2026-12-17.
-      // Previously plotted 1031000/818000/1041000/2020000/2358000/2700000/
-      // 1300000/321000 -- a series matching no Census vintage, opening on a 2019
-      // point the series does not contain (it begins in 2020) and closing on a
-      // 2026 projection the measured figure has now contradicted in sign. The
-      // same wrong numbers ch-census carried; both corrected together.
+      // Previously plotted a series matching no Census vintage, opening on a
+      // 2019 point the series does not contain (it begins in 2020) and closing
+      // on a 2026 projection the measured figure contradicted in sign. Same
+      // wrong numbers ch-census carried; both corrected together, and both
+      // old series are now in data/retired-figures.json.
       // One colour for the whole line: it is one series, and it is the SAME
       // series ch-census plots, so it wears that chart's colour.
       var g=cx.createLinearGradient(0,0,0,300);g.addColorStop(0,'rgba(20,85,143,0.15)');g.addColorStop(1,'rgba(20,85,143,0)');
