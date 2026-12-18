@@ -500,13 +500,13 @@ footer a:hover{color:var(--gold)}
   <h2 class="section-title" style="margin-top:2.5rem">Public Money vs. Private Jobs</h2>
   <div class="stat-row">
     <div class="stat-card"><div class="label">Draw Public Money</div><div class="value red" id="pmPublic">—</div><div class="sub">Social Security or SSI, a public pension, a government job, or MassHealth; overlaps removed where records allow</div></div>
-    <div class="stat-card"><div class="label">Private-Sector Jobs</div><div class="value" id="pmPrivate">—</div><div class="sub">BLS, October 2026, seasonally adjusted, preliminary</div></div>
+    <div class="stat-card"><div class="label">Private-Sector Jobs</div><div class="value" id="pmPrivate">—</div><div class="sub">BLS, November 2026, seasonally adjusted, preliminary</div></div>
     <div class="stat-card"><div class="label">Public Share</div><div class="value red" id="pmShare">—</div><div class="sub"><span id="pmShareNoKids">—</span> without the <span id="pmKids">—</span> children on MassHealth</div></div>
   </div>
   <div class="chart-card">
     <h3>Public Money vs. Private Jobs, Massachusetts</h3>
     <div class="chart-area"><canvas id="chartPublicPrivate"></canvas></div>
-    <div class="source">Sources, all primary: SSA, OASDI and SSI recipients in Massachusetts, December 2025 (1,409,032 + 162,498, less the 49,288 on both); PERAC 2025 Annual Report, retired members of all 104 public retirement systems (245,580); BLS Current Employment Statistics, Massachusetts, October 2026, seasonally adjusted, preliminary (government 476,900; private 3,238,100); MassHealth Caseload Snapshot, October 31, 2026 (1,875,624 members, 677,416 aged 0 to 20) less 380,985 Medicare-Medicaid dual eligibles (CMS Medicare Monthly Enrollment, August 2026), nearly all of whom are already counted under Social Security. Not removable, because no official count exists: public retirees who also draw Social Security, SSI recipients on MassHealth, and MassHealth members who also hold a job. SNAP (873,457 people, DTA, September 2026) is left out because it mostly overlaps MassHealth. Jobs count positions at Massachusetts workplaces, not people.</div>
+    <div class="source">Sources, all primary: SSA, OASDI and SSI recipients in Massachusetts, December 2025 (1,409,032 + 162,498, less the 49,288 on both); PERAC 2025 Annual Report, retired members of all 104 public retirement systems (245,580); BLS Current Employment Statistics, Massachusetts, November 2026, seasonally adjusted, preliminary (government 477,800; private 3,239,200); MassHealth Caseload Snapshot, October 31, 2026 (1,875,624 members, 677,416 aged 0 to 20) less 380,985 Medicare-Medicaid dual eligibles (CMS Medicare Monthly Enrollment, August 2026), nearly all of whom are already counted under Social Security. Not removable, because no official count exists: public retirees who also draw Social Security, SSI recipients on MassHealth, and MassHealth members who also hold a job. SNAP (873,457 people, DTA, September 2026) is left out because it mostly overlaps MassHealth. Jobs count positions at Massachusetts workplaces, not people.</div>
   </div>
 </div>
 
@@ -1578,11 +1578,11 @@ const CTHRU_FY26_SUPPLEMENTALS = 2.046;
 const PUBLIC_MONEY = [
   { label: 'Social Security + SSI',      n: 1522242, color: '#14558F' }, // SSA Dec 2025: 1,409,032 OASDI + 162,498 SSI - 49,288 on both
   { label: 'Public pensions',            n: 245580,  color: '#388557' }, // PERAC 2025 Annual Report, retired members, 104 systems
-  { label: 'Government jobs',            n: 476900,  color: 'rgba(20,85,143,.55)' }, // BLS CES SMS25000009000000001, Oct 2026 SA prelim
+  { label: 'Government jobs',            n: 477800,  color: 'rgba(20,85,143,.55)' }, // BLS CES SMS25000009000000001, Nov 2026 SA prelim
   { label: 'MassHealth, 21+',            n: 817223,  color: '#A81733' }, // MassHealth snapshot Oct 2026 1,875,624 - 380,985 duals (CMS Aug 2026) - children
   { label: 'MassHealth, children 0-20',  n: 677416,  color: '#A81733', kids: true }, // MassHealth snapshot Oct 2026, children 0-20 (non-disabled 643,251 + disabled 34,165)
 ];
-const PRIVATE_JOBS_OCT26 = 3238100; // BLS CES SMS25000000500000001, Oct 2026 SA prelim
+const PRIVATE_JOBS_NOV26 = 3239200; // BLS CES SMS25000000500000001, Nov 2026 SA prelim
 const GAA_FY25_ENACTED_LFL = 57.567;
 const FY27_GAA = 63.416;       // FY2027 enacted GAA, signed 9 Jul 2026, no vetoes.
 // Headline scope = Budgetary Direct Appropriations + Section 2E Consolidated Transfer +
@@ -2023,10 +2023,10 @@ function initCharts(tab) {
       // the children segment is the MassHealth red hatched, since they are the same program.
       {
         const pubTotal = PUBLIC_MONEY.reduce((s, p) => s + p.n, 0);
-        const all = pubTotal + PRIVATE_JOBS_OCT26;
+        const all = pubTotal + PRIVATE_JOBS_NOV26;
         const kids = PUBLIC_MONEY.find(p => p.kids).n;
         putTxt('pmPublic', (pubTotal / 1e6).toFixed(2) + 'M');
-        putTxt('pmPrivate', (PRIVATE_JOBS_OCT26 / 1e6).toFixed(2) + 'M');
+        putTxt('pmPrivate', (PRIVATE_JOBS_NOV26 / 1e6).toFixed(2) + 'M');
         putTxt('pmShare', (pubTotal / all * 100).toFixed(1) + '%');
         putTxt('pmShareNoKids', ((pubTotal - kids) / (all - kids) * 100).toFixed(1) + '%');
         putTxt('pmKids', kids.toLocaleString('en-US'));
@@ -2039,7 +2039,7 @@ function initCharts(tab) {
             labels: ['Public money', 'Private jobs'],
             datasets: [
               ...PUBLIC_MONEY.map(p => ({ label: p.label, data: [p.n, 0], backgroundColor: p.kids ? hatch : p.color, stack: 's', borderColor: '#fff', borderWidth: { top: 2 } })),
-              { label: 'Private-sector jobs', data: [0, PRIVATE_JOBS_OCT26], backgroundColor: '#388557', stack: 's', borderRadius: 6 }
+              { label: 'Private-sector jobs', data: [0, PRIVATE_JOBS_NOV26], backgroundColor: '#388557', stack: 's', borderRadius: 6 }
             ]
           },
           options: { responsive: true, maintainAspectRatio: false,

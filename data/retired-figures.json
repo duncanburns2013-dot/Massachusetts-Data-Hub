@@ -779,6 +779,43 @@
     "scripts/check-retired-figures.py",
     "method.html"
    ]
+  },
+  {
+   "id": "public-money-total-oct-jobs",
+   "subject": "Public money total and the October BLS jobs inputs",
+   "wrong": [
+    "3,739,361",
+    "3,238,100",
+    "476,900"
+   ],
+   "right": "3,740,261 public total; private 3,239,200 and government 477,800 for Nov 2026 (BLS CES SMS25000000500000001 / SMS25000009000000001, API read 2026-12-18); October itself was revised to 3,237.1k and 477.4k",
+   "context": "(?i)public money|private[- ]sector jobs|government jobs",
+   "context_window": 400,
+   "why": "October 2026 preliminary values left standing after BLS published the November state release on 2026-12-18 and revised October.",
+   "retired_on": "2026-12-18",
+   "allow": [
+    "data/retired-figures.json",
+    "scripts/check-retired-figures.py",
+    "method.html"
+   ]
+  },
+  {
+   "id": "masshealth-member-months-may",
+   "subject": "MassHealth member months and month-over-month change",
+   "wrong": [
+    "1,905,407",
+    "-532 (-0.03%)"
+   ],
+   "right": "Member months 1,899,801 for August 2026 and MoM -528, both from the Oct 2026 caseload workbook (Snapshot sheet), read 2026-12-18",
+   "context": "(?i)member months|MoM Change|MassHealth",
+   "context_window": 300,
+   "why": "A May 2026 member-months figure left on a card after the publisher moved to August, and a MoM change that differs from the workbook's own sentence (-528).",
+   "retired_on": "2026-12-18",
+   "allow": [
+    "data/retired-figures.json",
+    "scripts/check-retired-figures.py",
+    "method.html"
+   ]
   }
  ]
 }
