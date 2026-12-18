@@ -193,8 +193,13 @@ def dls(report, link=0, **params):
             if attempt == 5:
                 title = (re.search(r"<title>([^<]*)", page, re.I) or [None, ""])[1]
                 head = " ".join(page[:300].split())
+                try:    # what the server actually sent: status and headers, for a 0-byte answer
+                    with op.open(urllib.request.Request(f"{DLS}rdPage.aspx?rdReport={report}{q}", headers={"User-Agent": UA}), timeout=60) as r:
+                        wire = f"HTTP {r.status} from {r.url}; " + "; ".join(f"{k}: {v}" for k, v in r.headers.items())
+                except Exception as e:
+                    wire = f"re-request failed: {e!r}"
                 raise RuntimeError(f"DLS {report} {params}: {len(links)} export link(s), wanted #{link}; "
-                                   f"{len(page)} bytes, title {title!r}, head {head!r}")
+                                   f"{len(page)} bytes, title {title!r}, head {head!r}; {wire}")
             time.sleep(20 * (attempt + 1))
         x = html.unescape(links[link])
         if "rdExcelOutputFormat" not in x:
