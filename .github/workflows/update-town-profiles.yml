@@ -51,9 +51,9 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install the two non-stdlib dependencies
-        # openpyxl reads the DLS spreadsheets, pymupdf the PERAC letters.
-        run: pip install --quiet openpyxl pymupdf
+      - name: Install the three non-stdlib dependencies
+        # openpyxl reads the DLS spreadsheets, pymupdf the PERAC letters, pillow writes the share cards.
+        run: pip install --quiet openpyxl pymupdf pillow
 
       - name: Rebuild every town profile
         env:
