@@ -178,29 +178,29 @@ def massgov_csv(page, name_part):
 DLS = "https://dls-gw.dor.state.ma.us/reports/"
 
 
+class DLSBlocked(Exception):
+    """The state's DLS Gateway turned this machine away with a bot challenge."""
+
+
 def dls(report, link=0, **params):
     """A DLS report as rows. The filters must be repeated on the export link."""
     def go():
-        # DLS sometimes answers a runner with a 200 and an empty body (seen 2026-12-18, 0 bytes), then
-        # answers the same request a minute later, so an empty page or a missing export link is retried.
-        for attempt in range(6):
-            op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
-            q = "".join(f"&{k}={urllib.parse.quote(str(v))}" for k, v in params.items())
-            page = fetch(f"{DLS}rdPage.aspx?rdReport={report}{q}", opener=op).decode("utf-8", "replace")
-            links = re.findall(r"SubmitForm\('([^']*NativeExcel[^']*)'", page)
-            if len(links) > link:
-                break
-            if attempt == 5:
-                title = (re.search(r"<title>([^<]*)", page, re.I) or [None, ""])[1]
-                head = " ".join(page[:300].split())
-                try:    # what the server actually sent: status and headers, for a 0-byte answer
-                    with op.open(urllib.request.Request(f"{DLS}rdPage.aspx?rdReport={report}{q}", headers={"User-Agent": UA}), timeout=60) as r:
-                        wire = f"HTTP {r.status} from {r.url}; " + "; ".join(f"{k}: {v}" for k, v in r.headers.items())
-                except Exception as e:
-                    wire = f"re-request failed: {e!r}"
-                raise RuntimeError(f"DLS {report} {params}: {len(links)} export link(s), wanted #{link}; "
-                                   f"{len(page)} bytes, title {title!r}, head {head!r}; {wire}")
-            time.sleep(20 * (attempt + 1))
+        # From GitHub's runners DLS answers 202 with no body and "x-amzn-waf-action: challenge": an AWS WAF
+        # bot challenge that only a browser running JavaScript passes (seen 2026-12-18, retries do not help).
+        # We do not work around it; run this script from a normal machine instead.
+        op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        q = "".join(f"&{k}={urllib.parse.quote(str(v))}" for k, v in params.items())
+        url = f"{DLS}rdPage.aspx?rdReport={report}{q}"
+        with op.open(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=300) as r:
+            page = r.read().decode("utf-8", "replace")
+            if not page and r.headers.get("x-amzn-waf-action"):
+                raise DLSBlocked(f"DLS answered {r.status} with an empty body and x-amzn-waf-action: "
+                                 f"{r.headers['x-amzn-waf-action']} (AWS WAF bot challenge) for {url}")
+        links = re.findall(r"SubmitForm\('([^']*NativeExcel[^']*)'", page)
+        if len(links) <= link:
+            title = (re.search(r"<title>([^<]*)", page, re.I) or [None, ""])[1]
+            raise RuntimeError(f"DLS {report} {params}: {len(links)} export link(s), wanted #{link}; "
+                               f"{len(page)} bytes, title {title!r}, head {' '.join(page[:300].split())!r}")
         x = html.unescape(links[link])
         if "rdExcelOutputFormat" not in x:
             x += "&rdExcelOutputFormat=Excel2007"
@@ -1120,7 +1120,11 @@ def main():
         CACHE = Path(args.cache)
         CACHE.mkdir(parents=True, exist_ok=True)
 
-    d = statewide_dls()
+    try:
+        d = statewide_dls()
+    except DLSBlocked as e:    # exit 75 = skipped, nothing written; the workflow turns it into a warning
+        print(f"SKIPPED: {e}\nNothing written; the published town profiles stand.", flush=True)
+        sys.exit(75)
     print("Census, PERAC, MassDEP ...", flush=True)
     income, pt, wt, state_price = household_income(), pension_tables(), water_table(), state_sf_median()
     hav = json.loads((REPO / "data/all-things-haverhill.json").read_text(encoding="utf-8"))

@@ -59,7 +59,17 @@ jobs:
         env:
           BRIDGE_TOKEN: ${{ secrets.BRIDGE_TOKEN }}
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
-        run: python update-town-profiles.py --all
+        # Exit 75 means the state's DLS Gateway put this runner behind an AWS WAF bot challenge (HTTP 202, empty
+        # body, x-amzn-waf-action: challenge). Nothing is written, so it is a warning rather than a failed run.
+        # Rebuild from a normal machine instead; scripts/check-freshness.py still fails when index.json passes 45 days.
+        run: |
+          rc=0
+          python update-town-profiles.py --all || rc=$?
+          if [ "$rc" = 75 ]; then
+            echo "::warning::DLS Gateway bot-challenged this runner; town profiles not rebuilt. Run update-town-profiles.py --all locally."
+          elif [ "$rc" != 0 ]; then
+            exit "$rc"
+          fi
 
       - name: Check for changes
         id: changes
