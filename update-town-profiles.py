@@ -181,15 +181,21 @@ DLS = "https://dls-gw.dor.state.ma.us/reports/"
 def dls(report, link=0, **params):
     """A DLS report as rows. The filters must be repeated on the export link."""
     def go():
-        op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
-        q = "".join(f"&{k}={urllib.parse.quote(str(v))}" for k, v in params.items())
-        page = fetch(f"{DLS}rdPage.aspx?rdReport={report}{q}", opener=op).decode("utf-8", "replace")
-        links = re.findall(r"SubmitForm\('([^']*NativeExcel[^']*)'", page)
-        if len(links) <= link:
-            title = (re.search(r"<title>([^<]*)", page, re.I) or [None, ""])[1]
-            head = " ".join(page[:300].split())
-            raise RuntimeError(f"DLS {report} {params}: {len(links)} export link(s), wanted #{link}; "
-                               f"{len(page)} bytes, title {title!r}, head {head!r}")
+        # DLS sometimes answers a runner with a 200 and an empty body (seen 2026-12-18, 0 bytes), then
+        # answers the same request a minute later, so an empty page or a missing export link is retried.
+        for attempt in range(6):
+            op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+            q = "".join(f"&{k}={urllib.parse.quote(str(v))}" for k, v in params.items())
+            page = fetch(f"{DLS}rdPage.aspx?rdReport={report}{q}", opener=op).decode("utf-8", "replace")
+            links = re.findall(r"SubmitForm\('([^']*NativeExcel[^']*)'", page)
+            if len(links) > link:
+                break
+            if attempt == 5:
+                title = (re.search(r"<title>([^<]*)", page, re.I) or [None, ""])[1]
+                head = " ".join(page[:300].split())
+                raise RuntimeError(f"DLS {report} {params}: {len(links)} export link(s), wanted #{link}; "
+                                   f"{len(page)} bytes, title {title!r}, head {head!r}")
+            time.sleep(20 * (attempt + 1))
         x = html.unescape(links[link])
         if "rdExcelOutputFormat" not in x:
             x += "&rdExcelOutputFormat=Excel2007"
