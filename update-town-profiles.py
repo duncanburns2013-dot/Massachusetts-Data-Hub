@@ -184,7 +184,13 @@ def dls(report, link=0, **params):
         op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
         q = "".join(f"&{k}={urllib.parse.quote(str(v))}" for k, v in params.items())
         page = fetch(f"{DLS}rdPage.aspx?rdReport={report}{q}", opener=op).decode("utf-8", "replace")
-        x = html.unescape(re.findall(r"SubmitForm\('([^']*NativeExcel[^']*)'", page)[link])
+        links = re.findall(r"SubmitForm\('([^']*NativeExcel[^']*)'", page)
+        if len(links) <= link:
+            title = (re.search(r"<title>([^<]*)", page, re.I) or [None, ""])[1]
+            head = " ".join(page[:300].split())
+            raise RuntimeError(f"DLS {report} {params}: {len(links)} export link(s), wanted #{link}; "
+                               f"{len(page)} bytes, title {title!r}, head {head!r}")
+        x = html.unescape(links[link])
         if "rdExcelOutputFormat" not in x:
             x += "&rdExcelOutputFormat=Excel2007"
         blob = fetch(DLS + (x + q).replace(" ", "%20"), opener=op)
