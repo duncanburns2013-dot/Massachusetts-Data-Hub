@@ -338,7 +338,7 @@ Values below are that file as of **2026-12-19**. (Feed is PrimeMLS, not Paragon.
 ### Massachusetts — Current Labor Market
 
 🔄 Source of truth: `data/employment-latest.json`, refreshed monthly from the BLS API.
-Values below are that file as of **2026-12-18** (reference month November 2026).
+Values below are that file as of **2026-12-19** (reference month November 2026).
 
 | Metric | Value | Period | Source |
 |--------|-------|--------|--------|
