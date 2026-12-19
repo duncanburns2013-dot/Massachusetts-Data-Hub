@@ -97,9 +97,25 @@ def _fetch(params, tries=4):
             with urlopen(req, timeout=60) as r:
                 return json.loads(r.read())["response"]["data"]
         except HTTPError as e:
-            if e.code in (429, 500, 502, 503, 504) and not last:
+            # 403 is in this list, which is not the usual reading of it. EIA
+            # throttles with 403, not only 429: on 2026-12-19 the nightly died
+            # 1.5s in, on the FIRST state of the loop, while the same key
+            # answered 200 in 0.5s from a desktop minutes later, and the same
+            # key had succeeded on the 17th and 18th. A 403 that clears on
+            # retry is a rate limit wearing the wrong status code.
+            #
+            # The risk of retrying a real 403 is bounded: 4 tries, 5/10/15s
+            # apart, and the message below says what to check when they all
+            # fail, so a genuinely revoked key is diagnosed rather than retried
+            # forever.
+            if e.code in (403, 429, 500, 502, 503, 504) and not last:
                 time.sleep(5 * (attempt + 1))
                 continue
+            if e.code == 403:
+                print("ERROR: EIA returned 403 on every attempt. EIA uses 403 "
+                      "for throttling as well as for a bad key -- test the key "
+                      "from another machine before assuming it was revoked.",
+                      file=sys.stderr)
             raise
         except URLError as e:
             # Some runners ship a broken trust store (urlopen wraps the

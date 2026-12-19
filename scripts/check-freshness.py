@@ -61,10 +61,21 @@ DATA = [
     # few weeks and the filenames carry the edition date, so a stalled feed
     # shows up here rather than as a page quietly stuck on an old edition.
     ("data/mbta-3a-latest.json",         60,  "EOHLC reissues the 3A tables every few weeks"),
-    # Behind all 351 town pages, and untracked until 2026-12-13. Same daily
-    # update-mls.yml writer and the same 5d limit as its two siblings above, so
-    # a stalled MLS feed surfaces once rather than three times with three answers.
-    ("data/mls-ytd-latest.json",         5,   "MLS PIN via Bridge, closed sales by CloseDate; update-mls.yml daily"),
+    # Behind all 351 town pages, and untracked until 2026-12-13. The writer is
+    # update-mls.yml, which IS daily -- but this particular file is not:
+    # update-mls-figures.py refreshes it only when TODAY.weekday() == 6, and
+    # prints "is current (<date>); refreshed Sundays" on the other six days.
+    #
+    # It was given its siblings' 5d limit on 2026-12-13, a Sunday, when the file
+    # had just been written and a 5d age looked impossible. It is not: a weekly
+    # file is 6 days old every Saturday. This fired on 2026-12-19, a Saturday,
+    # with the feed working perfectly -- and would have fired every Friday and
+    # Saturday from then on.
+    #
+    # 10d, not 7d: a normal week peaks just under 7, so 7 would still trip on
+    # timing alone. 10 clears every healthy week and still catches a MISSED
+    # Sunday by the following Wednesday.
+    ("data/mls-ytd-latest.json",        10,   "MLS PIN via Bridge, closed sales by CloseDate; written WEEKLY (Sundays) by update-mls-figures.py, despite update-mls.yml running daily"),
     # PERAC appropriation letters, read from the scans by hand -- 267 systems.
     # Annual: PERAC issues the next fiscal year's assessments each autumn. No
     # script fetches this and none can, so it is declared hand-maintained in
