@@ -118,6 +118,19 @@ jobs:
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
         run: python update-tax-budget-dashboard.py
 
+      # The updaters above rewrite ELEC_MA, ELEC_US, GAS_MA, GAS_US, DIESEL_US,
+      # DIESEL_NE, MA_NG and US_NG on energy-dashboard.html. Those arrays are
+      # pinned by data/chart-array-owners.json, so re-pin here or the next
+      # freshness run reads a legitimate refresh as a hand-edit. always(),
+      # because the commit step below also runs after a failed fetch: a partial
+      # write still has to leave the pins describing what is actually on the
+      # page. This blesses what the updaters just wrote, which confirms nothing
+      # has drifted since; it does not confirm the figures are right. That is
+      # what check-freshness and the register are for.
+      - name: Re-pin chart arrays the updaters rewrote
+        if: always()
+        run: python scripts/check-chart-arrays.py --update
+
       - name: Commit if changed
         # Runs even when an updater above failed, because a failure there is
         # usually ONE transient fetch, not a bad page -- every script here either

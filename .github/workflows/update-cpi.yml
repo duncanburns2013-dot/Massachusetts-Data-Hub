@@ -64,6 +64,14 @@ jobs:
         run: |
           python scripts/update_cumulative_inflation.py
 
+      # The script above rewrites cumNat, cumBos, cumNatCore, cumNatFood,
+      # cumNatSh, cumBosSh, cumWage and cumYoY on tax-budget-dashboard.html.
+      # Those arrays are pinned, so re-pin here or the next freshness run reads
+      # a legitimate CPI refresh as a figure moved by hand.
+      - name: Re-pin chart arrays the CPI updater rewrote
+        if: always()
+        run: python scripts/check-chart-arrays.py --update
+
       # -- 4. Check if anything actually changed --
       - name: Check for changes
         id: changes
@@ -79,6 +87,10 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add tax-budget-dashboard.html
+          # The re-pinned manifest has to travel with the page it describes.
+          # Left behind, the pins describe the previous values and the next
+          # freshness run fails on a refresh that was entirely legitimate.
+          git add data/chart-array-owners.json
           # Include the status file if it was written
           git add cpi_update_status.txt 2>/dev/null || true
           # Read the status line for the commit message

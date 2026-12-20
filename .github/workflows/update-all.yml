@@ -100,6 +100,14 @@ jobs:
       - name: "IRS SOI Migration"
         run: python update-irs-soi-migration.py
 
+      # The energy and CPI updaters above rewrite pinned chart arrays on
+      # energy-dashboard.html and tax-budget-dashboard.html, so re-pin before
+      # committing or the next freshness run reads the refresh as a hand-edit.
+      # The commit below is `git add -A`, so the manifest travels with it.
+      - name: Re-pin chart arrays the updaters rewrote
+        if: ${{ !cancelled() }}
+        run: python scripts/check-chart-arrays.py --update
+
       # -- Commit everything --
 
       - name: Commit all changes

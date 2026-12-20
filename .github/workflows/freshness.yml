@@ -98,6 +98,23 @@ jobs:
         if: always()
         run: python scripts/check-stats-documented.py
 
+      # The question the step above cannot ask, because it only enters
+      # stat-box/stat-card/kpi/hero-stat divs: does a figure inside a <script>
+      # chart array still match what we pinned? An outside review proved on
+      # 2026-12-20 that it did not have to -- changing GAS_MA's first value to
+      # 9.999 published a $9.999 gasoline price and all 24 checks exited 0,
+      # because check-cross-page strips <script>, this step never enters it,
+      # and check-consistency compares feeds to the register, not page arrays.
+      #
+      # Unlike the step above this is NOT a ratchet: all 51 arrays are pinned,
+      # so a change to any of them is a failure until someone re-pins. An
+      # updater that legitimately rewrote its arrays re-pins in its own job
+      # (see update-energy-data.yml); a change with no updater behind it is a
+      # figure that moved by hand.
+      - name: Check chart arrays match their pins
+        if: always()
+        run: python scripts/check-chart-arrays.py
+
       # Third question, and the one neither check above can ask: does what we
       # PUBLISH agree with what we FETCHED? MASTER_DATA.md marks rows 🔄 meaning
       # "a workflow owns this number" - none does, it is hand-kept - and
