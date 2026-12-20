@@ -264,7 +264,7 @@ price here or there. Values below are the cache as of its 2026-07-17 generation.
 | 2023 | $755,209 | $813,741 | $1,082,495 | $1,113,346 |
 | 2024 | $809,407 | $870,718 | $1,132,849 | $1,234,212 |
 | 2025 | $853,462 | $896,083 | $1,299,708 | $1,325,883 |
-| 2026 | $867,786 | $913,650 | $1,284,774 | $1,353,160 |
+| 2026 | $868,484 | $914,294 | $1,288,067 | $1,361,936 |
 
 - **5-Year Growth (2021→2025):** MA +28.8%, Newburyport +40.8%, Essex +25.6%, Boston +19.6%
 - **Note:** These are AVERAGES (skewed by luxury); Warren Group MEDIANS used for affordability analysis
@@ -272,16 +272,16 @@ price here or there. Values below are the cache as of its 2026-07-17 generation.
 #### Live trailing-12-month window (changes daily — do not transcribe)
 
 The dashboards' last column is **not calendar 2026** — it is a rolling trailing-12-month
-window rewritten every day. As of **December 19, 2026**: MA $867,786 · Essex $913,650 ·
-Boston $1,284,774. Quote it with its as-of date or not at all.
+window rewritten every day. As of **December 20, 2026**: MA $868,484 · Essex $914,294 ·
+Boston $1,288,067. Quote it with its as-of date or not at all.
 
 ### Massachusetts — Market Indicators
 
-| Metric | Calendar 2025 | Trailing 12mo (as of 2026-12-19) | Source |
+| Metric | Calendar 2025 | Trailing 12mo (as of 2026-12-20) | Source |
 |--------|--------------|----------------------------------|--------|
 | Avg DOM | 35.6 days | 38 days | MLS PIN 🔄 — written into this file by `update-mls-figures.py`; the row is matched on the metric name and rewritten with the figure it puts on the page. |
-| SP/LP Ratio | 101.18% | 100.85% | MLS PIN 🔄 — written into this file by `update-mls-figures.py`; the row is matched on the metric name and rewritten with the figure it puts on the page. |
-| Units Sold | 38,870 | 37,866 | MLS PIN 🔄 — written into this file by `update-mls-figures.py`; the row is matched on the metric name and rewritten with the figure it puts on the page. |
+| SP/LP Ratio | 101.18% | 100.86% | MLS PIN 🔄 — written into this file by `update-mls-figures.py`; the row is matched on the metric name and rewritten with the figure it puts on the page. |
+| Units Sold | 38,870 | 37,607 | MLS PIN 🔄 — written into this file by `update-mls-figures.py`; the row is matched on the metric name and rewritten with the figure it puts on the page. |
 | Median Price | $670,000 | $680,000 | MLS PIN 🔄 — written into this file by `update-mls-figures.py`; the row is matched on the metric name and rewritten with the figure it puts on the page. |
 
 > Earlier revisions listed the trailing-12-month figures under a "2025" heading —
@@ -295,7 +295,7 @@ Boston $1,284,774. Quote it with its as-of date or not at all.
 | Median household income | $88,326 | Census ACS 5-year 2020-2024, table B19013, Haverhill city | ⏳ re-read by 2027-01-31 — the ACS 2021-2025 5-year, which Census says it is working toward releasing in January 2027 (statement of 2026-12-04, census.gov/newsroom/press-releases/2026/statement-on-2021-2025-acs-5-year.html). Re-read 2026-12-17 through the Census API: Haverhill city (Essex County, cousub 29405) B19013_001E = $88,326 (±$4,293), still the newest vintage; the 2025 vintage endpoint returns 404. |
 | MA median household income | $103,960 | ACS 2024 (5-yr), `data/census-latest.json` | 🔄 Jul 2026 |
 | Condo median (Haverhill) | $399,900 | MLS PIN closed sales, trailing 12 months to 2026-12-17 (Bridge Data Output) | ⏳ re-read by 2027-03-31 — MLS PIN quarterly pull. Re-read 2026-12-17: median $399,900 on 206 closed sales, unchanged. |
-| SF median (Haverhill) | $600,000 | MLS PIN closed sales, trailing 12 months to 2026-12-17 (Bridge Data Output) | ⏳ re-read by 2027-03-31 — MLS PIN quarterly pull. Re-read 2026-12-17: median $600,000 on 343 closed sales, unchanged. |
+| SF median (Haverhill) | $602,500 | MLS PIN closed sales, trailing 12 months to 2026-12-17 (Bridge Data Output) | ⏳ re-read by 2027-03-31 — MLS PIN quarterly pull. Re-read 2026-12-17: median $600,000 on 343 closed sales, unchanged. |
 | Income needed for condo | ~$87K | Calc: 6.5%, 20% down, 28% DTI, 30-year fixed, principal and interest only | ⏳ re-read by 2027-03-31 — derived from the condo median above and the stated rate assumptions; re-derive when either moves. Re-derived 2026-12-17: $399,900 less 20% down is $319,920, payment $2,022/month, which at 28% of gross is $86,662 a year. The register held <!--retired-quote-->~$86K<!--/retired-quote-->. The term and the principal-and-interest-only basis were never written down, so they are the reconstruction that reproduces the stated medians. |
 | Income needed for SF | ~$130K | Calc: 6.5%, 20% down, 28% DTI, 30-year fixed, principal and interest only | ⏳ re-read by 2027-03-31 — derived from the SF median above and the stated rate assumptions; re-derive when either moves. Re-derived 2026-12-17: $600,000 less 20% down is $480,000, payment $3,034/month, which at 28% of gross is $130,025 a year. The register held <!--retired-quote-->~$124K<!--/retired-quote-->, which no median near $600,000 reproduces under these assumptions. |
 
