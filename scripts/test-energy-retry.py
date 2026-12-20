@@ -49,8 +49,11 @@ except TimeoutError:
 # ---------------------------------------------------------------------------
 from urllib.error import HTTPError
 
-def _http(code):
-    return HTTPError("https://api.eia.gov/v2/x", code, "Forbidden", {}, None)
+def _http(code, ctype="application/json"):
+    """EIA's own 403 answers in JSON. Akamai's edge 403 answers in HTML, and
+    telling them apart is the whole point of the branch under test."""
+    return HTTPError("https://api.eia.gov/v2/x", code, "Forbidden",
+                     {"Content-Type": ctype}, None)
 
 calls['n'] = 0
 def flaky403(req, timeout=None, context=None):
@@ -80,10 +83,31 @@ except HTTPError as e:
     sys.stderr = _stderr
     assert e.code == 403
     assert calls['n'] == 4, f"should stop after 4 tries, made {calls['n']}"
-    assert "throttling" in err.getvalue(), \
-        "a persistent 403 must say EIA uses 403 for throttling too, so a real\n" \
-        "revocation is diagnosed instead of retried forever"
-    print(f"PASS: persistent 403 raises after {calls['n']} tries, with the diagnostic")
+    assert "key or its quota" in err.getvalue(), \
+        "a persistent JSON 403 must name the key or its quota"
+    assert "edge" in err.getvalue()
+    print(f"PASS: persistent JSON 403 raises after {calls['n']} tries, with the diagnostic")
+
+# An HTML 403 is the Akamai edge refusing the client. It is DETERMINISTIC, so
+# retrying it buys 30s of backoff and still fails -- which is exactly what
+# happened on 2026-12-20. It must fail on the first call and name the header.
+calls['n'] = 0
+def edge403(req, timeout=None, context=None):
+    calls['n'] += 1
+    raise _http(403, "text/html")
+mod.urlopen = edge403
+err = io.StringIO()
+_stderr, sys.stderr = sys.stderr, err
+try:
+    mod._fetch([("frequency", "monthly")])
+    sys.stderr = _stderr
+    print("FAIL: edge 403 should raise"); sys.exit(1)
+except HTTPError:
+    sys.stderr = _stderr
+    assert calls['n'] == 1, f"an edge block must NOT be retried; made {calls['n']} call(s)"
+    assert "User-Agent" in err.getvalue(), \
+        "an HTML 403 must point at the User-Agent, not send the reader to the key"
+    print("PASS: HTML 403 fails on call 1 and names the User-Agent")
 
 # 404 is NOT transient and must not burn the retry budget.
 calls['n'] = 0

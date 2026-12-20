@@ -78,6 +78,9 @@ KWH_PER_YEAR = KWH_PER_MONTH * 12
 # --------------------------------------------------------------------------
 # EIA API
 # --------------------------------------------------------------------------
+EIA_USER_AGENT = "MA-Data-Hub/1.0 (+https://massachusettsdatahub.com)"
+
+
 def _fetch(params, tries=4):
     """GET the EIA API and return the `response.data` list.
 
@@ -90,7 +93,29 @@ def _fetch(params, tries=4):
     """
     url = EIA_BASE + "?api_key=" + API_KEY + "".join(
         f"&{k}={v}" for k, v in params)
-    req = Request(url, headers={"User-Agent": "ma-data-hub-energy"})
+    # The User-Agent is load-bearing, which is not obvious and cost three red
+    # nightlies to learn. api.eia.gov sits behind Akamai, and on 2026-12-20 a
+    # controlled test from a desktop -- 16 requests, same key, same URL, only
+    # this header varying -- came back perfectly deterministic:
+    #
+    #   "ma-data-hub-energy"                            403 403 403 403
+    #   "MA-Data-Hub/1.0"                               403 403 403 403
+    #   "Mozilla/5.0 (Massachusetts-Data-Hub updater)"  403 403 403 403
+    #   "MA-Data-Hub/1.0 (+https://massachusettsdatahub.com)"   200 200 200 200
+    #   urllib's own default                            200 200 200 200
+    #   "curl/8.4.0"                                    200 200 200 200
+    #
+    # Akamai takes an honest tool agent, or a bot agent that carries a contact
+    # URL -- the ordinary well-behaved-crawler convention. A bare private token
+    # is refused, and so is a fake browser string, which is the worse offence:
+    # claiming Chrome from a non-Chrome TLS stack is exactly what WAF
+    # fingerprinting looks for.
+    #
+    # So this is the form update-domestic-migration.py and
+    # update-immigrant-spending.py were already using. scripts/test-eia-user-
+    # agent.py fails the build if it drifts back to a bare token or a browser
+    # impersonation.
+    req = Request(url, headers={"User-Agent": EIA_USER_AGENT})
     for attempt in range(tries):
         last = attempt == tries - 1
         try:
@@ -108,14 +133,27 @@ def _fetch(params, tries=4):
             # apart, and the message below says what to check when they all
             # fail, so a genuinely revoked key is diagnosed rather than retried
             # forever.
+            # An Akamai edge block is deterministic, so retrying it only burns
+            # 30 seconds and reports the wrong thing. Tell the two 403s apart by
+            # what comes back: the API answers in JSON, the edge in HTML.
+            #
+            # Yesterday's version of this message said to test the key from
+            # another machine. That is the wrong advice and it cost a round --
+            # the key was fine, the header was not.
+            if e.code == 403 and "html" in (e.headers.get("Content-Type") or ""):
+                print("ERROR: EIA returned an HTML 403 -- that is the Akamai edge "
+                      "refusing this client, NOT the API rejecting the key (the API "
+                      "answers in JSON). The User-Agent is the usual cause: EIA takes "
+                      "an honest tool agent or one carrying a contact URL, and refuses "
+                      "bare tokens and fake browser strings. Check EIA_USER_AGENT "
+                      "before touching the key.", file=sys.stderr)
+                raise
             if e.code in (403, 429, 500, 502, 503, 504) and not last:
                 time.sleep(5 * (attempt + 1))
                 continue
             if e.code == 403:
-                print("ERROR: EIA returned 403 on every attempt. EIA uses 403 "
-                      "for throttling as well as for a bad key -- test the key "
-                      "from another machine before assuming it was revoked.",
-                      file=sys.stderr)
+                print("ERROR: EIA returned a JSON 403 on every attempt -- this one "
+                      "really is the key or its quota, not the edge.", file=sys.stderr)
             raise
         except URLError as e:
             # Some runners ship a broken trust store (urlopen wraps the

@@ -84,6 +84,9 @@ CHART_STATES = [
 failures = []
 
 
+EIA_USER_AGENT = "MA-Data-Hub/1.0 (+https://massachusettsdatahub.com)"
+
+
 def fail(msg):
     """Record an anchor/fetch failure. Printed with !! so a CI log makes it obvious."""
     print(f"  !! {msg}")
@@ -128,7 +131,12 @@ def eia_fetch(state):
     last = None
     for attempt in range(3):
         try:
-            with urlopen(Request(url, headers={"User-Agent": "MA-Data-Hub/1.0"}),
+            # Same Akamai rule as update-energy-dashboard.py's _fetch: a bare
+            # "MA-Data-Hub/1.0" is 403ed at the edge, the same string with a
+            # contact URL is served. Both EIA callers run in the same job
+            # (update-energy-data.yml), so this one was broken too and would
+            # have gone red the moment the other was fixed.
+            with urlopen(Request(url, headers={"User-Agent": EIA_USER_AGENT}),
                          timeout=25) as r:
                 row = json.loads(r.read())["response"]["data"][0]
             return float(row["price"]), row["period"]
