@@ -47,7 +47,11 @@ TOOL = re.compile(r"^(curl|python-urllib|wget|httpie)/", re.I)
 
 def _uas_in(text, consts):
     out = []
-    for m in re.finditer(r'"User-Agent"\s*:\s*(?:"([^"]*)"|([A-Za-z_][A-Za-z0-9_]*))', text):
+    # Either quote style, on the key and on the value. The first cut matched
+    # only double quotes, so {'User-Agent': 'ma-data-hub-energy'} read as
+    # sending no header at all and passed.
+    for m in re.finditer(r"""['"]User-Agent['"]\s*:\s*(?:['"]([^'"]*)['"]"""
+                         r"|([A-Za-z_][A-Za-z0-9_]*))", text):
         literal, name = m.group(1), m.group(2)
         if literal is not None:
             out.append(literal)
@@ -91,8 +95,13 @@ def ua_literals(src):
 
 
 def main():
-    callers = sorted(p for p in REPO.glob("*.py")
-                     if "api.eia.gov" in p.read_text(encoding="utf-8"))
+    # Every .py in the repo, not just the root. The first cut globbed the root
+    # only: a caller added under scripts/ would never have been read. Tests are
+    # skipped because they carry the host string as fixture data, not as a call.
+    callers = sorted(p for p in REPO.rglob("*.py")
+                     if "__pycache__" not in p.parts
+                     and not p.name.startswith("test-")
+                     and "api.eia.gov" in p.read_text(encoding="utf-8"))
     if not callers:
         print("no script calls api.eia.gov -- this reader is broken", file=sys.stderr)
         return 1
@@ -102,8 +111,14 @@ def main():
         src = path.read_text(encoding="utf-8")
         uas = ua_literals(src)
         if not uas:
-            # No explicit header means urllib's own default, which EIA serves.
-            print(f"  ok    {path.name}: sends no custom User-Agent (urllib default)")
+            # urllib's default is served by the edge today, so this used to
+            # print "ok" -- and that is how update-fuel-prices.py stayed the
+            # one EIA caller sending no identification while the commit that
+            # fixed the other two said "both callers". The test named it in
+            # this very line and the report said two. A caller that does not
+            # identify itself is now a failure, not a note.
+            bad.append((path.name, "<no User-Agent header>",
+                        "sends urllib's default; identifies nobody"))
             continue
         for ua in uas:
             if BROWSER.search(ua):

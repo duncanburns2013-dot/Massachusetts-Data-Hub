@@ -240,9 +240,31 @@ def write_gate_gap_days(target, sources):
             if not named:
                 continue
             # How many distinct weekdays does it fire on? One -> weekly.
-            days = {n.value for n in ast.walk(node.test)
-                    if isinstance(n, ast.Constant) and isinstance(n.value, int)
-                    and 0 <= n.value <= 6}
+            #
+            # Collect the constants from the weekday COMPARISON, not from the
+            # whole `if` test. Walking the test counted any small integer
+            # anywhere in it: `weekday() == 6 or len(rows) < 2` scored {6, 2},
+            # halved the gap to 3.5d, and certified a 10d limit on a weekly
+            # file as surviving a dropped run when it survives none. One
+            # unrelated constant in the same line was enough to put the
+            # too-tight limit back silently, which is the exact failure this
+            # function was added to make impossible.
+            #
+            # Scoped per-Compare so `6 == TODAY.weekday()` and
+            # `TODAY.weekday() in (5, 6)` both still read correctly.
+            days = set()
+            for cmp_node in ast.walk(node.test):
+                if not isinstance(cmp_node, ast.Compare):
+                    continue
+                if not any(isinstance(n, ast.Attribute)
+                           and n.attr in ("weekday", "isoweekday")
+                           for n in ast.walk(cmp_node)):
+                    continue
+                days |= {n.value for n in ast.walk(cmp_node)
+                         if isinstance(n, ast.Constant) and isinstance(n.value, int)
+                         and 0 <= n.value <= 6}
+            # No readable constant (compared against a variable) -> assume the
+            # slowest case, weekly. Erring toward a longer required limit.
             gaps.append(7.0 / max(len(days), 1))
     return max(gaps) if gaps else None
 

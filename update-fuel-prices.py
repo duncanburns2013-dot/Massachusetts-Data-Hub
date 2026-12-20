@@ -58,6 +58,20 @@ HTML_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 PETRO = "https://api.eia.gov/v2/petroleum/pri/gnd/data/"
 NATGAS = "https://api.eia.gov/v2/natural-gas/pri/sum/data/"
 
+# api.eia.gov sits behind Akamai and the User-Agent decides whether the request
+# reaches the API at all. Measured at the edge on 2026-12-20, same key and URL,
+# only the header varying: "ma-data-hub-energy" 403, "MA-Data-Hub/1.0" 403,
+# "Mozilla/5.0 (Massachusetts-Data-Hub updater)" 403, urllib's own default 200,
+# "curl/8.4.0" 200, and the string below 200. An honest tool agent passes, and
+# so does a bot agent carrying a contact URL; a bare private token is refused
+# and a browser impersonation is refused harder.
+#
+# This caller sent no User-Agent at all until 2026-12-20. urllib's default was
+# being served, so the feed was not red -- but it was the one EIA caller that
+# did not identify itself, and it was missed when the other two were fixed
+# because the commit said "both callers" while the test printed three.
+EIA_USER_AGENT = "MA-Data-Hub/1.0 (+https://massachusettsdatahub.com)"
+
 # 1 Mcf of pipeline gas is ~1.037 MMBtu = ~10.37 therms. EIA publishes
 # residential gas in $/Mcf; the page bills in $/therm at a 700-therm convention.
 THERMS_PER_MCF = 10.37
@@ -87,11 +101,24 @@ def fetch(url, series, frequency, tries=5):
     full = url + "?" + urllib.parse.urlencode(q)
     for attempt in range(tries):
         try:
-            with urllib.request.urlopen(full, timeout=90, context=_CTX) as r:
+            req = urllib.request.Request(full, headers={"User-Agent": EIA_USER_AGENT})
+            with urllib.request.urlopen(req, timeout=90, context=_CTX) as r:
                 body = json.loads(r.read())
             break
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503, 504) and attempt < tries - 1:
+            # A 403 from this host is two different faults wearing one status
+            # code, and they need opposite responses. The Akamai edge refuses a
+            # client with an HTML "Access Denied" page and a reference number;
+            # the EIA API rejects a key in JSON. Retrying the first is useless
+            # and dumping its body sends you off to test a key that is fine.
+            if e.code == 403 and "html" in (e.headers.get("Content-Type") or ""):
+                sys.exit(f"ERROR: EIA {series} -> HTML 403. That is the Akamai edge "
+                         "refusing this client, NOT the API rejecting the key (the "
+                         "API answers in JSON). The User-Agent is the usual cause: "
+                         "EIA takes an honest tool agent or one carrying a contact "
+                         "URL, and refuses bare tokens and fake browser strings. "
+                         "Check EIA_USER_AGENT before touching the key.")
+            if e.code in (403, 429, 500, 502, 503, 504) and attempt < tries - 1:
                 time.sleep(5 * (attempt + 1))
                 continue
             sys.exit(f"ERROR: EIA {series} -> HTTP {e.code}: "
