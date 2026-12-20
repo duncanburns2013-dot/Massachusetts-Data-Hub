@@ -24,7 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from workflow_owners import (freshness_entries, owners_of, script_sources,
-                             workflows, worst_gap_days)
+                             workflows, worst_gap_days, write_gate_gap_days)
 
 
 def report(target, wfs, sources):
@@ -47,12 +47,20 @@ def report(target, wfs, sources):
             print("  and no script in the repo names it at all.")
         return False
 
+    # The cron is how often the JOB runs. Say so separately from how often the
+    # FILE is written, because this tool answering "1d" for a file that
+    # update-mls-figures.py writes on Sundays is how a 5-day limit got set on a
+    # weekly file in the first place.
+    gate = write_gate_gap_days(target, sources)
     for name, crons in sorted(owners.items()):
         gap = worst_gap_days(crons)
         gap_s = f"{gap:.3g}d worst gap" if gap is not None else "gap not computable"
         print(f"  {name}  ({gap_s})")
         for c in crons:
             print(f"    cron: {c}")
+    if gate:
+        print(f"  BUT the script gates its own write: this file is written every "
+              f"{gate:.3g}d, not every run.")
     return True
 
 

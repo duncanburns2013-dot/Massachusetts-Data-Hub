@@ -173,6 +173,80 @@ def _names(target):
     """
     return (target, PurePosixPath(target).name)
 
+def write_gate_gap_days(target, sources):
+    """Days between writes forced by an in-script cadence gate, or None.
+
+    A workflow's cron says how often the JOB runs. It does NOT say how often a
+    given file is WRITTEN, and the difference is a whole class of false alarm.
+
+    update-mls.yml fires daily. update-mls-figures.py writes
+    data/mls-ytd-latest.json inside `if TODAY.weekday() == 6:` and prints "is
+    current (<date>); refreshed Sundays" on the other six days -- the statewide
+    pass is the expensive one and a week-old year-to-date figure is fine. So
+    the file is weekly while its cron is daily, and on 2026-12-19, a Saturday,
+    it was 6 days old against a 5-day limit with the feed working perfectly.
+
+    test-freshness-cadence-survivable.py was built to catch exactly that kind of
+    arithmetic and could not see this one: it scored the entry on the cron, read
+    a 1-day gap, and certified a 5-day limit as surviving four dropped runs when
+    it survives none. Raising the limit to 10d did not help either -- the test
+    went on reading 1d and certifying nine.
+
+    So the gate becomes a fact the check reads instead of a thing nobody looks
+    for. The test is on the WRITE, not the file: a script that happens to
+    contain a weekday gate somewhere else is not slowed down by it.
+    """
+    gaps = []
+    for src in sources.values():
+        if not any(w in src for w in _names(target)):
+            continue
+        try:
+            tree = ast.parse(src)
+        except SyntaxError:
+            continue
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.If):
+                continue
+            if not any(isinstance(n, ast.Attribute) and n.attr in ("weekday", "isoweekday")
+                       for n in ast.walk(node.test)):
+                continue
+            # Is the write to THIS target inside this gate's body?
+            body = ast.Module(body=node.body, type_ignores=[])
+            named = any(isinstance(n, ast.Constant) and isinstance(n.value, str)
+                        and any(w in n.value for w in _names(target))
+                        for n in ast.walk(body))
+            if not named:
+                # The path may be held in a variable assigned outside the gate
+                # (YTD_PATH = REPO / "data" / "mls-ytd-latest.json"), so fall
+                # back to the names of variables the gate writes through.
+                writers = {n.func.value.id for n in ast.walk(body)
+                           if isinstance(n, ast.Call)
+                           and isinstance(n.func, ast.Attribute)
+                           and n.func.attr in ("write_text", "write_bytes", "open")
+                           and isinstance(n.func.value, ast.Name)}
+                # Match the assignment and the target name on the SAME line.
+                # A first cut used re.S here, so `.*?` ran across the whole file
+                # and any assignment anywhere matched any target named anywhere:
+                # it reported a weekly gate on five files that update-mls-
+                # figures.py writes unconditionally, outside the gate.
+                for var in writers:
+                    for line in src.splitlines():
+                        lhs = line.split("=", 1)[0] if "=" in line else ""
+                        if lhs.strip() == var and any(w in line for w in _names(target)):
+                            named = True
+                            break
+                    if named:
+                        break
+            if not named:
+                continue
+            # How many distinct weekdays does it fire on? One -> weekly.
+            days = {n.value for n in ast.walk(node.test)
+                    if isinstance(n, ast.Constant) and isinstance(n.value, int)
+                    and 0 <= n.value <= 6}
+            gaps.append(7.0 / max(len(days), 1))
+    return max(gaps) if gaps else None
+
+
 def owners_of(target, wfs, sources):
     """Scheduled workflows that run something which writes this target.
 

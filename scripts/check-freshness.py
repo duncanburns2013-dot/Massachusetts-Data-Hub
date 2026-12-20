@@ -72,10 +72,19 @@ DATA = [
     # with the feed working perfectly -- and would have fired every Friday and
     # Saturday from then on.
     #
-    # 10d, not 7d: a normal week peaks just under 7, so 7 would still trip on
-    # timing alone. 10 clears every healthy week and still catches a MISSED
-    # Sunday by the following Wednesday.
-    ("data/mls-ytd-latest.json",        10,   "MLS PIN via Bridge, closed sales by CloseDate; written WEEKLY (Sundays) by update-mls-figures.py, despite update-mls.yml running daily"),
+    # 21d is not picked, it is 3 x 7 -- the MARGIN that
+    # scripts/test-freshness-cadence-survivable.py applies to every entry,
+    # against the 7d gap the weekly gate actually produces. An earlier pass here
+    # set 10d by feel; that survives ZERO dropped Sundays, and the test could
+    # not say so because it was scoring this entry on the daily cron. It now
+    # reads the gate (workflow_owners.write_gate_gap_days) and fails anything
+    # under 21d, so this limit can no longer drift away from the cadence.
+    #
+    # The other way to clear it is to write the file more often -- the test says
+    # every 1.75d to carry a 10d limit. That means running the statewide pass
+    # daily instead of Sundays, which is the expensive query this gate exists to
+    # avoid, so it is a cost decision rather than a code one.
+    ("data/mls-ytd-latest.json",        21,   "MLS PIN via Bridge, closed sales by CloseDate; written WEEKLY (Sundays) by update-mls-figures.py, despite update-mls.yml running daily"),
     # PERAC appropriation letters, read from the scans by hand -- 267 systems.
     # Annual: PERAC issues the next fiscal year's assessments each autumn. No
     # script fetches this and none can, so it is declared hand-maintained in

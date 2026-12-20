@@ -44,7 +44,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from workflow_owners import (freshness_entries, owners_of, script_sources,
-                             workflows, worst_gap_days)
+                             workflows, worst_gap_days, write_gate_gap_days)
 
 REPO = Path(__file__).resolve().parent.parent
 FRESHNESS = REPO / "scripts" / "check-freshness.py"
@@ -120,6 +120,17 @@ def main():
         # days as safe at a 1-day cadence.
         best = max(gaps, key=gaps.get)
         best_gap = gaps[best]
+        # The cron is not the last word on how often a FILE is written. A script
+        # can gate its own write on the weekday -- update-mls-figures.py runs
+        # daily and writes data/mls-ytd-latest.json only on Sundays -- and then
+        # the cron overstates the cadence by sevenfold. Scoring that entry on
+        # the cron certified a 5-day limit on a weekly file as surviving four
+        # dropped runs, and it survives none: it fired on Saturday 2026-12-19
+        # with the feed working perfectly.
+        gate_gap = write_gate_gap_days(target, sources)
+        if gate_gap and gate_gap > best_gap:
+            best = f"{best} + in-script weekly gate"
+            best_gap = gate_gap
         checked += 1
         need = MARGIN * best_gap
         survives = int(limit // best_gap) - 1 if best_gap else 0

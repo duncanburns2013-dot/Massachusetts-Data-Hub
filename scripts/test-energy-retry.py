@@ -40,3 +40,60 @@ try:
     print("FAIL: should have raised after exhausting retries"); sys.exit(1)
 except TimeoutError:
     print(f"PASS: persistent timeout still raises after {calls['n']} attempts")
+
+# ---------------------------------------------------------------------------
+# 403, the 2026-12-19 failure. EIA throttles with 403 as well as 429, so the
+# nightly died 1.5s in on the FIRST state of the loop while the same key
+# answered 200 from a desktop minutes later. Nothing above covers it: the
+# timeout cases pass whether or not 403 is in the retry tuple.
+# ---------------------------------------------------------------------------
+from urllib.error import HTTPError
+
+def _http(code):
+    return HTTPError("https://api.eia.gov/v2/x", code, "Forbidden", {}, None)
+
+calls['n'] = 0
+def flaky403(req, timeout=None, context=None):
+    calls['n'] += 1
+    if calls['n'] <= 2:
+        raise _http(403)
+    return FakeResp()
+mod.urlopen = flaky403
+out = mod._fetch([("frequency", "monthly")])
+assert calls['n'] == 3, f"403 should be retried; made {calls['n']} call(s)"
+assert out[0]['price'] == '29.61'
+print(f"PASS: transient 403 retried and recovered on call {calls['n']}")
+
+# A key that is genuinely revoked must still fail, and say which it might be.
+calls['n'] = 0
+def always403(req, timeout=None, context=None):
+    calls['n'] += 1
+    raise _http(403)
+mod.urlopen = always403
+err = io.StringIO()
+_stderr, sys.stderr = sys.stderr, err
+try:
+    mod._fetch([("frequency", "monthly")])
+    sys.stderr = _stderr
+    print("FAIL: persistent 403 should still raise"); sys.exit(1)
+except HTTPError as e:
+    sys.stderr = _stderr
+    assert e.code == 403
+    assert calls['n'] == 4, f"should stop after 4 tries, made {calls['n']}"
+    assert "throttling" in err.getvalue(), \
+        "a persistent 403 must say EIA uses 403 for throttling too, so a real\n" \
+        "revocation is diagnosed instead of retried forever"
+    print(f"PASS: persistent 403 raises after {calls['n']} tries, with the diagnostic")
+
+# 404 is NOT transient and must not burn the retry budget.
+calls['n'] = 0
+def notfound(req, timeout=None, context=None):
+    calls['n'] += 1
+    raise _http(404)
+mod.urlopen = notfound
+try:
+    mod._fetch([("frequency", "monthly")])
+    print("FAIL: 404 should raise"); sys.exit(1)
+except HTTPError:
+    assert calls['n'] == 1, f"404 must not be retried; made {calls['n']} call(s)"
+    print("PASS: 404 raises on the first call, retry budget untouched")
