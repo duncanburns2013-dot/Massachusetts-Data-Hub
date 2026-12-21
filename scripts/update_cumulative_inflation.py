@@ -54,6 +54,11 @@ BLS_SERIES = {
     # Food at home, SA. The "$100 grocery run" line used all-items CPI, which is
     # not grocery prices; this is the BLS grocery index.
     "nat_food_home":"CUSR0000SAF11",
+    # CPI less food and energy, SA -- the actual core index. The chart legend
+    # said "National Core CPI" for months while the array behind it was
+    # all-items CPI multiplied by a hardcoded 0.895. Nothing published that
+    # series. Fetch the real one; never scale one index to impersonate another.
+    "nat_core":   "CUSR0000SA0L1E",
     "wages":      "CES0500000003",
 }
 
@@ -236,6 +241,7 @@ def main():
     nat_cpi     = parse_bls_series(bls_response, BLS_SERIES["nat_cpi"])
     nat_shelter = parse_bls_series(bls_response, BLS_SERIES["nat_shelter"])
     nat_food    = parse_bls_series(bls_response, BLS_SERIES["nat_food_home"])
+    nat_core    = parse_bls_series(bls_response, BLS_SERIES["nat_core"])
     wages       = parse_bls_series(bls_response, BLS_SERIES["wages"])
 
     # ── Fetch FRED (Boston) ──
@@ -263,7 +269,7 @@ def main():
     cum_nat_food = cumulative_pct(nat_food,    snapshots)
     cum_bos_sh   = cumulative_pct(bos_shelter, snapshots)
     cum_wage     = cumulative_pct(wages,       snapshots)
-    cum_nat_core = [round(v * 0.895, 1) if v is not None else None for v in cum_nat]
+    cum_nat_core = cumulative_pct(nat_core,    snapshots)
     yoy          = yoy_rates(nat_cpi, snapshots)
 
     print(f"\nLabels  : {labels}")

@@ -21,9 +21,17 @@ hole is the script block, not the page.
 
 WHAT THIS CHECKS
 ----------------
-Every `const/let/var NAME = [numbers]` inside a <script> on a root page is
-recorded in data/chart-array-owners.json with a fingerprint of its values.
-The check fails on:
+Every numeric array inside a <script> on a root page is recorded in
+data/chart-array-owners.json with a fingerprint of its values. Two forms, in
+both cases where the brackets hold only numeric literals:
+
+  const/let/var NAME = [ ... ]     a named declaration
+  NAME: [ ... ]                    a series written into a chart call
+                                   (`data:`), or an object property a page
+                                   keeps its series in (`price:`, `sqft:`)
+
+The second form was added on 2026-12-20 after the audit described below. The
+check fails on:
 
   changed      an array's values differ from the fingerprint
   unaccounted  an array exists on a page and is in no manifest entry
@@ -41,12 +49,32 @@ script in the tree. That is the same escaped-scope mistake that produced two
 false detectors in this repo already, so it is tested here instead of trusted:
 run with --list to see what resolves.
 
+PINNING ONLY NAMED DECLARATIONS WAS MOST OF THE HOLE
+----------------------------------------------------
+The first cut matched only `const NAME = [...]`, found 51 arrays, and printed
+"every chart array matches its pin". A second outside audit counted the same
+files and found 442 more numeric arrays, 328 of them in a `data:` property
+written straight into a chart call -- a plotted series by definition. It
+reproduced: changing the "Original Budget" bar on all-things-boston.html from
+4700 to 9999 left all 25 checks exiting 0.
+
+ma-housing-dashboard.html was the worst of it. It keeps every series in object
+properties, so the named-only scan pinned ONE array on a page carrying about a
+hundred MLS PIN figures. Both forms are now pinned: 415 arrays on 15 pages.
+
+The lesson is the one this file already records twice in other words: a scan
+reports what its pattern admits, and "every array matches" means nothing until
+you have counted the arrays by a second method.
+
 SOURCING IS A SEPARATE JOB AND THIS DOES NOT FAKE IT
 ----------------------------------------------------
-35 of the 51 arrays have no owning script. This file pins their values so a
-hand-edit cannot pass unnoticed, and records them as UNDOCUMENTED rather than
-inventing a provenance for them. --summary prints that count so it stays
-visible instead of quietly becoming the normal state.
+Many arrays have no statement this can find. This file pins their values so a
+hand-edit cannot pass unnoticed, and records them as UNDOCUMENTED or
+UNCONFIRMED rather than inventing a provenance. --summary prints the count so
+it stays visible instead of quietly becoming the normal state.
+
+Where a page DOES state a source, that statement is recorded in preference to
+the owning script: a script is how a figure arrives, not where it came from.
 
 A legitimate change (an updater rewriting its arrays) is blessed with:
 
@@ -71,9 +99,32 @@ MANIFEST = REPO / "data" / "chart-array-owners.json"
 
 # const/let/var NAME = [ ... ]  where the brackets hold only numeric literals.
 NAMED = re.compile(r"\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(\[[\s\-0-9.,e]*\])", re.S)
+# NAME: [ ... ]  -- a plotted series written straight into a chart call
+# (`data:[4700,...]`), or an object property a page keeps its series in
+# (`price:`, `sqft:`, `dom:` on the housing and market-report pages).
+PROP = re.compile(r"([A-Za-z_$][\w$]*)\s*:\s*(\[[\s\-0-9.,e]*\])", re.S)
 SCRIPT = re.compile(r"<script\b[^>]*>(.*?)</script>", re.S | re.I)
 NUM = re.compile(r"-?\d+(?:\.\d+)?(?:e-?\d+)?\Z")
 MIN_VALUES = 3          # two numbers is a pair of bounds, not a data series
+
+# Property names that never carry a published figure. Chart.js styling options
+# that happen to take a numeric array, and the position/target vectors
+# instrument.html feeds its 3D scene. Everything NOT listed here is treated as a
+# candidate series, so a data property nobody thought of is caught by default
+# rather than skipped by default -- which is the error this file exists to fix.
+NON_FIGURE_PROPS = {
+    "backgroundColor", "borderColor", "hoverBackgroundColor", "hoverBorderColor",
+    "pointBackgroundColor", "pointBorderColor", "borderDash", "borderWidth",
+    "pointRadius", "pointHoverRadius", "barThickness", "weight", "offset",
+    "radius", "circumference", "spacing", "padding", "margin",
+    "p", "t", "pos", "target", "rotation", "scale", "lookAt", "up", "eye",
+}
+
+# Property names too generic to carry an owner claim. owners_of() asks whether a
+# script names both the page and the array; the string 'data' is in every script
+# in the tree, so matching it would hand all 328 inline series a false owner.
+# That is the same escaped-scope mistake the module docstring records twice.
+GENERIC_PROPS = {"data", "labels", "values", "items", "rows", "cols"}
 
 
 def _values(body):
@@ -109,6 +160,11 @@ SHARED_COMMENT = {
     ("education-statewide.html", "ST_ABSENT_CHG"): "ST_GROUPS",
     ("education-statewide.html", "ST_GRAD"): "ST_GROUPS",
     ("education-statewide.html", "ST_DROP"): "ST_GROUPS",
+    # The comment above MA_NG names both series in terms ("US_NG 2025 read 1.25
+    # against EIA's 1.80"), so it governs US_NG as well as the declaration it
+    # sits on. Without this US_NG fell back to the bare owner string while its
+    # twin carried the EIA citation.
+    ("energy-dashboard.html", "US_NG"): "MA_NG",
 }
 
 
@@ -141,6 +197,49 @@ def fingerprint(values):
     return hashlib.sha256(",".join(values).encode()).hexdigest()[:16]
 
 
+def _arrays_in(html):
+    """[(label, offset, values)] for every numeric array in a <script>.
+
+    TWO FORMS, because pinning only the first left most of the site unguarded.
+    The first cut matched `const NAME = [...]` and reported "51 numeric chart
+    arrays ... every chart array matches its pin". An outside audit counted the
+    same files and found 442 more numeric arrays. 328 of them sit in a `data:`
+    property written straight into a chart call, which is a plotted series by
+    definition. Proof it mattered: changing the "Original Budget" series on
+    all-things-boston.html from 4700 to 9999 -- a visible bar on a published
+    chart -- left all 25 checks exiting 0.
+
+    ma-housing-dashboard.html was the worst of it. It keeps every series in
+    object properties (`price:`, `sqft:`, `dom:`, `units:`), so the named-only
+    scan pinned ONE array on a page carrying about a hundred MLS PIN figures.
+
+    A property array is labelled `<canvas id>:<property>` when it falls inside a
+    chart call, so its key survives a chart moving up or down the page. A
+    page-wide counter would not: reordering two charts would re-point every key
+    after them and fail the lot, and a check that cries wolf gets switched off.
+    """
+    calls, out = None, []
+    for block in SCRIPT.finditer(html):
+        body, base = block.group(1), block.start(1)
+        for m in NAMED.finditer(body):
+            values = _values(m.group(2))
+            if values is not None:
+                out.append((m.group(1), base + m.start(), values))
+        for m in PROP.finditer(body):
+            prop = m.group(1)
+            if prop in NON_FIGURE_PROPS:
+                continue
+            values = _values(m.group(2))
+            if values is None:
+                continue
+            if calls is None:
+                calls = chart_sources.chart_calls(html)
+            off = base + m.start()
+            cid = next((c[0] for c in calls if c[1] <= off < c[2]), None)
+            out.append((f"{cid}:{prop}" if cid else prop, off, values))
+    return out
+
+
 def scan_pages():
     """[(page, array, values, occurrence)] for every numeric array in a <script>.
 
@@ -150,19 +249,19 @@ def scan_pages():
     found, seen = [], {}
     for page in sorted(REPO.glob("*.html")):
         src = page.read_text(encoding="utf-8", errors="replace")
-        for block in SCRIPT.findall(src):
-            for m in NAMED.finditer(block):
-                values = _values(m.group(2))
-                if values is None:
-                    continue
-                tag = (page.name, m.group(1), len(values))
-                seen[tag] = seen.get(tag, 0) + 1
-                found.append((page.name, m.group(1), values, seen[tag]))
+        for label, _pos, values in _arrays_in(src):
+            tag = (page.name, label, len(values))
+            seen[tag] = seen.get(tag, 0) + 1
+            found.append((page.name, label, values, seen[tag]))
     return found
 
 
 def owners_of(page, array, scripts):
     """Scripts naming BOTH the page and the array. Both halves, see the docstring."""
+    array = array.rsplit(":", 1)[-1]        # `c2:data` -> `data`
+    if array in GENERIC_PROPS:
+        # Nothing distinctive left to match on; see GENERIC_PROPS.
+        return []
     pat = re.compile(r"""['"]%s['"]|const\s+%s\b""" % (re.escape(array), re.escape(array)))
     return sorted(name for name, src in scripts.items() if page in src and pat.search(src))
 
@@ -192,14 +291,17 @@ def key(page, array, values, occurrence):
 
 
 def _declaration_positions(html):
-    """[(name, offset)] for every numeric array declared in a <script>."""
-    out = []
-    for block in re.finditer(r"<script\b[^>]*>(.*?)</script>", html, re.S | re.I):
-        for m in NAMED.finditer(block.group(1)):
-            vals = _values(m.group(2))
-            if vals is not None:
-                out.append((m.group(1), block.start(1) + m.start(), len(vals)))
-    return out
+    """[(label, offset, length)] for every numeric array in a <script>."""
+    return [(label, pos, len(vals)) for label, pos, vals in _arrays_in(html)]
+
+
+# Tiers where the PAGE itself states a source. Preferred over an owner script;
+# see the note in build().
+STATED_TIERS = {
+    "card": "page states it in the chart's own card",
+    "text-sink": "card holding the text this array fills",
+    "comment": "stated in the script comment above the declaration",
+}
 
 
 def build(found, scripts):
@@ -217,7 +319,7 @@ def build(found, scripts):
             html_cache[page], array, pos,
             [(n, p) for n, p, _ in pos_cache[page]])
         anchor = SHARED_COMMENT.get((page, array))
-        if anchor and not own:
+        if anchor and tier not in STATED_TIERS:
             apos = next((p for n, p, _ in pos_cache[page] if n == anchor), None)
             if apos is None:
                 apos = html_cache[page].find(f"const {anchor}")
@@ -225,9 +327,10 @@ def build(found, scripts):
             if shared:
                 out[key(page, array, values, occ)] = {
                     "page": page, "array": array, "values": len(values),
-                    "owner": None, "kind": kind, "chart": cid,
+                    "owner": own[0] if own else None, "kind": kind, "chart": cid,
                     "chartTitle": title or None, "source": shared,
-                    "basis": f"shared block comment above {anchor}, confirmed 2026-12-20",
+                    "basis": (f"shared block comment above {anchor}, confirmed 2026-12-20"
+                              + (f"; written by {own[0]}" if own else "")),
                     "sectionStatement": None, "fingerprint": fingerprint(values),
                 }
                 continue
@@ -235,14 +338,20 @@ def build(found, scripts):
             # Decided before the tiers: asking where an axis label was
             # published is noise regardless of what statement sits near it.
             source, basis = f"not a measured figure ({kind})", "classified"
+        elif tier in STATED_TIERS:
+            # The page's own statement beats "written by its owner script".
+            # An outside audit returned 12 rows as unsupportable for exactly
+            # this: the manifest named update-energy-dashboard.py for ELEC_MA
+            # while the card directly above it read "Source: EIA, annual
+            # residential average rates". A script is HOW the number arrives,
+            # not WHERE it came from, and only the second is provenance. The
+            # owner keeps its own field, where a claim that rots is still
+            # caught as a false owner.
+            source, basis = stmt, STATED_TIERS[tier]
+            if own:
+                basis += f"; written by {own[0]}"
         elif own:
             source, basis = "written by its owner script", "owner-script"
-        elif tier == "card":
-            source, basis = stmt, "page states it in the chart's own card"
-        elif tier == "text-sink":
-            source, basis = stmt, "card holding the text this array fills"
-        elif tier == "comment":
-            source, basis = stmt, "stated in the script comment above the declaration"
         elif tier == "section":
             # Deliberately NOT recorded as the source. A section statement can
             # cover several charts and need not describe this array: on
