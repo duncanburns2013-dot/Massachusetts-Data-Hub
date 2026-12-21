@@ -274,6 +274,28 @@ HIST_PROV_P = re.compile(r"<p\b[^>]*>(?=[^<]*<span[^>]*id=[\"']hist-prov)(.*?)</
 HIST_PROV_CONST = re.compile(r"""HIST_PROV\s*=\s*['"](.*?)['"]\s*;""", re.S)
 
 
+def statement_containing(html, needle):
+    """The full text of the element holding `needle`, or "".
+
+    Used where two charts share one card and the shared caption describes only
+    one of them, so the other must be pointed at a different statement the page
+    already makes. The needle locates it; the page still supplies the words.
+    """
+    i = html.find(needle)
+    if i < 0:
+        return ""
+    start = html.rfind("<", 0, i)
+    start = html.rfind("><", 0, start) + 1 if start > 0 else 0
+    open_tag = html.rfind(">", 0, i)
+    seg_start = html.rfind("<", 0, open_tag) if open_tag > 0 else 0
+    end = html.find("</", i)
+    if end < 0:
+        return ""
+    seg = html[html.find(">", seg_start) + 1:end] if seg_start >= 0 else html[i:end]
+    text = " ".join(re.sub(r"<[^>]+>", " ", seg).split())
+    return text.lstrip(". ").strip()
+
+
 def page_statement(html):
     """A page-level provenance paragraph naming the publisher and the basis, or "".
 

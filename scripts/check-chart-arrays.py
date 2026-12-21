@@ -435,6 +435,69 @@ CONFIRMED_CARDS = {
 }
 
 
+# Script comments that do NOT open with "Source" but ARE citations. Read in full
+# 2026-12-21 and kept only where the comment names a publishing body and the
+# dataset: CPS race-by-sex-and-education, EIA's weekly retail workbooks, EIA
+# residential gas, Census NST-EST2023/2026 ALLDATA by name, and the BLS
+# food-at-home series id.
+#
+# What is NOT here is the reason this set exists. The comment tier had no gate
+# at all while the card tier had one, and all-things-boston.html labels each of
+# its 311 charts with a one-line purpose comment -- "s2: categories", "s3:
+# annual trend", "s5: rodent trend", "s6: unresolved by type". Five of those
+# were recorded as the provenance of the series beneath them. A third outside
+# audit found it. It is the same defect as a chart title read as a source, in a
+# tier I had not thought to guard, which is the whole argument for guarding a
+# tier rather than trusting what it happens to contain.
+#
+# employment c-unemp is deliberately absent: its comment explains which internal
+# variable supplies the tail point, which is plumbing, not a publisher.
+CONFIRMED_COMMENTS = {
+    ("employment-dashboard.html", "grBarCur"),
+    ("energy-dashboard.html", "MA_NG"),
+    ("energy-dashboard.html", "GAS_US"),
+    ("immigration-dashboard.html", "ch-census:data"),
+    ("tax-budget-dashboard.html", "cumNatFood"),
+}
+
+
+# Where two charts share one card, the card's caption describes at most one of
+# them. These pairs were read 2026-12-21 and the shared caption genuinely covers
+# both: healthcare's two MassHealth enrolment views under one enrolment
+# snapshot, and its two DOI views under one annual report. ch-shelter-timeline
+# keeps the CTHRU spending caption because the spending chart is what it
+# describes.
+SHARED_CARD_OK = {
+    ("healthcare-dashboard.html", "c-mh-all"),
+    ("healthcare-dashboard.html", "c-mh-plan"),
+    ("healthcare-dashboard.html", "c-lic-trend"),
+    ("healthcare-dashboard.html", "c-mrb-out"),
+    ("immigration-dashboard.html", "ch-shelter-timeline"),
+}
+
+# A chart whose own card belongs to its neighbour, pointed at the statement the
+# page makes about ITS subject. The value is a needle, not the text: the page
+# still supplies the words.
+#
+# ch-shelter-families plots "Families in EA Shelter", a caseload, and shared a
+# card with ch-shelter-timeline, titled "MA Shelter System Spending, Actual
+# (CTHRU)". So a caseload series was recorded against an expenditure extract. A
+# third outside audit found it -- the exact neighbouring-statement failure the
+# section-tier guard was built for, arriving through the card tier instead,
+# because two canvases in one card are indistinguishable to a card walker.
+CARD_OVERRIDE = {
+    ("immigration-dashboard.html", "ch-shelter-families"): "Caseload and weekly cost",
+}
+
+
+def _is_source_comment(stmt, page, array):
+    """Does this script comment cite a source, or just label the chart?"""
+    t = " ".join((stmt or "").split())
+    if not t:
+        return False
+    return t.lower().startswith(("source", "sources")) or (page, array) in CONFIRMED_COMMENTS
+
+
 def _is_source_statement(stmt, page, cid):
     """Does this card text actually state a source?
 
@@ -464,7 +527,7 @@ STATED_TIERS = {
 
 def build(found, scripts):
     out = {}
-    html_cache, pos_cache = {}, {}
+    html_cache, pos_cache, share_cache = {}, {}, {}
     for page, array, values, occ in found:
         own = owners_of(page, array, scripts)
         kind = classify(values)
@@ -476,6 +539,19 @@ def build(found, scripts):
         cid, title, stmt, tier = chart_sources.resolve_with_comment(
             html_cache[page], array, pos,
             [(n, p) for n, p, _ in pos_cache[page]])
+        if page not in share_cache:
+            groups = {}
+            for c in chart_sources.chart_calls(html_cache[page]):
+                if c[4]:
+                    groups.setdefault(c[4], set()).add(c[0])
+            share_cache[page] = {cid for ids in groups.values() if len(ids) > 1
+                                 for cid in ids}
+        shared_card = cid in share_cache[page] and (page, cid) not in SHARED_CARD_OK
+        override = CARD_OVERRIDE.get((page, cid))
+        if override:
+            got = chart_sources.statement_containing(html_cache[page], override)
+            if got:
+                stmt, tier, shared_card = got, "card", False
         deferral = chart_sources.page_deferral(html_cache[page])
         pstmt = chart_sources.page_statement(html_cache[page])
         anchor = SHARED_COMMENT.get((page, array))
@@ -498,6 +574,15 @@ def build(found, scripts):
             # Decided before the tiers: asking where an axis label was
             # published is noise regardless of what statement sits near it.
             source, basis = f"not a measured figure ({kind})", "classified"
+        elif tier == "card" and shared_card:
+            # Two charts, one card: the caption describes at most one of them.
+            if deferral:
+                source = deferral
+                basis = ("page defers to the method ledger; this chart shares a card "
+                         "with another and the caption describes that one")
+            else:
+                source = "UNCONFIRMED"
+                basis = "shares a card with another chart, attribution ambiguous"
         elif tier == "card" and not _is_source_statement(stmt, page, cid):
             # The resolver found SOMETHING in the card but it does not read as a
             # source. That is how 118 Boston rows briefly recorded their chart
@@ -511,6 +596,14 @@ def build(found, scripts):
             else:
                 source = "UNCONFIRMED"
                 basis = "card text does not read as a source, needs review"
+        elif tier == "comment" and not _is_source_comment(stmt, page, array):
+            if deferral:
+                source = deferral
+                basis = ("page defers to the method ledger; the comment above the "
+                         "declaration labels the chart, it does not cite a source")
+            else:
+                source = "UNCONFIRMED"
+                basis = "script comment labels the chart, needs a source"
         elif tier in STATED_TIERS:
             # The page's own statement beats "written by its owner script".
             # An outside audit returned 12 rows as unsupportable for exactly
