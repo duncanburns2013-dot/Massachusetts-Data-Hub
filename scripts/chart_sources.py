@@ -113,11 +113,30 @@ class Tree(HTMLParser):
 
 
 def _call_end(s, start):
-    """End of a call expression, respecting nesting, quotes and escapes."""
+    """End of a call expression, respecting nesting, quotes, escapes and COMMENTS.
+
+    Comments matter because an apostrophe in one is not a quote. On 2026-12-21 a
+    comment reading "that year's LOWEST MONTH" was added above a chart call on
+    employment-dashboard.html. That lone apostrophe opened a string this scanner
+    never closed, so the call's end ran 24,665 characters past its real one and
+    swallowed nine later charts. Twenty-two series were then attributed to the
+    wrong chart and inherited a citation that was false for them.
+
+    Nothing failed. The run still exited 0 and reported every array accounted
+    for; the damage showed up only because the re-pin was read by eye. Any
+    apostrophe in any comment inside a chart call does this -- "the town's
+    share", "DESE's figure", "don't retype" -- so it is a trap for whoever edits
+    these pages next, not a one-off.
+
+    Swept the committed tree after fixing: no call span exceeds its plausible
+    length, so no live attribution was affected.
+    """
     depth = 0
     quote = None
     esc = False
-    for i in range(start, len(s)):
+    i = start
+    n = len(s)
+    while i < n:
         c = s[i]
         if quote:
             if esc:
@@ -126,6 +145,14 @@ def _call_end(s, start):
                 esc = True
             elif c == quote:
                 quote = None
+        elif c == "/" and i + 1 < n and s[i + 1] == "/":
+            j = s.find("\n", i)
+            i = n if j < 0 else j
+            continue
+        elif c == "/" and i + 1 < n and s[i + 1] == "*":
+            j = s.find("*/", i + 2)
+            i = n if j < 0 else j + 2
+            continue
         elif c in "'\"`":
             quote = c
         elif c == "(":
@@ -134,6 +161,7 @@ def _call_end(s, start):
             depth -= 1
             if depth == 0:
                 return i + 1
+        i += 1
     return len(s)
 
 

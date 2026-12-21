@@ -267,7 +267,7 @@ footer a:hover{color:var(--gold)}
   </div>
 
   <div class="chart-grid">
-    <div class="chart-card"><h3>Unemployment Rate Trajectory — MA vs. National (2019–2026)</h3><div class="chart-area"><canvas id="c-unemp"></canvas></div></div>
+    <div class="chart-card"><h3>Unemployment Rate Trajectory — MA vs. National (2019–2026)</h3><div class="chart-area"><canvas id="c-unemp"></canvas></div><div class="source">Source: BLS published annual averages — Massachusetts LAUS series LAUST250000000000003, national CPS series LNU04000000, read 21 December 2026. The final point is the current month, not an annual average. October 2025 was not collected during the federal shutdown, so the 2025 average rests on eleven months.</div></div>
     <div class="chart-card"><h3>Annual Net Job Growth (MA)</h3><div class="chart-area"><canvas id="c-jobs"></canvas></div></div>
   </div>
 
@@ -1618,13 +1618,22 @@ function initCharts(tab){
   switch(tab){
     case 'overview':
       sc('c-unemp',{type:'line',data:{
-        // Annual averages through 2025 are settled; the tail point is the current
-        // month and comes from the series (see urTail* above). It used to be a
+        // BLS published ANNUAL AVERAGES, period M13, read from the BLS API on
+        // 2026-12-21: Massachusetts LAUST250000000000003, national LNU04000000.
+        // The tail point is the current month and comes from the series (see
+        // urTail* above).
+        //
+        // Eight of these fourteen values were wrong before that read. The
+        // national 2019 figure was 3.5, which is the LOWEST MONTH of 2019 and
+        // not its average of 3.7. The Massachusetts 2019 figure was 2.9, a
+        // number that does not occur anywhere in 2019, whose range was 3.0 to
+        // 3.2. They were not pulled from BLS by any method. Do not retype
+        // these: query the two series above. It used to be a
         // hardcoded 'Apr 26' 4.7/4.3 drawn under a hero already reading 4.4%.
         labels:['2019','2020','2021','2022','2023','2024','2025'].concat(urTailK?[moS2(urTailK)]:[]),
         datasets:[
-          {label:'Massachusetts',data:[2.9,9.3,5.2,3.5,3.5,4.1,4.8].concat(urTailMA==null?[]:[urTailMA]),borderColor:R,backgroundColor:R+'18',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:R,borderWidth:2.5},
-          {label:'National',data:[3.5,8.1,5.4,3.6,3.6,4.0,4.4].concat(urTailK?[urTailNat]:[]),borderColor:B,backgroundColor:B+'18',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:B,borderWidth:2,borderDash:[5,3]}
+          {label:'Massachusetts',data:[3.0,9.3,5.3,3.7,3.5,4.0,4.5].concat(urTailMA==null?[]:[urTailMA]),borderColor:R,backgroundColor:R+'18',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:R,borderWidth:2.5},
+          {label:'National',data:[3.7,8.1,5.3,3.6,3.6,4.0,4.3].concat(urTailK?[urTailNat]:[]),borderColor:B,backgroundColor:B+'18',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:B,borderWidth:2,borderDash:[5,3]}
         ]},
         options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11}}}},scales:{y:{ticks:{callback:function(v){return v+'%'}},grid:{color:'rgba(0,0,0,0.04)'}},x:{grid:{display:false}}}}});
       // Annual bars are injected (Dec-to-Dec); the trailing-6-month bar is derived
