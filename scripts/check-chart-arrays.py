@@ -86,15 +86,22 @@ def fingerprint(values):
 
 
 def scan_pages():
-    """[(page, array, values)] for every numeric array in a <script> on a root page."""
-    found = []
+    """[(page, array, values, occurrence)] for every numeric array in a <script>.
+
+    The occurrence counter makes a repeated name on one page distinguishable;
+    see key().
+    """
+    found, seen = [], {}
     for page in sorted(REPO.glob("*.html")):
         src = page.read_text(encoding="utf-8", errors="replace")
         for block in SCRIPT.findall(src):
             for m in NAMED.finditer(block):
                 values = _values(m.group(2))
-                if values is not None:
-                    found.append((page.name, m.group(1), values))
+                if values is None:
+                    continue
+                tag = (page.name, m.group(1), len(values))
+                seen[tag] = seen.get(tag, 0) + 1
+                found.append((page.name, m.group(1), values, seen[tag]))
     return found
 
 
@@ -110,17 +117,29 @@ def load_scripts():
             if not p.name.startswith(("check-", "test-"))}
 
 
-def key(page, array, values):
-    # Two arrays on one page can share a name (pension-dashboard has two `natl`
-    # in separate chart scopes), so the length disambiguates them.
-    return f"{page}::{array}::{len(values)}"
+def key(page, array, values, occurrence):
+    """One key per OCCURRENCE, not per name.
+
+    The first cut keyed on page::array::length, assuming a repeated name would
+    differ in length. pension-dashboard.html has two `const natl=[...]` in
+    separate chart scopes, both 24 values, so both collapsed into one entry:
+    the manifest held 50 entries for 51 arrays while the run still printed
+    "51 ... every chart array matches its pin". An outside audit counted the
+    file and found the gap.
+
+    Today those two are identical, so one fingerprint happened to cover both.
+    Had they differed, --update would have recorded whichever came last and
+    the other would have failed on every run afterwards: a permanent false
+    alarm, which is how a check gets switched off.
+    """
+    return f"{page}::{array}::{len(values)}#{occurrence}"
 
 
 def build(found, scripts):
     out = {}
-    for page, array, values in found:
+    for page, array, values, occ in found:
         own = owners_of(page, array, scripts)
-        out[key(page, array, values)] = {
+        out[key(page, array, values, occ)] = {
             "page": page,
             "array": array,
             "values": len(values),
@@ -159,8 +178,8 @@ def main():
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     problems, seen, undocumented = [], set(), 0
 
-    for page, array, values in found:
-        k = key(page, array, values)
+    for page, array, values, occ in found:
+        k = key(page, array, values, occ)
         seen.add(k)
         entry = manifest.get(k)
         if entry is None:
@@ -188,7 +207,7 @@ def main():
 
     owned = sum(1 for e in manifest.values() if e.get("owner"))
     print(f"\n{len(found)} numeric chart arrays on "
-          f"{len({p for p, _, _ in found})} pages: {owned} written by a script, "
+          f"{len({p for p, _, _, _ in found})} pages: {owned} written by a script, "
           f"{undocumented} pinned but UNDOCUMENTED")
 
     if args.summary:
