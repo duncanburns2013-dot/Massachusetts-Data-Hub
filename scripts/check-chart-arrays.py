@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check-chart-arrays.py -- pin every numeric chart array on every page.
+r"""check-chart-arrays.py -- pin every numeric chart array on every page.
 
 WHY THIS EXISTS
 ---------------
@@ -228,9 +228,14 @@ CONFIRMED_SECTIONS = {
 # cannot drift apart"). Recorded as a judgement, pointed at the declaration the
 # comment governs rather than at its text, so rewording it still flows through.
 # ST_ABSENT_YTD is deliberately absent: it carries its own card statement.
+#
+# ST_ABSENT_CHG was removed 2026-12-21. An outside audit was right about it: the
+# comment names the statewide DESE series, and ST_ABSENT_CHG is a year-over-year
+# CHANGE derived from two of them. Naming the family does not say which two years
+# were subtracted, so the comment does not document the derivation. A level and a
+# difference are not the same claim, and I had grouped them as one.
 SHARED_COMMENT = {
     ("education-statewide.html", "ST_ABSENT"): "ST_GROUPS",
-    ("education-statewide.html", "ST_ABSENT_CHG"): "ST_GROUPS",
     ("education-statewide.html", "ST_GRAD"): "ST_GROUPS",
     ("education-statewide.html", "ST_DROP"): "ST_GROUPS",
     # The comment above MA_NG names both series in terms ("US_NG 2025 read 1.25
@@ -462,6 +467,16 @@ CONFIRMED_CARDS = {
 #
 # employment c-unemp is deliberately absent: its comment explains which internal
 # variable supplies the tail point, which is plumbing, not a publisher.
+# Charts whose preceding comment covers EVERY dataset they draw, not only the
+# declaration directly beneath it. Read 2026-12-21. immigration ch-census draws
+# two series and its comment opens "Both series read from Census's own NST-EST
+# files ... NST-EST2023-ALLDATA.csv and NST-EST2026-ALLDATA.csv": it names both
+# by file. The second dataset was falling to the page-wide deferral while that
+# citation sat ten lines above it.
+COMMENT_COVERS_CHART = {
+    ("immigration-dashboard.html", "ch-census"),
+}
+
 CONFIRMED_COMMENTS = {
     ("employment-dashboard.html", "grBarCur"),
     ("energy-dashboard.html", "MA_NG"),
@@ -537,7 +552,7 @@ STATED_TIERS = {
 
 def build(found, scripts):
     out = {}
-    html_cache, pos_cache, share_cache = {}, {}, {}
+    html_cache, pos_cache, share_cache, comment_cache = {}, {}, {}, {}
     for page, array, values, occ in found:
         own = owners_of(page, array, scripts)
         kind = classify(values, plotted=":" in array)
@@ -562,6 +577,12 @@ def build(found, scripts):
             got = chart_sources.statement_containing(html_cache[page], override)
             if got:
                 stmt, tier, shared_card = got, "card", False
+        if tier == "comment" and (page, cid) in COMMENT_COVERS_CHART:
+            comment_cache[(page, cid)] = stmt
+        elif (page, cid) in COMMENT_COVERS_CHART and tier not in STATED_TIERS:
+            held = comment_cache.get((page, cid))
+            if held:
+                stmt, tier = held, "comment"
         deferral = chart_sources.page_deferral(html_cache[page])
         pstmt = chart_sources.page_statement(html_cache[page])
         anchor = SHARED_COMMENT.get((page, array))
