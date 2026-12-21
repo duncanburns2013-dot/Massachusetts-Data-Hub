@@ -954,7 +954,7 @@ tr:hover td{background:var(--surface)}
 <p class="sub">Official data from Census Bureau, CBP, ICE, IRS, DHS, CBO &bull; Border data through <span data-field="page-updated">Oct 2026</span></p>
 <div class="stat-row">
 <div class="stat-box"><div class="num" style="color:#f87171">10.8M</div><div class="lbl">Biden Encounters</div></div>
-<div class="stat-box"><div class="num" style="color:#60a5fa">7.4M</div><div class="lbl">Net Stayed (est)</div></div>
+<div class="stat-box"><div class="num" style="color:#60a5fa">7.05M</div><div class="lbl">Net Int'l Migration, 2021&ndash;24 (Census)</div></div>
 <div class="stat-box"><div class="num" style="color:#34d399">-84%</div><div class="lbl">SW Border Patrol, FY25 v FY24</div></div>
 <!-- Written by update-domestic-migration.py from the Census components-of-change
      file. It was "137K / MA Residents Left" - no period, no source, no Method
@@ -1964,17 +1964,18 @@ FY2024 was appropriated <span data-field="fy2024-enacted-inline">$627.9M</span> 
 <tr><th></th><th>Obama (8yr)</th><th>Trump 1.0 (4yr)</th><th>Biden (4yr)</th><th>Trump 2.0</th></tr>
 <tr><td><strong>Encounters</strong></td><td>~4.5M</td><td>~3.0M</td><td style="color:var(--accent);font-weight:700">~10.8M</td><td>↓84% (USBP only)†</td></tr>
 <tr><td><strong>Interior Removals</strong></td><td>~1.8M</td><td>~0.5M</td><td>~0.6M</td><td>~340K (MPI est.)</td></tr>
-<tr><td><strong>Net Stayed</strong></td><td>~-0.3M</td><td>~0.9M</td><td style="color:var(--accent);font-weight:700">~7.4M</td><td>TBD</td></tr>
-<tr><td><strong>Ratio In:Out</strong></td><td>0.9:1</td><td>2.8:1</td><td style="color:var(--accent);font-weight:700">13:1</td><td>TBD</td></tr>
+<tr><td><strong>Net Stayed</strong></td><td>~-0.3M&Dagger;</td><td>~0.9M&Dagger;</td><td style="color:var(--accent);font-weight:700">~7.05M</td><td>TBD</td></tr>
+<tr><td><strong>Ratio In:Out</strong></td><td>0.9:1&Dagger;</td><td>2.8:1&Dagger;</td><td style="color:var(--accent);font-weight:700">18:1</td><td>TBD</td></tr>
 <tr><td><strong>NIM (Census)</strong></td><td>~1.0M/yr</td><td>~1.0M/yr</td><td style="color:var(--accent);font-weight:700">Peak 2.7M</td><td>1.26M &rarr; <strong>-28,344</strong></td></tr>
 <tr><td><strong>USBP Releases</strong></td><td>Low</td><td>Low</td><td style="color:var(--accent);font-weight:700">62K+/mo</td><td style="color:var(--green);font-weight:700">0/mo (7 mos)</td></tr>
 </table>
 <p class="src">*Obama includes "returns" (voluntary). Interior-only: Obama ~1.5-2M | Trump ~0.5M | Biden ~0.15-0.6M. Trump 2.0 ICE est. from MPI FY2025.<br>
-†The first three encounter columns are multi-year totals on a <em>total</em> (USBP + OFO) basis; the Trump 2.0 cell is the Border Patrol component only, so it is the narrower quantity. The 84% is Border Patrol apprehensions at the Southwest border, FY2025 (237,538) against FY2024 (1,530,523) — a fall of 84.5% on that basis. On the total basis, now that CBP's SBO export supplies the OFO component for both years, FY2025 (443,671) against FY2024 (2,135,005) is a fall of 79.2% — a real difference, which is why the two are labelled separately rather than mixed.</p>
+†The first three encounter columns are multi-year totals on a <em>total</em> (USBP + OFO) basis; the Trump 2.0 cell is the Border Patrol component only, so it is the narrower quantity. The 84% is Border Patrol apprehensions at the Southwest border, FY2025 (237,538) against FY2024 (1,530,523) — a fall of 84.5% on that basis. On the total basis, now that CBP's SBO export supplies the OFO component for both years, FY2025 (443,671) against FY2024 (2,135,005) is a fall of 79.2% — a real difference, which is why the two are labelled separately rather than mixed.<br>
+&Dagger; The Biden <em>Net Stayed</em> cell is Census net international migration for calendar 2021&ndash;24 (Vintage 2026, NST-EST2026, United States row), and the Biden <em>Ratio</em> cell is the two rows above it divided. The Obama and Trump 1.0 cells in both rows are carried from an earlier calculation whose inputs this project has not re-derived and which does not reproduce from the encounter and removal figures printed above them. They are not on the same basis as the Biden cells; read the rows as separate estimates, not a comparable series.</p>
 </div>
 <div class="card">
 <h3>The Math</h3>
-<div class="callout callout-red"><strong>Under Biden:</strong> ~10.8M encountered nationwide. ~600K interior removals. = ~7.4M net stayed in the US.</div>
+<div class="callout callout-red"><strong>Under Biden:</strong> ~10.8M nationwide encounters, FY2021&ndash;24. An encounter is an event, not a person who entered and stayed: the total includes Title 42 expulsions, repeat crossings by the same person, and people turned back at ports of entry, so subtracting removals from it does not give a net. Census measures the net directly. Net international migration for calendar 2021&ndash;24 sums to <strong>7,046,633</strong> (Vintage 2026, NST-EST2026 components of change, United States row, read 2026-12-17), counting lawful and unlawful arrivals together and already net of departures. This page previously printed "~7.4M net stayed" as 10.8M minus 600K, which is not what those two figures subtract to.</div>
 <div class="callout callout-blue"><strong>Census Vintage 2026 (Dec 17, 2026):</strong> net international migration peaked at 2.73M in 2024, fell to 1.26M in 2025, and turned <strong>negative in 2026 at -28,344</strong> &mdash; the first net outflow in the series. The US still grew, by 507,881 (0.15%), on natural increase alone.</div>
 <div class="callout callout-yellow"><strong>Trump 2.0:</strong> FY2025 Southwest Border apprehensions fell to 237,538 — <strong>lowest since 1970</strong> — down 84% from 1,530,523 in FY2024 (CBP). USBP recorded zero releases for eight consecutive months as of DHS's January 2026 statement.</div>
 <div class="callout callout-green"><strong>FY2027 so far:</strong> Oct 2026 = <strong>8,288</strong> Border Patrol apprehensions at the Southwest border (10,581 nationwide) in the fiscal year's first month. Adding 3,155 port-of-entry (OFO) inadmissibles brings the Southwest total to <strong>11,443</strong> (CBP nationwide encounters export).</div>
@@ -2005,7 +2006,7 @@ FY2024 was appropriated <span data-field="fy2024-enacted-inline">$627.9M</span> 
 <div class="chart-wrap"><canvas id="ch-inout-out"></canvas></div>
 </div>
 </div>
-<div class="callout callout-red" style="margin-top:1.2rem"><strong>Biden era:</strong> ~10.8M encountered, ~600K interior removals over 4 years = 13:1 ratio.</div>
+<div class="callout callout-red" style="margin-top:1.2rem"><strong>Biden era:</strong> ~10.8M encounters against ~600K interior removals over four years, a ratio of about <strong>18:1</strong> on those two figures. Encounters count events rather than unique people, so read it as an order of magnitude, not a per-person rate.</div>
 <div class="callout callout-blue" style="margin-top:.4rem"><strong>Trump 2.0 (FY2025):</strong> MPI estimates ~340K ICE deportations — 25% above FY2024's 271K, but below Biden's combined ICE+CBP total of 685K. Interior deportations quadrupled from pre-inauguration levels. DHS claimed 2M+ "removed or self-deported" — CMS called the self-deportation figure a "self-serving fantasy."</div>
 </div>
 

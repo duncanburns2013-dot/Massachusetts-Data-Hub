@@ -112,7 +112,7 @@ vintage step.
 |--------|--------|--------|----------|
 | Entered (FY2021-24) | ~8M | CBP + Census | ⏳ re-read by 2027-01-31 — CBP plus Census, re-derive |
 | Interior removals (Biden admin) | ~600K (~150K/yr) | ICE ERO | ⏳ re-read by 2027-01-31 — ICE ERO annual report |
-| Net remaining | ~7.4M | Calculated | ⏳ re-read by 2027-01-31 — derived from the two rows above |
+| Net international migration (2021-24) | 7,046,633 | Census NST-EST2026, United States row, read 2026-12-17 | Published and already net of departures; replaced the derived ~7.4M, which subtracted 600K removals from 10.8M encounters and did not reproduce |
 
 ### National — Fiscal Impact
 
