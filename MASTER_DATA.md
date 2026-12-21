@@ -112,7 +112,10 @@ vintage step.
 |--------|--------|--------|----------|
 | Entered (FY2021-24) | ~8M | CBP + Census | ⏳ re-read by 2027-01-31 — CBP plus Census, re-derive |
 | Interior removals (Biden admin) | ~600K (~150K/yr) | ICE ERO | ⏳ re-read by 2027-01-31 — ICE ERO annual report |
-| Net international migration (2021-24) | 7,046,633 | Census NST-EST2026, United States row, read 2026-12-17 | Published and already net of departures; replaced the derived ~7.4M, which subtracted 600K removals from 10.8M encounters and did not reproduce |
+| Net int'l migration, Obama term | 6,702,811 (924,525/yr) | Census NST-EST2020, United States row, INTERNATIONALMIG2010-2017, downloaded 2026-12-21 | Apr 2010-Jun 2017 only, 7.25 of 8 years; Jan 2009-Mar 2010 is in the 2000s vintage, not published at the reachable national components-of-change paths |
+| Net int'l migration, Trump 1.0 term | 2,141,549 (535,387/yr) | Census NST-EST2020 (est. yrs 2018-2020) + NST-EST2026 (est. yr 2021), United States row, downloaded 2026-12-21 | Jul 2017-Jun 2021, full term window; the two vintages abut at 30 Jun 2020 with no gap and no overlap |
+| Net int'l migration, Biden term | 7,927,008 (1,981,752/yr) | Census NST-EST2026, United States row, INTERNATIONALMIG2022-2025, verified against the file 2026-12-21 | Jul 2021-Jun 2025, full term window, single vintage. Replaced a derived ~7.4M (10.8M encounters minus 600K removals, which does not subtract to 7.4M) and then a 7,046,633 that used estimate years 2021-24, i.e. Jul 2020-Jun 2024, six months early for the term |
+| Net int'l migration, Trump 2.0 to date | -28,344 | Census NST-EST2026, United States row, INTERNATIONALMIG2026, verified 2026-12-21 | Jul 2025-Jun 2026, one year of four; the first net outflow in the series |
 
 ### National — Fiscal Impact
 
