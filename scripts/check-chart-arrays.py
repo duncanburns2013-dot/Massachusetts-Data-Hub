@@ -63,6 +63,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import chart_sources
+
 REPO = Path(__file__).resolve().parent.parent
 MANIFEST = REPO / "data" / "chart-array-owners.json"
 
@@ -79,6 +82,26 @@ def _values(body):
     if len(items) < MIN_VALUES or not all(NUM.match(x) for x in items):
         return None
     return items
+
+
+def classify(values):
+    """Not every numeric array is a published figure.
+
+    An outside review flagged this: the first cut demanded a source for
+    `RY`/`BY` (2004, 2005, 2006 ... axis labels) and for `LEVELS`
+    ([50000 ... 1000000], the income brackets a model is evaluated at). Asking
+    where a year label was published is noise, and noise is what gets a check
+    switched off.
+    """
+    nums = [float(v) for v in values]
+    if len(nums) > 1 and all(n.is_integer() and 1900 <= n <= 2100 for n in nums) \
+            and all(nums[i + 1] - nums[i] == 1 for i in range(len(nums) - 1)):
+        return "year-labels"
+    if len(nums) > 2 and all(n.is_integer() and n >= 1000 for n in nums) \
+            and all(nums[i + 1] > nums[i] for i in range(len(nums) - 1)) \
+            and all(n % 1000 == 0 for n in nums):
+        return "model-inputs"
+    return "series"
 
 
 def fingerprint(values):
@@ -135,16 +158,58 @@ def key(page, array, values, occurrence):
     return f"{page}::{array}::{len(values)}#{occurrence}"
 
 
+def _declaration_positions(html):
+    """[(name, offset)] for every numeric array declared in a <script>."""
+    out = []
+    for block in re.finditer(r"<script\b[^>]*>(.*?)</script>", html, re.S | re.I):
+        for m in NAMED.finditer(block.group(1)):
+            vals = _values(m.group(2))
+            if vals is not None:
+                out.append((m.group(1), block.start(1) + m.start(), len(vals)))
+    return out
+
+
 def build(found, scripts):
     out = {}
+    html_cache, pos_cache = {}, {}
     for page, array, values, occ in found:
         own = owners_of(page, array, scripts)
+        kind = classify(values)
+        if page not in html_cache:
+            html_cache[page] = (REPO / page).read_text(encoding="utf-8-sig", errors="replace")
+            pos_cache[page] = _declaration_positions(html_cache[page])
+        same = [p for n, p, ln in pos_cache[page] if n == array and ln == len(values)]
+        pos = same[min(occ, len(same)) - 1] if same else 0
+        cid, title, stmt, tier = chart_sources.resolve(
+            html_cache[page], array, pos,
+            [(n, p) for n, p, _ in pos_cache[page]])
+        if kind != "series":
+            # Decided before the tiers: asking where an axis label was
+            # published is noise regardless of what statement sits near it.
+            source, basis = f"not a measured figure ({kind})", "classified"
+        elif own:
+            source, basis = "written by its owner script", "owner-script"
+        elif tier == "card":
+            source, basis = stmt, "page states it in the chart's own card"
+        elif tier == "section":
+            # Deliberately NOT recorded as the source. A section statement can
+            # cover several charts and need not describe this array: on
+            # education-statewide it picked up a note belonging to a different
+            # card. Confirm by eye, then promote it by hand.
+            source, basis = "UNCONFIRMED", "nearest section statement, needs review"
+        else:
+            source, basis = "UNDOCUMENTED", "no statement found"
         out[key(page, array, values, occ)] = {
             "page": page,
             "array": array,
             "values": len(values),
             "owner": own[0] if own else None,
-            "source": "written by its owner script" if own else "UNDOCUMENTED",
+            "kind": kind,
+            "chart": cid,
+            "chartTitle": title or None,
+            "source": source,
+            "basis": basis,
+            "sectionStatement": stmt[:400] if (tier == "section" and not own) else None,
             "fingerprint": fingerprint(values),
         }
     return out
