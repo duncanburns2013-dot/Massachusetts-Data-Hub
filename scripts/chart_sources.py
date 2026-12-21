@@ -33,7 +33,33 @@ including the two same-named `natl` arrays landing on different charts.
 from html.parser import HTMLParser
 import re
 
-CAPTION_CLASSES = ("src", "source")
+# Every class the site actually uses for a per-element source statement.
+#
+# This list was TWO names until 2026-12-20, and that is why 54 arrays recorded
+# UNDOCUMENTED: healthcare-dashboard.html states a source on nearly every card
+# and chart, in card-src / dc-src / hl-src / info-src / sc-src, and the resolver
+# could not see any of them. Same mistake as the named-only array scan -- a
+# closed list guessed from two pages, applied to fifteen.
+#
+# Derived by listing every class on every page whose element text begins
+# "Source"/"Sources" and keeping those that hold a statement rather than a
+# heading. Deliberately excluded, because they are labels or whole sections and
+# would attach a page-level list to a specific array: footer ("Sources:"),
+# tab-btn ("Sources" tab), mk-h3 ("Sources and transport"), card ("Sources for
+# every input"), section ("Source ledger"), cm (a bare "Source").
+#
+# `cd` is excluded too, and it is the instructive one. It appeared in the
+# derivation, so the first cut added it -- and all 118 all-things-boston rows
+# flipped from UNCONFIRMED to "sourced", with their CHART TITLES recorded as
+# their sources ("Office of New Bostonians -- Growth"). `cd` is that page's
+# chart card, a CARD_CLASS, so _caption_in matched the card itself and returned
+# its whole text. A title read as provenance is worse than a blank, because it
+# looks answered. Hence skip_self below.
+#
+# Re-derive it after adding a page, with the one-liner in the commit that
+# introduced this comment. Do not extend it from memory.
+CAPTION_CLASSES = ("src", "source", "card-src", "dc-src", "hl-src", "info-src",
+                   "sc-src", "sec-desc", "note")
 CARD_CLASSES = ("chart-card", "cd", "card", "section")
 CALL = re.compile(r"""\b(?:sc|safeChart|new\s+Chart)\s*\(\s*"""
                   r"""(?:['"]([^'"]+)['"]|document\.getElementById\(\s*['"]([^'"]+)['"]\s*\))""")
@@ -112,7 +138,14 @@ def _call_end(s, start):
 
 
 def _caption_in(node):
+    """The source statement inside a card. Never the card's own text.
+
+    A card is not its own caption: matching self returns title + note + caption
+    as one blob and records a chart title as provenance. See CAPTION_CLASSES.
+    """
     for x in node.walk():
+        if x is node:
+            continue
         if any(x.cls(c) for c in CAPTION_CLASSES):
             t = x.text()
             if t:
@@ -235,6 +268,31 @@ def text_sink_statement(html, name, pos, window=2500):
                 return cap, sink.group(1)
             node = node.parent
     return "", None
+
+
+DEFERRAL = re.compile(
+    r"""class=["'][^"']*\bmsrc\b[^"']*["'][^>]*>(.*?)</""", re.S | re.I)
+
+
+def page_deferral(html):
+    """The page's standing pointer to the method ledger, or "".
+
+    Every dashboard carries one: "Every figure on this page is listed with its
+    source in the <Energy> section of the method". That is real provenance --
+    method.html holds the per-figure ledger with publisher, URL and re-read date
+    -- but it is page-wide, so it ranks below anything stated on the chart
+    itself. Used in place of a bare UNCONFIRMED, never in place of a caption.
+
+    The pointer is only as good as its anchor, so
+    test-method-deferrals-resolve.py asserts every one of them lands on a real
+    heading in method.html. A deferral to a renamed section is worse than none:
+    it reads as sourced and leads nowhere.
+    """
+    m = DEFERRAL.search(html)
+    if not m:
+        return ""
+    text = " ".join(re.sub(r"<[^>]+>", " ", m.group(1)).split())
+    return text if "method" in text.lower() else ""
 
 
 def resolve_with_comment(html, name, pos, all_positions):

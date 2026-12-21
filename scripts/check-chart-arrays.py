@@ -144,6 +144,11 @@ CONFIRMED_SECTIONS = {
     ("all-things-boston.html", "h8"),    # tax bill at $800K <- Residential & Commercial Tax Rates
     ("all-things-boston.html", "s4"),    # 311 resolution    <- data.boston.gov 311 Service Requests
     ("all-things-boston.html", "s6"),    # 311 share > 30d   <- same 311 extract
+    # Read in full and subject-matched 2026-12-20. Each names the publisher, the
+    # document, and the date it was read; no card caption exists above them.
+    ("all-things-haverhill.html", "a4"),   # cherry sheet aid  <- DOR DLS, Cherry Sheet Detail by Program
+    ("all-things-haverhill.html", "b1"),   # where money goes  <- Haverhill FY2026/FY2027 budgets, audited FY2025
+    ("all-things-haverhill.html", "pn8"),  # benefits paid     <- Haverhill Retirement System valuation + PERAC
     ("all-things-boston.html", "pp2"),   # net pension liab. <- Boston ACFR FY2025, pp. 61 and 78
 }
 
@@ -197,6 +202,14 @@ def fingerprint(values):
     return hashlib.sha256(",".join(values).encode()).hexdigest()[:16]
 
 
+# Pages whose arrays are demonstration data, not figures. template.html plots
+# "Trend A" = [10, 12, 15, 14, 18, 20] under the heading "Dashboard Title Here".
+# Asking where that was published is the same noise as asking it of a year
+# label. It IS served at /template.html, which is worth deciding about
+# separately -- excluding it here does not unpublish it.
+SCAFFOLDS = {"template.html"}
+
+
 def _arrays_in(html):
     """[(label, offset, values)] for every numeric array in a <script>.
 
@@ -248,6 +261,8 @@ def scan_pages():
     """
     found, seen = [], {}
     for page in sorted(REPO.glob("*.html")):
+        if page.name in SCAFFOLDS:
+            continue
         src = page.read_text(encoding="utf-8", errors="replace")
         for label, _pos, values in _arrays_in(src):
             tag = (page.name, label, len(values))
@@ -295,6 +310,20 @@ def _declaration_positions(html):
     return [(label, pos, len(vals)) for label, pos, vals in _arrays_in(html)]
 
 
+def _is_source_statement(stmt, title):
+    """Does this card text actually state a source?
+
+    Every card-tier statement on every page today opens with "Source"/"Sources"
+    (healthcare's sec-desc opens "Source of record:"). A card caption that does
+    not, or that merely repeats the chart title, is a misresolution. Checked
+    rather than assumed, because assuming it is what produced the bug above.
+    """
+    t = " ".join((stmt or "").split())
+    if not t or t.lower().startswith(("source", "sources")):
+        return bool(t)
+    return not t.startswith(" ".join((title or "").split())[:40] or "\0")
+
+
 # Tiers where the PAGE itself states a source. Preferred over an owner script;
 # see the note in build().
 STATED_TIERS = {
@@ -318,6 +347,7 @@ def build(found, scripts):
         cid, title, stmt, tier = chart_sources.resolve_with_comment(
             html_cache[page], array, pos,
             [(n, p) for n, p, _ in pos_cache[page]])
+        deferral = chart_sources.page_deferral(html_cache[page])
         anchor = SHARED_COMMENT.get((page, array))
         if anchor and tier not in STATED_TIERS:
             apos = next((p for n, p, _ in pos_cache[page] if n == anchor), None)
@@ -338,6 +368,13 @@ def build(found, scripts):
             # Decided before the tiers: asking where an axis label was
             # published is noise regardless of what statement sits near it.
             source, basis = f"not a measured figure ({kind})", "classified"
+        elif tier == "card" and not _is_source_statement(stmt, title):
+            # The resolver found SOMETHING in the card but it does not read as a
+            # source. That is how 118 Boston rows briefly recorded their chart
+            # titles as provenance: a caption class that was really the card
+            # container. Demote rather than record it -- a title that looks like
+            # an answer is worse than a blank that asks for one.
+            source, basis = "UNCONFIRMED", "card text does not read as a source, needs review"
         elif tier in STATED_TIERS:
             # The page's own statement beats "written by its owner script".
             # An outside audit returned 12 rows as unsupportable for exactly
@@ -359,8 +396,14 @@ def build(found, scripts):
             # card. Confirm by eye, then promote it by hand.
             if (page, cid) in CONFIRMED_SECTIONS:
                 source, basis = stmt, "section statement, subject-checked 2026-12-20"
+            elif deferral:
+                source = deferral
+                basis = ("page defers to the method ledger; the nearest section "
+                         "statement is narrative, not a source")
             else:
                 source, basis = "UNCONFIRMED", "nearest section statement, needs review"
+        elif deferral:
+            source, basis = deferral, "page defers to the method ledger"
         else:
             source, basis = "UNDOCUMENTED", "no statement found"
         out[key(page, array, values, occ)] = {
@@ -435,9 +478,17 @@ def main():
                                       "and no longer on the page"))
 
     owned = sum(1 for e in manifest.values() if e.get("owner"))
+    deferred = sum(1 for e in manifest.values() if "method ledger" in (e.get("basis") or ""))
+    unconfirmed = sum(1 for e in manifest.values() if e.get("source") == "UNCONFIRMED")
     print(f"\n{len(found)} numeric chart arrays on "
           f"{len({p for p, _, _, _ in found})} pages: {owned} written by a script, "
           f"{undocumented} pinned but UNDOCUMENTED")
+    # Printed every run on purpose. A page-wide deferral to the method ledger is
+    # real provenance but it is not a statement on the chart, and a count that
+    # only ever shows UNDOCUMENTED would let 164 of those read as fully sourced.
+    print(f"{deferred} rely on the page's method-ledger deferral rather than a "
+          f"statement on the chart itself; {unconfirmed} UNCONFIRMED against a "
+          f"section statement needing subject review")
 
     if args.summary:
         return 0

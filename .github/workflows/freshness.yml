@@ -106,7 +106,7 @@ jobs:
       # because check-cross-page strips <script>, this step never enters it,
       # and check-consistency compares feeds to the register, not page arrays.
       #
-      # Unlike the step above this is NOT a ratchet: all 51 arrays are pinned,
+      # Unlike the step above this is NOT a ratchet: every array is pinned,
       # so a change to any of them is a failure until someone re-pins. An
       # updater that legitimately rewrote its arrays re-pins in its own job
       # (see update-energy-data.yml); a change with no updater behind it is a
@@ -114,6 +114,15 @@ jobs:
       - name: Check chart arrays match their pins
         if: always()
         run: python scripts/check-chart-arrays.py
+
+      # 164 of those arrays have no source statement on the chart itself. Their
+      # recorded provenance is the page's standing "see the <X> section of the
+      # method" pointer, which is only provenance while the anchor exists. A
+      # renamed method.html heading would break nothing visible and silently
+      # void all 164, so the pointer is tested, not trusted.
+      - name: Check method-ledger deferrals resolve
+        if: always()
+        run: python scripts/test-method-deferrals-resolve.py
 
       # Third question, and the one neither check above can ask: does what we
       # PUBLISH agree with what we FETCHED? MASTER_DATA.md marks rows 🔄 meaning
