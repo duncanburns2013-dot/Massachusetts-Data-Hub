@@ -142,7 +142,7 @@ tbody tr:hover{background:rgba(15,41,66,.02)}
 <div class="summary-row">
 <div class="sc red"><div class="sc-label">Office Vacancy (Q2 2026)</div><div class="sc-val red">19.0%</div><div class="sc-ctx">C&W — up 30 bps QoQ</div></div>
 <div class="sc amber"><div class="sc-label">Downtown Boston</div><div class="sc-val amber">20.8%</div><div class="sc-ctx">Q2 2026 · +40 bps QoQ</div></div>
-<div class="sc red"><div class="sc-label">CMBS Office Delinquency</div><div class="sc-val red">12.16%</div><div class="sc-ctx">National — Trepp, Sep 2026</div></div>
+<div class="sc red"><div class="sc-label">CMBS Office Delinquency</div><div class="sc-val red">11.87%</div><div class="sc-ctx">National — Trepp, Nov 2026</div></div>
 <div class="sc red"><div class="sc-label">Comm. Assessments</div><div class="sc-val red">−$0.8B</div><div class="sc-ctx">FY2026 — first decline in decade</div></div>
 <div class="sc amber"><div class="sc-label">Sale Discounts</div><div class="sc-val amber">31–62%</div><div class="sc-ctx">Major 2025 sales vs. prior value</div></div>
 </div>
@@ -212,7 +212,7 @@ tbody tr:hover{background:rgba(15,41,66,.02)}
 <div class="tab-panel" id="t-cmbs"><div class="section">
 <div class="sec-title">CMBS & Financial Distress</div>
 <div class="sec-desc">Office CMBS delinquency hit 12.34% in January 2026 — a historic high — with $957B in loans maturing in 2025</div>
-<div class="hl"><div class="hl-label">⚠️ CMBS Office Delinquency at Historic High</div><div class="hl-val">12.16% — September 2026 (up from 1.6% pre-COVID)</div><div class="hl-ctx">Overall CRE CMBS delinquency: 8.02%, up from 7.30% end of 2025</div></div>
+<div class="hl"><div class="hl-label">⚠️ CMBS Office Delinquency Off Its Peak, Still Seven Times Pre-COVID</div><div class="hl-val">11.87% — November 2026, down 46 basis points (1.6% pre-COVID)</div><div class="hl-ctx">Overall CRE CMBS delinquency: 7.73%, a second straight monthly fall from September’s 8.02% peak, against 7.30% at the end of 2025</div></div>
 <div class="grid-2">
 <div class="card"><div class="card-title">CMBS Delinquency Trend</div><div class="card-sub">Office sector — spiraling since 2022</div><div class="card-canvas"><canvas id="c-cmbs"></canvas></div></div>
 <div class="card"><div class="card-title">CRE Loan Maturities</div><div class="card-sub">$2.5 trillion maturing 2025–2027</div><div class="card-canvas"><canvas id="c-mat"></canvas></div></div>
@@ -311,7 +311,7 @@ tbody tr:hover{background:rgba(15,41,66,.02)}
 </div></div>
 
 <div class="footer">
-<p><strong>Sources:</strong> Cushman & Wakefield Q2 2026 MarketBeat (Boston 19.0%, CBD 20.8%) and Q3 2026 national (US 19.8%) · Colliers Q2 2026 (Boston 23.7%) · CBRE Q3 2026 (Downtown 18.5%, Suburban 21.6%) · Trepp CMBS Sep 2026 (office 12.16%, all-property 8.02%) · MBA maturities · Newmark · Downtown Boston Alliance · Boston Assessing Dept FY2016-FY2026 · MLS PIN</p><p style="margin-top:8px;font-size:0.78rem;color:#8e95a2">Checked Oct 14, 2026. Boston vacancy is C&amp;W Q2 2026 (its Q3 Boston report was not yet out); class, suburban, peer-city and leasing figures are CBRE Q3 2026; downtown recovery is Newmark / Downtown Boston Alliance; CMBS is Trepp September 2026. Industrial figures are still labelled Q1 2026. Vacancy definitions differ by brokerage — C&amp;W 19.0%, CBRE 18.5% downtown and Colliers 23.7% all describe the same market on different footprints.</p>
+<p><strong>Sources:</strong> Cushman & Wakefield Q2 2026 MarketBeat (Boston 19.0%, CBD 20.8%) and Q3 2026 national (US 19.8%) · Colliers Q2 2026 (Boston 23.7%) · CBRE Q3 2026 (Downtown 18.5%, Suburban 21.6%) · Trepp CMBS Nov 2026 (office 11.87%, all-property 7.73%) · MBA maturities · Newmark · Downtown Boston Alliance · Boston Assessing Dept FY2016-FY2026 · MLS PIN</p><p style="margin-top:8px;font-size:0.78rem;color:#8e95a2">Checked Oct 14, 2026. Boston vacancy is C&amp;W Q2 2026 (its Q3 Boston report was not yet out); class, suburban, peer-city and leasing figures are CBRE Q3 2026; downtown recovery is Newmark / Downtown Boston Alliance; CMBS is Trepp November 2026, published 1 Dec 2026 and read from Trepp’s own report on 2026-12-21; it had been left on September until then. No December report exists yet, as Trepp publishes each month at the start of the next. Industrial figures are still labelled Q1 2026. Vacancy definitions differ by brokerage — C&amp;W 19.0%, CBRE 18.5% downtown and Colliers 23.7% all describe the same market on different footprints.</p>
 <!-- No "Updated <Month>" here. Nothing refreshes this page, so that line could
      only ever decay into a false currency claim -- it sat at "May 2026" until
      August. The vintage that matters is each source's own, stated above. -->
@@ -339,7 +339,7 @@ new Chart(document.getElementById('c-dwn'),{type:'line',data:{labels:['Q2 24\n(P
 new Chart(document.getElementById('c-rec'),{type:'bar',data:{labels:['Vacancy Drop\nfrom Peak','Retail Vacancy\nDrop','Sublease\nDrop YoY','Industrial\nLeasing +YoY'],datasets:[{data:[3.2,50,1.0,36],backgroundColor:[G+'cc',G+'99',G+'cc',B+'cc'],borderColor:[G,G,G,B],borderWidth:2,borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true},x:{grid:{display:false}}}}});
 break;
 case 'cmbs':
-new Chart(document.getElementById('c-cmbs'),{type:'line',data:{labels:['2019','2020','2021','2022','2023','2024','2025','Sep 26'],datasets:[{label:'Office CMBS',data:[1.6,3.2,2.53,2.5,5.82,11.01,11.31,12.16],borderColor:R,backgroundColor:R+'22',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:R},{label:'All CRE CMBS',data:[2.3,7.81,4.57,3.04,4.51,6.57,7.30,8.02],borderColor:Y,backgroundColor:Y+'22',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:Y}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,max:13,ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}}});
+new Chart(document.getElementById('c-cmbs'),{type:'line',data:{labels:['2019','2020','2021','2022','2023','2024','2025','Nov 26'],datasets:[{label:'Office CMBS',data:[1.6,3.2,2.53,2.5,5.82,11.01,11.31,11.87],borderColor:R,backgroundColor:R+'22',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:R},{label:'All CRE CMBS',data:[2.3,7.81,4.57,3.04,4.51,6.57,7.30,7.73],borderColor:Y,backgroundColor:Y+'22',fill:true,tension:.3,pointRadius:5,pointBackgroundColor:Y}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}},scales:{y:{beginAtZero:true,max:13,ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}}});
 new Chart(document.getElementById('c-mat'),{type:'bar',data:{labels:['2025','2026','2027'],datasets:[{label:'Maturing CRE Loans',data:[957,875,652],backgroundColor:[R+'cc',Y+'cc',Y+'99'],borderColor:[R,Y,Y],borderWidth:2,borderRadius:8}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'$'+c.raw+'B'}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>'$'+v+'B'}},x:{grid:{display:false}}}}});
 break;
 case 'sales':
