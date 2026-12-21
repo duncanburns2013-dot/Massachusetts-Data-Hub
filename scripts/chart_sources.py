@@ -270,6 +270,45 @@ def text_sink_statement(html, name, pos, window=2500):
     return "", None
 
 
+HIST_PROV_P = re.compile(r"<p\b[^>]*>(?=[^<]*<span[^>]*id=[\"']hist-prov)(.*?)</p>", re.S | re.I)
+HIST_PROV_CONST = re.compile(r"""HIST_PROV\s*=\s*['"](.*?)['"]\s*;""", re.S)
+
+
+def page_statement(html):
+    """A page-level provenance paragraph naming the publisher and the basis, or "".
+
+    ma-housing-dashboard.html and haverhill-market-report.html carry no per-chart
+    captions, and the first read of this said they needed some written. They do
+    not. Both already print, and update-mls-figures.py maintains:
+
+        Historical years (2014-2025) are closed-sale aggregates queried from
+        MLS PIN per calendar year, cached and refetched only on demand. The 2026
+        column of every series is the live MLS PIN trailing-12-month window,
+        refreshed daily. Months supply is current-period only ...
+
+    That names the publisher, the basis, the window, the cadence and the reason
+    inventory has no history. It was invisible here only because it sits in a
+    footer paragraph with no caption class -- which made it look like missing
+    provenance and nearly had new copy written onto two public pages to replace
+    a statement that was already better than the replacement.
+
+    The sentence is a runtime span in the served HTML, so the JS constant that
+    fills it is substituted back in; otherwise this returns the paragraph with a
+    bare dash where the publisher should be.
+    """
+    m = HIST_PROV_P.search(html)
+    if not m:
+        return ""
+    text = " ".join(re.sub(r"<[^>]+>", " ", m.group(1)).split())
+    const = HIST_PROV_CONST.search(html)
+    if const:
+        # The span renders as a bare dash until the page's JS fills it. Strip
+        # that placeholder and nothing else -- an earlier cut used str.replace
+        # on "-" and rewrote the hyphen inside "(2014-2025)".
+        text = f"{const.group(1)} {text.lstrip(chr(8212) + chr(45) + ' ')}".strip()
+    return text
+
+
 DEFERRAL = re.compile(
     r"""class=["'][^"']*\bmsrc\b[^"']*["'][^>]*>(.*?)</""", re.S | re.I)
 

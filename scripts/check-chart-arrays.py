@@ -170,6 +170,14 @@ SHARED_COMMENT = {
     # sits on. Without this US_NG fell back to the bare owner string while its
     # twin carried the EIA citation.
     ("energy-dashboard.html", "US_NG"): "MA_NG",
+    # The comment above GAS_US opens "Fuel series are annual averages of EIA's
+    # own weekly retail workbooks" and names GAS_US, GAS_MA and DIESEL_NE by
+    # name. It governs the whole block of four, which sit consecutively beneath
+    # it. GAS_US takes it directly; these three were recording the bare owner
+    # string while their own citation sat five lines above them.
+    ("energy-dashboard.html", "GAS_MA"): "GAS_US",
+    ("energy-dashboard.html", "DIESEL_US"): "GAS_US",
+    ("energy-dashboard.html", "DIESEL_NE"): "GAS_US",
 }
 
 
@@ -386,6 +394,7 @@ def build(found, scripts):
             html_cache[page], array, pos,
             [(n, p) for n, p, _ in pos_cache[page]])
         deferral = chart_sources.page_deferral(html_cache[page])
+        pstmt = chart_sources.page_statement(html_cache[page])
         anchor = SHARED_COMMENT.get((page, array))
         if anchor and tier not in STATED_TIERS:
             apos = next((p for n, p, _ in pos_cache[page] if n == anchor), None)
@@ -431,6 +440,12 @@ def build(found, scripts):
             source, basis = stmt, STATED_TIERS[tier]
             if own:
                 basis += f"; written by {own[0]}"
+        elif own and pstmt:
+            # The two MLS pages carry no per-chart captions but DO print the
+            # series basis page-wide, maintained by the same script that writes
+            # the arrays. That outranks the bare owner string and the method
+            # deferral both: it names the publisher, the basis and the window.
+            source, basis = pstmt, f"page states the series basis; written by {own[0]}"
         elif own:
             source, basis = "written by its owner script", "owner-script"
         elif tier == "section":
@@ -440,6 +455,8 @@ def build(found, scripts):
             # card. Confirm by eye, then promote it by hand.
             if (page, cid) in CONFIRMED_SECTIONS:
                 source, basis = stmt, "section statement, subject-checked 2026-12-20"
+            elif pstmt:
+                source, basis = pstmt, "page states the series basis"
             elif deferral:
                 source = deferral
                 basis = ("page defers to the method ledger; the nearest section "
