@@ -105,6 +105,19 @@ jobs:
           BRIDGE_TOKEN: ${{ secrets.BRIDGE_TOKEN }}
         run: python update-town-band.py
 
+      # update-mls-figures.py rewrites 41 pinned arrays across
+      # ma-housing-dashboard.html and haverhill-market-report.html (price, sqft,
+      # dom, units, supply). Those pins exist to catch a figure moved by hand, so
+      # a legitimate nightly refresh has to re-pin or freshness.yml reads it as
+      # tampering. It did: this step was missing when the pin was introduced,
+      # while update-cpi.yml and update-energy-data.yml both had it, so every
+      # nightly MLS run left main red until something else re-pinned. Gated on
+      # !cancelled() to match the steps below -- a transient failure in one feed
+      # must not leave the pages that DID get written unpinned.
+      - name: Re-pin chart arrays the MLS updater rewrote
+        if: ${{ !cancelled() }}
+        run: python scripts/check-chart-arrays.py --update
+
       - name: Check for changes
         id: changes
         # Runs even when a step above failed. Same reasoning as update-all.yml,
@@ -120,7 +133,7 @@ jobs:
           # git status, not git diff: the first backfill CREATES data/mls-history.json, and
           # git diff only reports tracked files — a brand-new cache would read as "no
           # change" and be thrown away instead of committed.
-          if [ -n "$(git status --porcelain -- ma-housing-dashboard.html haverhill-market-report.html MASTER_DATA.md data/mls-history.json data/price-distribution-latest.json data/housing-history-latest.json data/mls-ytd-latest.json)" ]; then
+          if [ -n "$(git status --porcelain -- ma-housing-dashboard.html haverhill-market-report.html MASTER_DATA.md data/mls-history.json data/price-distribution-latest.json data/housing-history-latest.json data/mls-ytd-latest.json data/chart-array-owners.json)" ]; then
             echo "changed=true"  >> $GITHUB_OUTPUT
           else
             echo "changed=false" >> $GITHUB_OUTPUT
@@ -136,6 +149,10 @@ jobs:
           # was discarded each time. Found by the cadence guard once ownership was
           # restricted to what a workflow actually stages.
           git add ma-housing-dashboard.html haverhill-market-report.html all-things-haverhill.html MASTER_DATA.md data/price-distribution-latest.json data/housing-history-latest.json
+          # The re-pinned manifest has to travel with the pages it describes.
+          # Left behind, the pins still describe yesterday's values and the next
+          # freshness run fails on a refresh that was entirely legitimate.
+          git add data/chart-array-owners.json
           # data/mls-history.json exists only once a backfill has populated it
           # (-f backfill_history=true). A tail-only run never writes it, and `git add`
           # fatals on a pathspec that matches nothing — which broke every nightly.
