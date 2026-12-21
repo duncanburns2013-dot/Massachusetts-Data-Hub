@@ -66,6 +66,42 @@ The lesson is the one this file already records twice in other words: a scan
 reports what its pattern admits, and "every array matches" means nothing until
 you have counted the arrays by a second method.
 
+WHAT THE CHARACTER CLASS USED TO MISS
+-------------------------------------
+A third outside audit, 2026-12-21, changed eight published figures in a copy and
+ran this checker: seven exited 0. Every one was a shape the bracket pattern
+could not spell. The pattern was [\s\-0-9.,e]*, so an array it could not spell
+was not "an array with a problem", it was not an array at all, and the run still
+printed "every chart array matches its pin".
+
+  .016            leading-dot decimals. Boston c5 plots data:[.016,.016,.018,
+                  .211,.252,.307,.601] -- the DEI share of the city budget.
+  null            a gap is a value. healthcare c-ov-growth plots
+                  [null,4.2,13.0,15.4] and [null,null,8.4,12.7]; two of its
+                  three datasets were invisible while the chart counted as
+                  pinned. immigration ch-census, tax-budget chartBudgetGap the
+                  same.
+  /*@mcas-ela*/   sentinel markers INSIDE the brackets, so an updater can find
+                  the array it rewrites. education grELA and employment
+                  c-msp-yoy. These are the arrays most likely to move, because
+                  a script moves them.
+  Array(17).fill  a constructed series with no literal brackets at all. Boston
+                  s4 draws its citywide 311 average as Array(17).fill(8.3).
+
+411 arrays became 520. The bracket pattern is now permissive about content and
+_values() validates instead, which is the right order: see it first, judge it
+second.
+
+KNOWN LIMIT, NOT FIXED HERE
+---------------------------
+The eighth edit stands: tax-budget chartMASqueeze builds its Massachusetts line
+as cumBos.map(v => (105.8*(1+v/100))). 105.8 is the BEA regional price parity,
+a published figure, and changing it moves the plotted line. It is a SCALAR, and
+nothing in a checker named for arrays will catch it. The chart's own caption
+does cite "BLS CPI-U (inflation) + BEA RPP (cost premium)", so the figure is
+sourced; it is simply not pinned. Pinning scalar constants is a different job
+with a much fuzzier boundary, and it has not been done.
+
 SOURCING IS A SEPARATE JOB AND THIS DOES NOT FAKE IT
 ----------------------------------------------------
 Many arrays have no statement this can find. This file pins their values so a
@@ -98,13 +134,33 @@ REPO = Path(__file__).resolve().parent.parent
 MANIFEST = REPO / "data" / "chart-array-owners.json"
 
 # const/let/var NAME = [ ... ]  where the brackets hold only numeric literals.
-NAMED = re.compile(r"\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*(\[[\s\-0-9.,e]*\])", re.S)
+# A bracket body. Deliberately permissive about WHAT is inside: quotes and
+# nested brackets are excluded so label arrays and matrices are not swallowed,
+# but comments, `null` and leading-dot decimals are allowed in and then
+# validated by _values(). The earlier pattern was the character class
+# [\s\-0-9.,e]*, which silently skipped any array it could not spell. See
+# WHAT THE CHARACTER CLASS USED TO MISS in the module docstring.
+BODY = r"""(\[[^\[\]{}()'"`;]*\])"""
+NAMED = re.compile(r"\b(?:const|let|var)\s+([A-Za-z_$][\w$]*)\s*=\s*" + BODY, re.S)
 # NAME: [ ... ]  -- a plotted series written straight into a chart call
 # (`data:[4700,...]`), or an object property a page keeps its series in
 # (`price:`, `sqft:`, `dom:` on the housing and market-report pages).
-PROP = re.compile(r"([A-Za-z_$][\w$]*)\s*:\s*(\[[\s\-0-9.,e]*\])", re.S)
+PROP = re.compile(r"([A-Za-z_$][\w$]*)\s*:\s*" + BODY, re.S)
+# NAME: Array(n).fill(v) -- a constructed reference line. all-things-boston
+# draws its citywide 311 average as Array(17).fill(8.3): a plotted series with
+# no literal brackets anywhere, so no bracket pattern can ever see it.
+FILLED = re.compile(r"([A-Za-z_$][\w$]*)\s*:\s*Array\(\s*(\d+)\s*\)\s*\.fill\(\s*(-?[\d.]+)\s*\)")
 SCRIPT = re.compile(r"<script\b[^>]*>(.*?)</script>", re.S | re.I)
-NUM = re.compile(r"-?\d+(?:\.\d+)?(?:e-?\d+)?\Z")
+# Leading-dot decimals are real: Boston c5 plots data:[.016,.016,.018,...].
+# Requiring a digit before the point skipped that entire series.
+NUM = re.compile(r"-?(?:\d+(?:\.\d+)?|\.\d+)(?:e-?\d+)?\Z")
+# A gap in a series is a value. Charts here use null for "not published yet"
+# and "before this series began" -- healthcare c-ov-growth plots
+# [null,4.2,13.0,15.4], immigration ch-census [19886,...,null,null,null].
+# Demanding every item be numeric made every gapped series invisible, which on
+# c-ov-growth meant pinning one of its three plotted datasets.
+NULLS = {"null", "undefined", "NaN"}
+BLOCK_COMMENT = re.compile(r"/\*.*?\*/", re.S)
 MIN_VALUES = 3          # two numbers is a pair of bounds, not a data series
 
 # Property names that never carry a published figure. Chart.js styling options
@@ -128,10 +184,22 @@ GENERIC_PROPS = {"data", "labels", "values", "items", "rows", "cols"}
 
 
 def _values(body):
-    """The numeric literals in a bracket body, or None if it is not all numbers."""
-    items = [x for x in re.split(r"[,\s]+", body.strip("[]")) if x]
-    if len(items) < MIN_VALUES or not all(NUM.match(x) for x in items):
+    """The values in a bracket body, or None if it is not a numeric series.
+
+    Comments are stripped first. Several pages carry sentinel markers INSIDE the
+    brackets so an updater can find the array to rewrite -- education has
+    data:[/*@mcas-ela*/43,37,38,...,45/*@*/] and employment has
+    data:[/*@msp-yoy-data*/1.3,...]. Those are the arrays most likely to move,
+    because a script moves them, and they were the ones skipped.
+    """
+    body = BLOCK_COMMENT.sub("", body.strip("[]"))
+    items = [x for x in re.split(r"[,\s]+", body) if x]
+    if len(items) < MIN_VALUES:
         return None
+    if not all(NUM.match(x) or x in NULLS for x in items):
+        return None
+    if not any(NUM.match(x) for x in items):
+        return None        # all-null is not a series
     return items
 
 
@@ -190,7 +258,11 @@ def classify(values):
     where a year label was published is noise, and noise is what gets a check
     switched off.
     """
-    nums = [float(v) for v in values]
+    # Gaps are values to the pin but not to this reasoning: a series of
+    # [null, 4.2, 13.0] is not an accumulator and not a year label.
+    nums = [float(v) for v in values if v not in NULLS]
+    if not nums:
+        return "series"
     if all(n == 0 for n in nums):
         # `var byTier = [0, 0, 0, 0];` on immigration-dashboard is an
         # accumulator that drawEvidence() fills from rows at runtime. Nothing
@@ -258,6 +330,17 @@ def _arrays_in(html):
             off = base + m.start()
             cid = next((c[0] for c in calls if c[1] <= off < c[2]), None)
             out.append((f"{cid}:{prop}" if cid else prop, off, values))
+        for m in FILLED.finditer(body):
+            prop, n, val = m.group(1), int(m.group(2)), m.group(3)
+            if prop in NON_FIGURE_PROPS or n < MIN_VALUES:
+                continue
+            if calls is None:
+                calls = chart_sources.chart_calls(html)
+            off = base + m.start()
+            cid = next((c[0] for c in calls if c[1] <= off < c[2]), None)
+            # Pinned as the repeated value, so changing either the constant or
+            # the length fails.
+            out.append((f"{cid}:{prop}" if cid else prop, off, [val] * n))
     return out
 
 
