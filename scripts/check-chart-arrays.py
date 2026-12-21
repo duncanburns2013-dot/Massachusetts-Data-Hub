@@ -310,18 +310,56 @@ def _declaration_positions(html):
     return [(label, pos, len(vals)) for label, pos, vals in _arrays_in(html)]
 
 
-def _is_source_statement(stmt, title):
+# Cards whose statement does NOT open with "Source" but IS one. Read in full
+# 2026-12-20 and kept only where the text names a publishing body and the
+# dataset: DESE's enrolment and per-pupil files, RGGI Inc. plus DOER's 2023
+# Annual Compliance Report Table 13, the Comptroller's CTHRU extract with its
+# line items, and the four IRS cards that state their source in a closing
+# sentence rather than an opening one.
+#
+# Keyed by chart id, not by caption text, so rewording a caption cannot silently
+# carry the confirmation onto different words.
+#
+# What is deliberately NOT here, and now records UNCONFIRMED instead: five cards
+# holding a glossary or an editorial caveat rather than a source -- "FMUA =
+# family-unit adults. UAC = unaccompanied children", "FY2025 is the anomaly, not
+# FY2026", and the two pay-to-play composition notes. The first cut of the guard
+# below admitted all five, because "does not repeat the title" is not the same
+# question as "states a source". Those five fall to the page's method-ledger
+# deferral, which is true, rather than to a note dressed as provenance.
+CONFIRMED_CARDS = {
+    ("education-statewide.html", "absYTD"),
+    ("education-statewide.html", "enrollTrend"),
+    ("education-statewide.html", "enrollChart"),
+    ("education-statewide.html", "enrollPop"),
+    ("education-statewide.html", "spendTrend"),
+    ("energy-dashboard.html", "cS3143gaps"),
+    ("immigration-dashboard.html", "ch-encounters"),
+    ("immigration-dashboard.html", "ch-shelter-timeline"),
+    ("immigration-dashboard.html", "ch-shelter-families"),
+    ("tax-budget-dashboard.html", "chartTop1Count"),
+    ("tax-budget-dashboard.html", "chartTop1Floor"),
+    ("tax-budget-dashboard.html", "chartAvgAgi"),
+    ("tax-budget-dashboard.html", "chartAgiPremium"),
+}
+
+
+def _is_source_statement(stmt, page, cid):
     """Does this card text actually state a source?
 
-    Every card-tier statement on every page today opens with "Source"/"Sources"
-    (healthcare's sec-desc opens "Source of record:"). A card caption that does
-    not, or that merely repeats the chart title, is a misresolution. Checked
-    rather than assumed, because assuming it is what produced the bug above.
+    Opening "Source"/"Sources" is the site's convention and is accepted on
+    sight; healthcare's sec-desc opens "Source of record:". Anything else has to
+    be read by a person and listed in CONFIRMED_CARDS.
+
+    The looser first version asked only whether the text repeated the chart
+    title. That caught the `cd` bug it was written for and admitted five
+    glossary cards straight afterwards, which is the lesson: a negative test
+    ("not a title") does not establish a positive claim ("is a source").
     """
     t = " ".join((stmt or "").split())
-    if not t or t.lower().startswith(("source", "sources")):
-        return bool(t)
-    return not t.startswith(" ".join((title or "").split())[:40] or "\0")
+    if not t:
+        return False
+    return t.lower().startswith(("source", "sources")) or (page, cid) in CONFIRMED_CARDS
 
 
 # Tiers where the PAGE itself states a source. Preferred over an owner script;
@@ -368,13 +406,19 @@ def build(found, scripts):
             # Decided before the tiers: asking where an axis label was
             # published is noise regardless of what statement sits near it.
             source, basis = f"not a measured figure ({kind})", "classified"
-        elif tier == "card" and not _is_source_statement(stmt, title):
+        elif tier == "card" and not _is_source_statement(stmt, page, cid):
             # The resolver found SOMETHING in the card but it does not read as a
             # source. That is how 118 Boston rows briefly recorded their chart
             # titles as provenance: a caption class that was really the card
             # container. Demote rather than record it -- a title that looks like
             # an answer is worse than a blank that asks for one.
-            source, basis = "UNCONFIRMED", "card text does not read as a source, needs review"
+            if deferral:
+                source = deferral
+                basis = ("page defers to the method ledger; the card holds a note, "
+                         "not a source")
+            else:
+                source = "UNCONFIRMED"
+                basis = "card text does not read as a source, needs review"
         elif tier in STATED_TIERS:
             # The page's own statement beats "written by its owner script".
             # An outside audit returned 12 rows as unsupportable for exactly
