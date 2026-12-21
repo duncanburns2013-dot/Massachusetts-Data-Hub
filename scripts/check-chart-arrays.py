@@ -249,7 +249,7 @@ SHARED_COMMENT = {
 }
 
 
-def classify(values):
+def classify(values, plotted=False):
     """Not every numeric array is a published figure.
 
     An outside review flagged this: the first cut demanded a source for
@@ -263,10 +263,20 @@ def classify(values):
     nums = [float(v) for v in values if v not in NULLS]
     if not nums:
         return "series"
-    if all(n == 0 for n in nums):
+    if all(n == 0 for n in nums) and not plotted:
         # `var byTier = [0, 0, 0, 0];` on immigration-dashboard is an
         # accumulator that drawEvidence() fills from rows at runtime. Nothing
         # published is stored here, so there is no source to record.
+        #
+        # `plotted` is what keeps that from swallowing a real series of zeros.
+        # tax-budget chartFraudCompare draws
+        #   {label:'Massachusetts', data:[0,0,0,0,0]}
+        # beside Florida [1,0,1,1,1] and Texas [1,1,1,1,1]: binary policy
+        # indicators asserting that Massachusetts runs none of five anti-fraud
+        # checks its neighbours run. Every value is zero and every one is a
+        # claim. An outside audit caught it being classified as an accumulator
+        # and so exempted from needing a source. A literal inside a chart call
+        # is plotted by definition, whatever its values.
         return "runtime-accumulator"
     if len(nums) > 1 and all(n.is_integer() and 1900 <= n <= 2100 for n in nums) \
             and all(nums[i + 1] - nums[i] == 1 for i in range(len(nums) - 1)):
@@ -530,7 +540,7 @@ def build(found, scripts):
     html_cache, pos_cache, share_cache = {}, {}, {}
     for page, array, values, occ in found:
         own = owners_of(page, array, scripts)
-        kind = classify(values)
+        kind = classify(values, plotted=":" in array)
         if page not in html_cache:
             html_cache[page] = (REPO / page).read_text(encoding="utf-8-sig", errors="replace")
             pos_cache[page] = _declaration_positions(html_cache[page])
