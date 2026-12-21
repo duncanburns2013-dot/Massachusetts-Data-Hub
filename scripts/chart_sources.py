@@ -146,6 +146,41 @@ def chart_calls(html):
     return out
 
 
+COMMENT_RUN = re.compile(r"(?:^[ \t]*//[^\r\n]*(?:\r?\n|\r))+", re.M)
+
+
+def preceding_comment(html, pos, window=1400):
+    """The // comment block immediately above a declaration, if any.
+
+    A third place these pages state provenance, found 2026-12-20 on
+    education-statewide.html: the DESE series carry a shared block comment
+    ("Statewide DESE 2026 series ... the same statewide numbers
+    education-boston.html and education-merrimack-valley.html plot") and
+    ST_ABSENT_YTD names its own report. No card caption, no section statement,
+    but the origin is stated plainly in the source.
+    """
+    seg = html[max(0, pos - window):pos]
+    runs = list(COMMENT_RUN.finditer(seg))
+    if not runs:
+        return ""
+    last = runs[-1]
+    # Only if nothing but whitespace or further declarations sit between the
+    # comment and this declaration -- otherwise it belongs to something else.
+    between = seg[last.end():]
+    # Reject if ANOTHER declaration sits between the comment and this one. A
+    # character-count gap was not enough: ST_GRAD and ST_DROP sit just below
+    # ST_ABSENT_YTD, whose comment names an absenteeism report, and they were
+    # being recorded as graduation rates sourced to it. A comment describes the
+    # declaration it precedes, nothing further down.
+    if re.search(r"\b(?:const|let|var)\s+[A-Za-z_$][\w$]*\s*=", between):
+        return ""
+    if len(between.strip()) > 220:
+        return ""
+    text = re.sub(r"(?m)^\s*//\s?", "", last.group()).strip()
+    text = re.sub(r"[\u2500-\u257f]+", "", text).strip()
+    return " ".join(text.split())
+
+
 def resolve(html, name, pos, all_positions):
     """Which chart draws this array, and what the page says about it.
 
@@ -167,3 +202,50 @@ def resolve(html, name, pos, all_positions):
     if c[5]:
         return c[0], c[3], c[5], "section"
     return c[0], c[3], "", "none"
+
+
+TEXT_SINK = re.compile(r"""(?:putTxt|setText|textContent\s*=)\s*\(?\s*['"]([\w-]+)['"]""")
+
+
+def text_sink_statement(html, name, pos, window=2500):
+    """Source for an array that feeds TEXT spans instead of a chart.
+
+    t1Share on tax-budget-dashboard is read only by putTxt('erShareMin') and
+    putTxt('erShareMax'); no chart call mentions it, so the chart walk finds
+    nothing. The card holding those spans states its own source, which is the
+    statement that covers the array.
+    """
+    seg = html[pos:pos + window]
+    for m in re.finditer(r"(?<![\w$])" + re.escape(name) + r"(?![\w$])", seg):
+        line_start = seg.rfind("\n", 0, m.start()) + 1
+        line = seg[line_start: seg.find("\n", m.start())]
+        sink = TEXT_SINK.search(line)
+        if not sink:
+            continue
+        i = html.find(f'id="{sink.group(1)}"')
+        if i < 0:
+            continue
+        tree = Tree()
+        tree.feed(html)
+        node = next((n for n in tree.root.walk()
+                     if n.attrs.get("id") == sink.group(1)), None)
+        while node and node.parent:
+            cap = _caption_in(node)
+            if cap:
+                return cap, sink.group(1)
+            node = node.parent
+    return "", None
+
+
+def resolve_with_comment(html, name, pos, all_positions):
+    """resolve(), falling back to the comment block above the declaration."""
+    cid, title, stmt, tier = resolve(html, name, pos, all_positions)
+    if tier in ("none", "section") and not stmt.strip().lower().startswith("source"):
+        c = preceding_comment(html, pos)
+        if c:
+            return cid, title, c, "comment"
+    if tier == "none" and cid is None:
+        cap, sink = text_sink_statement(html, name, pos)
+        if cap:
+            return f"text:{sink}", title, cap, "text-sink"
+    return cid, title, stmt, tier

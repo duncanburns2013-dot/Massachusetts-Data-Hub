@@ -84,6 +84,34 @@ def _values(body):
     return items
 
 
+# Section statements read one by one and matched to their chart's subject, and
+# assigned the same way by an independent review of the same pages. Listed by
+# chart id rather than by caption text so rewording the caption cannot silently
+# re-point a confirmation at different words.
+CONFIRMED_SECTIONS = {
+    ("all-things-boston.html", "c1"),    # Veterans vs DEI  <- Boston ACFRs, Sched. of Expenditures
+    ("all-things-boston.html", "h8"),    # tax bill at $800K <- Residential & Commercial Tax Rates
+    ("all-things-boston.html", "s4"),    # 311 resolution    <- data.boston.gov 311 Service Requests
+    ("all-things-boston.html", "s6"),    # 311 share > 30d   <- same 311 extract
+    ("all-things-boston.html", "pp2"),   # net pension liab. <- Boston ACFR FY2025, pp. 61 and 78
+}
+
+
+# Arrays governed by a SHARED block comment that sits above an earlier
+# declaration in the same group. Read and confirmed 2026-12-20: the comment on
+# education-statewide.html says in terms that it covers the statewide series
+# ("Held in one place here so the two pages that already show them and this one
+# cannot drift apart"). Recorded as a judgement, pointed at the declaration the
+# comment governs rather than at its text, so rewording it still flows through.
+# ST_ABSENT_YTD is deliberately absent: it carries its own card statement.
+SHARED_COMMENT = {
+    ("education-statewide.html", "ST_ABSENT"): "ST_GROUPS",
+    ("education-statewide.html", "ST_ABSENT_CHG"): "ST_GROUPS",
+    ("education-statewide.html", "ST_GRAD"): "ST_GROUPS",
+    ("education-statewide.html", "ST_DROP"): "ST_GROUPS",
+}
+
+
 def classify(values):
     """Not every numeric array is a published figure.
 
@@ -94,6 +122,11 @@ def classify(values):
     switched off.
     """
     nums = [float(v) for v in values]
+    if all(n == 0 for n in nums):
+        # `var byTier = [0, 0, 0, 0];` on immigration-dashboard is an
+        # accumulator that drawEvidence() fills from rows at runtime. Nothing
+        # published is stored here, so there is no source to record.
+        return "runtime-accumulator"
     if len(nums) > 1 and all(n.is_integer() and 1900 <= n <= 2100 for n in nums) \
             and all(nums[i + 1] - nums[i] == 1 for i in range(len(nums) - 1)):
         return "year-labels"
@@ -180,9 +213,24 @@ def build(found, scripts):
             pos_cache[page] = _declaration_positions(html_cache[page])
         same = [p for n, p, ln in pos_cache[page] if n == array and ln == len(values)]
         pos = same[min(occ, len(same)) - 1] if same else 0
-        cid, title, stmt, tier = chart_sources.resolve(
+        cid, title, stmt, tier = chart_sources.resolve_with_comment(
             html_cache[page], array, pos,
             [(n, p) for n, p, _ in pos_cache[page]])
+        anchor = SHARED_COMMENT.get((page, array))
+        if anchor and not own:
+            apos = next((p for n, p, _ in pos_cache[page] if n == anchor), None)
+            if apos is None:
+                apos = html_cache[page].find(f"const {anchor}")
+            shared = chart_sources.preceding_comment(html_cache[page], apos) if apos > 0 else ""
+            if shared:
+                out[key(page, array, values, occ)] = {
+                    "page": page, "array": array, "values": len(values),
+                    "owner": None, "kind": kind, "chart": cid,
+                    "chartTitle": title or None, "source": shared,
+                    "basis": f"shared block comment above {anchor}, confirmed 2026-12-20",
+                    "sectionStatement": None, "fingerprint": fingerprint(values),
+                }
+                continue
         if kind != "series":
             # Decided before the tiers: asking where an axis label was
             # published is noise regardless of what statement sits near it.
@@ -191,12 +239,19 @@ def build(found, scripts):
             source, basis = "written by its owner script", "owner-script"
         elif tier == "card":
             source, basis = stmt, "page states it in the chart's own card"
+        elif tier == "text-sink":
+            source, basis = stmt, "card holding the text this array fills"
+        elif tier == "comment":
+            source, basis = stmt, "stated in the script comment above the declaration"
         elif tier == "section":
             # Deliberately NOT recorded as the source. A section statement can
             # cover several charts and need not describe this array: on
             # education-statewide it picked up a note belonging to a different
             # card. Confirm by eye, then promote it by hand.
-            source, basis = "UNCONFIRMED", "nearest section statement, needs review"
+            if (page, cid) in CONFIRMED_SECTIONS:
+                source, basis = stmt, "section statement, subject-checked 2026-12-20"
+            else:
+                source, basis = "UNCONFIRMED", "nearest section statement, needs review"
         else:
             source, basis = "UNDOCUMENTED", "no statement found"
         out[key(page, array, values, occ)] = {
