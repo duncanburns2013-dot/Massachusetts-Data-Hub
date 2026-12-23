@@ -423,8 +423,27 @@ NEXT_RELEASE = {
 # main(); only a date NEWER than the stamp is a problem, so an archival note
 # about an old retrieval cannot trip it.
 COLLECTED_RE = re.compile(
-    r'(?:[Cc]ollected|[Ss]craped|[Rr]etrieved|[Rr]ead)[^<>{}]{0,24}?'
+    r'(?:[Cc]ollected|[Ss]craped|[Rr]etrieved|[Rr]ead)[^<>{}]{0,60}?'
     r'(\d{4}-\d{2}-\d{2})')
+
+# A re-read of ONE source on a page that has several:
+#
+#   <meta name="data-partial" content="2026-12-21: Trepp CMBS figures only">
+#
+# data-checked means a person reconciled the whole page, and max_age counts from
+# it. Bumping it for one source would restart that clock for sources nobody
+# opened, so a partial re-read is declared here and the stamp stays put. The
+# date must match the collection date it explains, and the scope is required.
+PARTIAL_RE = re.compile(
+    r'<meta name="data-partial" content="(\d{4}-\d{2}-\d{2}): ([^"]{8,})">')
+
+
+def undeclared_dates(body, stamp):
+    """Collection dates newer than the stamp that no data-partial explains."""
+    declared = {d for d, _ in PARTIAL_RE.findall(body)}
+    return sorted(datetime.date.fromisoformat(x)
+                  for x in set(COLLECTED_RE.findall(body)) - declared
+                  if datetime.date.fromisoformat(x) > stamp)
 
 REVIEW_DAYS = 180
 # Pages whose data-checked STAMP a human sets. Not "pages nothing updates":
@@ -685,18 +704,17 @@ def main() -> int:
         # survey, so a newer collection date in those files is normal and this
         # rule would be nonsense applied to them.
         if rel in HAND_MAINTAINED:
-            found = [datetime.date.fromisoformat(x)
-                     for x in COLLECTED_RE.findall(body)]
-            newest = max(found) if found else None
-            if newest and newest > d:
+            newer = undeclared_dates(body, d)
+            if newer:
                 rows[-1] = (f"{rel} (stamp)", f"{age}d", max_age, "STAMP OLD")
                 stale.append((rel,
                               f"stamp says {d} but the page publishes data "
-                              f"collected {newest}",
+                              f"collected {newer[-1]}",
                               max_age,
-                              "the stamp understates the page; bump it to the "
-                              "collection date and say in meta.currency what "
-                              "was actually reconciled"))
+                              "if the whole page was reconciled, bump the "
+                              "stamp; if only some sources were, leave it and "
+                              "add <meta name=\"data-partial\" content=\""
+                              "YYYY-MM-DD: what was re-read\">"))
         if rel in HAND_MAINTAINED and age > REVIEW_DAYS:
             unreviewed.append((rel, d, age))
         if bad:
