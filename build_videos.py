@@ -25,6 +25,8 @@ import io, json, re, html, os
 
 VIDEOS = [
  ('WxOufTh1w3U','explainer',"The 2026 year in review, set to music: what Massachusetts costs, who gets paid, and who gets the bill."),
+ ('NWZpYMIPoZE','explainer',"The Governor's housing and tax claims on Keller @ Large, checked one by one against the record."),
+ ('U-CvaOkLZWc','explainer',"Fewer students, more school staff and more money, set against lower MCAS scores than in 2019."),
  ('bATYgEhTr98','explainer',"Bloomberg's housing recession story, tested claim by claim on Massachusetts sales, jobs and rates."),
  ('PpOusX0hPoM','explainer','Gen X anger since the 2008 bailouts, and the Gen Z children who landed good jobs and still live at home.'),
  ('IntOBsU5SUg','explainer','For whoever is at the kitchen table with the bills: the problem is upstream, and few say so.'),
