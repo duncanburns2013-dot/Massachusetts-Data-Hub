@@ -208,6 +208,9 @@ def quoted(codes):
 
 
 MIRA_VENDOR = "MASSACHUSETTS IMMIGRANT"   # CTHRU truncates the full name
+# Match it as a PREFIX. A leading % makes CTHRU scan every payment since 2010:
+# that form timed out the runs of 18, 23 and 24 Dec 2026 and went unanswered
+# for 170s, where the prefix answers in under a second with the same total.
 
 
 def mira_breakdown(top=6):
@@ -223,7 +226,7 @@ def mira_breakdown(top=6):
     qs = urllib.parse.urlencode({
         "$select": ("appropriation_code,appropriation_name,"
                     "sum(amount) as total,count(*) as payments"),
-        "$where": f"vendor like '%{MIRA_VENDOR}%'",
+        "$where": f"vendor like '{MIRA_VENDOR}%'",
         "$group": "appropriation_code,appropriation_name",
         "$order": "total DESC",
         "$limit": "200",
@@ -381,7 +384,7 @@ def mira_tier1_payments():
     """
     qs = urllib.parse.urlencode({
         "$select": "sum(amount) as total",
-        "$where": (f"vendor like '%{MIRA_VENDOR}%' "
+        "$where": (f"vendor like '{MIRA_VENDOR}%' "
                    f"AND appropriation_code in({quoted(set(TIER1))}) "
                    f"AND budget_fiscal_year>={FIRST_FY}"),
     })
