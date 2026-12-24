@@ -969,6 +969,7 @@ scopes and was off by up to $1.6B in both directions; it had put FY2018-to-FY202
 
 | Figure | Value | Source | How it is held up |
 |---|---|---|---|
+| FY2025 actual spending (tax-page hero) | **$63.3B** ($63.303B, against $57.567B enacted) | GAA workbook exports gaabudgets.xlsx / gaaspend.xlsx, 913-account like-for-like scope | 🔒 a closed fiscal year. The hero read $64B until 2026-12-24: the Comptroller’s wider scope, on a page that uses $63.303B everywhere else |
 | FY2027 GAA, headline scope | **$63.416B** (+4.01% over FY26) | H.5555, signed 9 Jul 2026 | 🔒 H.5555, signed 9 July 2026. A signed act. |
 | **Governor's vetoes** | **$0 — none.** Signed the conference report untouched | Globe / CommonWealth Beacon, 9 Jul 2026 | 🔒 a matter of record on a signed act: none were cast. |
 | Votes | Senate 39–1, House 142–6 | State House News | 🔒 recorded roll calls. A vote is not re-taken. |
@@ -1301,10 +1302,10 @@ Figures on `pension-dashboard.html`. Maintained by hand against the actuarial re
 
 | Figure | Source | Updated |
 |--------|--------|---------|
-| Unfunded Liabilities by Category | PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026 (SERS $13.6B, MTRS $24.0B, Boston Teachers $2.3B); Commonwealth ACFR FY2025, GASB 74 (state OPEB $12.7B, 30 June 2025); MBTA Audited Financials FY2024 ($1.8B) | 1 Jan 2026 / FY2025 / FY2024 |
+| Unfunded Liabilities by Category | PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026 (SERS $13.6B, MTRS $24.0B, Boston Teachers $2.3B); Commonwealth ACFR FY2025, GASB 74 (state OPEB $12.7B, 30 June 2025); MBTA pension from the ACFR FY2025 ($1.780B) | 1 Jan 2026 / FY2025 |
 | Funded Ratio by System | PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026 (SERS 75.2%, MTRS 65.2%, Boston Teachers 55.5%); PERAC Jan 2025 Funded Ratio List (municipal median 75.3%); ACFR FY2025 (state OPEB 18.1%); MBTA FY2024 | 1 Jan 2026 / FY2025 |
 | Employer Pension Cost as % of Payroll (SERS), 2001–2024 | Public Plans Database (publicplansdata.org), PPD ID 50 | — |
-| Net State Deficit Trend (FY2015–2024) | Commonwealth ACFR FY2015–FY2024 | FY2015–FY2024 |
+| Net State Deficit Trend (FY2015–2025) | Commonwealth ACFR FY2025 ten-year schedule (FY2016–FY2025), ACFR FY2024 for FY2015; read 2026-12-24. Corrected then: FY2016, FY2017, FY2019 and FY2021 matched neither audit (FY2021 read 66.8; both print 75.8) | FY2015–FY2025 |
 | SERS Funded Ratio vs. National Average, 2001–2024 | Public Plans Database (PPD ID 50) | — |
 | SERS Net Assets Growth ($B), 2001–2024 | Public Plans Database | — |
 | Actual Returns vs. Assumed Rate (SERS) | Public Plans Database; PRIT ACFR | — |
@@ -1317,9 +1318,9 @@ Figures on `pension-dashboard.html`. Maintained by hand against the actuarial re
 | Annual Net Cash Flow (SERS, $M) — Benefits Paid Minus Contributions | Public Plans Database — negative = paying out more than taking in | — |
 | Municipal Systems by Funded Ratio Category | PERAC January 1, 2025 Funded Ratio List | January 2025 |
 | Assumed Rate of Return Distribution | PERAC Jan 2025 — median ARR is 7.0% | 2025 |
-| Statewide OPEB Summary | State row: Commonwealth ACFR FY2025, GASB 74 ($15.5B / $2.8B / $12.7B / 18.1%). Municipal and all-entities rows: PERAC OPEB Summary (May 2024), which still carries the earlier state figure inside its total | FY2025 / May 2024 |
+| Statewide OPEB Summary | State: Commonwealth ACFR FY2025, GASB 74 ($15.5B / $2.8B / $12.7B / 18.1%). Cities and towns, ~300: PERAC OPEB Summary Report, May 2026 ($30.9B / $3.0B / $27.9B / 9.8%). Combined row is our sum of the two: $46.4B / $5.8B / $40.6B / 12.5%. Districts and authorities, ~220: PERAC May 2024 ($5.0B / $716M / $4.2B / 14.4%), not in the total. mass.gov/info-details/opeb-summary-reports, read 2026-12-24 | FY2025 / May 2026 / May 2024 |
 | State Retiree Benefits Trust Fund — Annual Deposit ($M) | enacted General Appropriations Acts FY2024–FY2027, line 1595-6152, via the official mass.gov GAA export ( | FY2024–FY2027 |
-| Net Deficit Trajectory (FY2015–2024) | Commonwealth ACFR FY2015–FY2024 | FY2015–FY2024 |
+| Net Deficit Trajectory (FY2015–2025) | Same series as the Net State Deficit Trend above | FY2015–FY2025 |
 | Pension Funded Ratios — MA vs. Selected States | Public Plans Database; individual state ACFRs. MA bars are PERAC 1 Jan 2024 (SERS 72.5%, MTRS 60.7%), the FY2024 basis of the comparison; MTRS read 60.4% until 2026-12-13, which matched no primary figure | FY2024 |
 | MA SERS vs. National Avg, 2001–2024 | Public Plans Database | — |
 
@@ -1358,7 +1359,7 @@ and a precise citation that might be wrong is worse here than an honest general 
 | Retiree Healthcare (hero) · OPEB card · Unfunded OPEB | $12.7B | Commonwealth ACFR FY2025, GASB 74, State Retiree Benefits Trust at 30 Jun 2025 ($12,720,407K, 18.1% funded) | FY2025 |
 | FY2027 Appropriation (hero) | $5.13B | FY2027 enacted budget, outside Section 28 ($5,130,518,640) | FY2027 |
 | Payoff year — funding schedule filed January 2026 | FY2039 (was FY2036 in the 2023 schedule) | PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026 | January 2026 |
-| The Full Debt Picture (debt tab total) | $104.5B | Derived: bonded $48.0B (ACFR FY2024) + pensions $40.0B + OPEB $12.7B + MBTA pension and OPEB $3.8B (FY2024). Was $107.6B | mixed, stated |
+| The Full Debt Picture (debt tab total) | $107.5B | Derived: bonded $50.7B + pensions $40.0B (PERAC 1 Jan 2026) + OPEB $12.7B + MBTA pension $1.780B and OPEB $2.341B ($4.1B). All but the pensions from the ACFR FY2025, read 2026-12-24. Was $104.5B on FY2024 bonds and MBTA figures | 1 Jan 2026 / FY2025 |
 | FY2024 — Pension appropriation | $4.10B | Enacted General Appropriations Acts, mass.gov GAA export | FY2024 |
 | FY2025 — +9.6% | $4.50B | Enacted General Appropriations Acts, mass.gov GAA export | FY2025 |
 | FY2026 — +9.6% | $4.93B | Enacted General Appropriations Acts, mass.gov GAA export | FY2026 |
@@ -1381,10 +1382,10 @@ and a precise citation that might be wrong is worse here than an honest general 
 | Median Funded Ratio — Up from 73.6% | 75.3% | PERAC — Public Employee Retirement Administration Commission (mass.gov) | January 2025 |
 | Legal Deadline — G.L. c. 32, §22F (local systems); §22C(1) for SERS and MTRS | FY2040 | G.L. c. 32, §22F(a) for systems other than SERS and MTRS; §22C(1) for the Commonwealth's own schedule ("to zero by June 30, 2040"). Corrected 2026-12-13: the Commonwealth deadline was cited to §22F alone | statute |
 | State OPEB Liability — Total promised | $15.5B | Commonwealth ACFR FY2025, GASB 74 note: total OPEB liability $15,527,409K, fiduciary net position $2,807,002K ($2.8B, the State OPEB Assets card), 18.1% (the State Funded % card) | FY2025 |
-| Statewide Total — All entities combined | $56.1B | State Retiree Benefits Trust Fund (mass.gov); PERAC — Public Employee Retirement Administration Commission (mass.gov) | FY2024 |
-| Bonded Debt — GO + special obligation | $48.0B | Office of the Comptroller, Commonwealth ACFR (macomptroller.org) | FY2024 |
-| Net Deficit — Liabilities − assets | -$60.2B | Office of the Comptroller, Commonwealth ACFR (macomptroller.org) | FY2024 |
-| Unfunded liability per household | $40,599 | Office of the Comptroller, Commonwealth ACFR (macomptroller.org) | FY2024 |
+| State + Cities & Towns OPEB (card) · State + Local Funded % | $46.4B · 12.5% | State $15,527,409K plus cities and towns $30.9B; assets $2,807,002K plus $3.0B. PERAC OPEB Summary Report, May 2026, data as of 1 April 2026. Replaced <!--retired-quote-->$56.1B / 5.9%<!--/retired-quote--> on 2026-12-24, which was PERAC’s December 2021 total mislabelled May 2024 | May 2026 |
+| Bonded Debt — state, MSBA, MBTA, other authorities | $50.7B | ACFR FY2025: GO $29,629,925K + special obligation incl. GANs $4,553,915K + MSBA $5,267,320K + MBTA $6,380,618K + MassDOT $1,605,583K, Clean Water Trust $2,635,218K and nonmajor units $658,599K ($4.9B) = $50,731,178K. Excludes $5,943,385K of business-type revenue bonds | FY2025 |
+| Net Deficit — Liabilities − assets | -$61.2B | ACFR FY2025, total Commonwealth net position -$61,150,716K at 30 June 2025 (FY2024 restated to -$60,238,171K) | FY2025 |
+| Pension + OPEB per household (hero) | $18,634 | $52,694,159,000 ÷ 2,827,794 households (ACS 2025 1-year, B11001). Replaced <!--retired-quote-->$40,599<!--/retired-quote--> on 2026-12-24: no basis for it was ever recorded and it matched nothing in the ACFR | 1 Jan 2026 / FY2025 |
 
 ---
 

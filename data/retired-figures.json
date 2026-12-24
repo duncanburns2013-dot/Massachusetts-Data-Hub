@@ -816,6 +816,41 @@
     "scripts/check-retired-figures.py",
     "method.html"
    ]
+  },
+  {
+   "id": "ma-opeb-statewide-dec-2021",
+   "subject": "Statewide OPEB total, PERAC December 2021",
+   "wrong": [
+    "$56.1B",
+    "$56.1 billion"
+   ],
+   "right": "$46.4B, 12.5% funded: state plus cities and towns, PERAC OPEB Summary Report May 2026",
+   "context": "(?i)opeb|retiree health",
+   "context_window": 300,
+   "why": "PERAC's December 2021 total, shown as May 2024. It carries a $22.1B state liability; the state's is now $15.5B.",
+   "retired_on": "2026-12-24",
+   "allow": [
+    "data/retired-figures.json",
+    "scripts/check-retired-figures.py",
+    "method.html"
+   ]
+  },
+  {
+   "id": "ma-pension-per-household-unsourced",
+   "subject": "Unfunded liability per household",
+   "wrong": [
+    "$40,599"
+   ],
+   "right": "$18,634, pension plus state OPEB over 2,827,794 households",
+   "context": "(?i)household",
+   "context_window": 300,
+   "why": "No basis was ever recorded and it matches nothing in the ACFR.",
+   "retired_on": "2026-12-24",
+   "allow": [
+    "data/retired-figures.json",
+    "scripts/check-retired-figures.py",
+    "method.html"
+   ]
   }
  ]
 }

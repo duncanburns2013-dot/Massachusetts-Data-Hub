@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="data-checked" content="2026-12-13"><!-- 2026-12-13: the SERS, MTRS and Boston Teachers liabilities, funded ratios and payoff year were re-read from PERAC's Commonwealth Actuarial Valuation as of 1 Jan 2026; state OPEB from the Commonwealth ACFR FY2025 (GASB 74, 30 June 2025); the FY2027 transfer from the FY2027 budget, Section 28; the 2040 deadline from G.L. c.32 s.22C(1) and s.22F. NOT re-read on that date: membership counts, municipal systems, MBTA, bonded debt, net position, the per-household hero ($40,599, basis not recorded), PPD time series and PRIT (update-prit.py). scripts/check-freshness.py ages this stamp -->
+<meta name="data-partial" content="2026-12-24: OPEB tab (PERAC May 2026 and May 2024 reports), bonded debt, net position and MBTA liabilities (ACFR FY2025)">
+<meta name="data-checked" content="2026-12-13"><!-- 2026-12-13: the SERS, MTRS and Boston Teachers liabilities, funded ratios and payoff year were re-read from PERAC's Commonwealth Actuarial Valuation as of 1 Jan 2026; state OPEB from the Commonwealth ACFR FY2025 (GASB 74, 30 June 2025); the FY2027 transfer from the FY2027 budget, Section 28; the 2040 deadline from G.L. c.32 s.22C(1) and s.22F. NOT re-read on that date: membership counts, municipal systems, PPD time series and PRIT (update-prit.py). scripts/check-freshness.py ages this stamp -->
   <!-- Open Graph / Social Cards -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Massachusetts Data Hub">
@@ -138,8 +139,8 @@ footer a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1p
     <div class="hero-stat"><div class="val bad">$40.0B</div><div class="lbl">Pension Shortfall</div></div>
     <div class="hero-stat"><div class="val bad">$12.7B</div><div class="lbl">Retiree Healthcare</div></div>
     <div class="hero-stat"><div class="val bad">$5.13B</div><div class="lbl">FY2027 Appropriation</div></div>
-    <div class="hero-stat"><div class="val bad">-$60.2B</div><div class="lbl">State Net Position</div></div>
-    <div class="hero-stat"><div class="val bad">$40,599</div><div class="lbl">Per Household</div></div>
+    <div class="hero-stat"><div class="val bad">-$61.2B</div><div class="lbl">State Net Position</div></div>
+    <div class="hero-stat"><div class="val bad">$18,634</div><div class="lbl">Pension + OPEB Per Household</div></div>
   </div>
 </div>
 <nav class="tab-nav">
@@ -157,7 +158,7 @@ footer a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1p
 <!-- OVERVIEW -->
 <div id="overview" class="tab-content active">
   <div class="alert"><h4>⚠️ $52.7 Billion in Promises They Can't Cover</h4><div class="alert-grid">
-    <div class="alert-item">The Commonwealth's <strong>net position is negative $60.2 billion</strong> — total liabilities exceed total assets</div>
+    <div class="alert-item">The Commonwealth's <strong>net position is negative $61.2 billion</strong> (30 June 2025) — total liabilities exceed total assets</div>
     <div class="alert-item">Teachers' pension (MTRS) is only <strong>65.2% funded</strong> (PERAC, 1 January 2026) — for every dollar promised, about 65 cents exists</div>
     <div class="alert-item">Annual pension appropriation: <strong>$4.1B → $4.5B → $4.9B → $5.13B</strong> (FY24→27) — ~9.6% a year to FY26, then +4.0% in FY27 under the schedule filed January 2026</div>
     <div class="alert-item">OPEB (retiree healthcare) is <strong>18.1% funded</strong> — $15.5B in promises backed by $2.8B in assets, a $12.7B gap (ACFR FY2025, 30 June 2025)</div>
@@ -173,7 +174,7 @@ footer a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1p
     <div class="stat-card"><div class="label">MBTA Pension</div><div class="value red">$1.8B</div><div class="sub">~46% funded</div></div>
   </div>
   <div class="chart-grid">
-    <div class="chart-card"><h3>Unfunded Liabilities by Category</h3><div class="chart-area"><canvas id="chartOverviewBreak"></canvas></div><div class="source">Source: PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026 (SERS, MTRS, Boston Teachers); Commonwealth ACFR FY2025, GASB 74 (state OPEB, 30 June 2025); MBTA Audited Financials FY2024</div></div>
+    <div class="chart-card"><h3>Unfunded Liabilities by Category</h3><div class="chart-area"><canvas id="chartOverviewBreak"></canvas></div><div class="source">Source: PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026 (SERS, MTRS, Boston Teachers); Commonwealth ACFR FY2025, GASB 74 (state OPEB, 30 June 2025); MBTA pension from the ACFR FY2025</div></div>
     <div class="chart-card"><h3>Funded Ratio by System</h3><div class="chart-area"><canvas id="chartFundedRatio"></canvas></div><div class="source">Source: PERAC Commonwealth Actuarial Valuation as of 1 Jan 2026 (SERS, MTRS, Boston Teachers); PERAC Jan 2025 Funded Ratio List (municipal median); ACFR FY2025 (state OPEB); MBTA FY2024</div></div>
   </div>
   <h2 class="section-title">Taxpayer Cost Escalation</h2>
@@ -186,7 +187,7 @@ footer a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1p
   </div>
   <div class="chart-grid">
     <div class="chart-card"><h3>Employer Pension Cost as % of Payroll (SERS), 2001–2024</h3><div class="chart-area"><canvas id="chartARC"></canvas></div><div class="source">Source: Public Plans Database (publicplansdata.org). MA SERS is PPD ID 50; the US average line is a PPD cross-plan aggregate, not ID 50 — one plan cannot be a national average.</div></div>
-    <div class="chart-card"><h3>Net State Deficit Trend (FY2015–2024)</h3><div class="chart-area"><canvas id="chartDeficitTrend"></canvas></div><div class="source">Source: Commonwealth ACFR FY2015–FY2024</div></div>
+    <div class="chart-card"><h3>Net State Deficit Trend (FY2015–2025)</h3><div class="chart-area"><canvas id="chartDeficitTrend"></canvas></div><div class="source">Source: Commonwealth ACFR FY2025, ten-year schedule of net position (FY2016–FY2025); FY2015 from the ACFR FY2024. Read 2026-12-24.</div></div>
   </div>
   <div class="info-box"><h4>📋 What Does This Mean for Taxpayers?</h4><p>When the state promises a pension, it must set aside money today to pay for it later. The "unfunded liability" is the gap between what's been promised and saved. Public pensions are constitutionally protected in Massachusetts and cannot be reduced. The $5.13B annual pension transfer (FY2027, $5,130,518,640 under Section 28 of the FY2027 budget) goes to past promises, not current services. The funding schedule filed in January 2026 raises it 4.0% a year to FY2038, with the final amortization payment in FY2039.</p></div>
 </div>
@@ -320,16 +321,16 @@ footer a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1p
     <div class="stat-card"><div class="label">State OPEB Liability</div><div class="value red">$15.5B</div><div class="sub">Total promised</div></div>
     <div class="stat-card"><div class="label">State OPEB Assets</div><div class="value blue">$2.8B</div><div class="sub">Saved so far</div></div>
     <div class="stat-card"><div class="label">State Funded %</div><div class="value red">18.1%</div><div class="sub">82¢ of $1 doesn't exist</div></div>
-    <div class="stat-card"><div class="label">Statewide Total</div><div class="value red">$56.1B</div><div class="sub">All entities combined</div></div>
-    <div class="stat-card"><div class="label">Statewide Funded %</div><div class="value red">5.9%</div><div class="sub">$3.3B for $56.1B owed</div></div>
+    <div class="stat-card"><div class="label">State + Cities &amp; Towns</div><div class="value red">$46.4B</div><div class="sub">PERAC, May 2026 report</div></div>
+    <div class="stat-card"><div class="label">State + Local Funded %</div><div class="value red">12.5%</div><div class="sub">$5.8B for $46.4B owed</div></div>
   </div>
   <div class="alert"><h4>⚠️ OPEB: Far Worse Than Pensions</h4><div class="alert-grid">
-    <div class="alert-item">Statewide OPEB liability: <strong>$56.1 billion</strong> — only <strong>5.9% funded</strong></div>
-    <div class="alert-item">Municipal OPEB: <strong>$5.0B across ~220 districts</strong>, 14.4% funded</div>
+    <div class="alert-item">The state, cities and towns owe <strong>$46.4 billion</strong> in retiree healthcare, <strong>12.5% funded</strong> (PERAC, May 2026)</div>
+    <div class="alert-item">Cities and towns alone: <strong>$30.9B</strong>, 9.8% funded. School and other districts add <strong>$5.0B</strong>, 14.4% funded (PERAC, May 2024)</div>
     <div class="alert-item"><strong>70% of regional systems</strong> have NO OPEB trust fund — fully pay-as-you-go</div>
-    <div class="alert-item"><strong>327 of 351 communities</strong> (93%) carry OPEB obligations</div>
+    <div class="alert-item"><strong>About 300 of 351 cities and towns</strong> report OPEB liabilities. PERAC lists 47 with no data or no plan</div>
     <div class="alert-item">Healthcare costs inflate <strong>5–7% annually</strong> — far outpacing general inflation</div>
-    <div class="alert-item">Component units (MBTA, authorities) carry <strong>$2.9B additional</strong> OPEB</div>
+    <div class="alert-item">Component units (MBTA, authorities) carry <strong>$3.2B additional</strong> OPEB (ACFR FY2025)</div>
   </div></div>
   <div class="chart-grid">
     <div class="chart-card"><h3>OPEB: Promised vs. Saved</h3><div class="chart-area"><canvas id="chartOPEB"></canvas></div></div>
@@ -338,9 +339,10 @@ footer a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1p
   <div class="data-card"><h3>Statewide OPEB Summary</h3>
     <table class="data-table"><thead><tr><th>Category</th><th>Liability</th><th>Assets</th><th>Unfunded</th><th>Funded %</th></tr></thead><tbody>
       <tr><td><strong>State (SRBT)</strong></td><td>$15.5B</td><td>$2.8B</td><td class="highlight">$12.7B</td><td class="highlight">18.1%</td></tr>
-      <tr><td><strong>Municipal (~220)</strong></td><td>$5.0B</td><td>$716M</td><td class="highlight">$4.2B</td><td class="highlight">14.4%</td></tr>
-      <tr><td><strong>All Entities</strong></td><td>$56.1B</td><td>$3.3B</td><td class="highlight">$52.8B</td><td class="highlight">5.9%</td></tr>
-    </tbody></table><div class="source">Source: State row — Commonwealth ACFR FY2025, GASB 74 note, State Retiree Benefits Trust at 30 June 2025 (total OPEB liability $15,527,409K, fiduciary net position $2,807,002K, net $12,720,407K, 18.1%), retrieved 2026-12-13. Municipal and all-entities rows — PERAC OPEB Summary (May 2024), which still carries the earlier state figure inside its total.</div></div>
+      <tr><td><strong>Cities and towns (~300)</strong></td><td>$30.9B</td><td>$3.0B</td><td class="highlight">$27.9B</td><td class="highlight">9.8%</td></tr>
+      <tr><td><strong>State + cities and towns</strong></td><td>$46.4B</td><td>$5.8B</td><td class="highlight">$40.6B</td><td class="highlight">12.5%</td></tr>
+      <tr><td>Districts and authorities (~220), May 2024</td><td>$5.0B</td><td>$716M</td><td class="highlight">$4.2B</td><td class="highlight">14.4%</td></tr>
+    </tbody></table><div class="source">Source: State row — Commonwealth ACFR FY2025, GASB 74 note, State Retiree Benefits Trust at 30 June 2025 (total OPEB liability $15,527,409K, fiduciary net position $2,807,002K, net $12,720,407K, 18.1%), retrieved 2026-12-13. Cities and towns: PERAC OPEB Summary Report, May 2026 (data as of 1 April 2026), which carries the same state figure. The combined row adds those two; PERAC prints no combined total. Districts and authorities: PERAC, May 2024, its newest report on them, kept out of the total because it is two years older. Both read 2026-12-24. This table previously showed <!--retired-quote-->$56.1B, 5.9% funded<!--/retired-quote-->, dated May 2024. That was PERAC&rsquo;s December 2021 total, with a state liability of $22.1B.</div></div>
 
   <h2 class="section-title">The FY2027 Budget Cuts the Deposit and Raises the Promise</h2>
   <div class="alert"><h4>⚠️ Pre-funding down 27% in three years — while benefits are enhanced</h4><div class="alert-grid">
@@ -356,30 +358,31 @@ footer a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1p
 
 <!-- TOTAL DEBT -->
 <div id="debt" class="tab-content">
-  <h2 class="section-title">The Full Debt Picture — $104.5 Billion</h2>
+  <h2 class="section-title">The Full Debt Picture — $107.5 Billion</h2>
   <div class="stat-row">
-    <div class="stat-card"><div class="label">Bonded Debt</div><div class="value blue">$48.0B</div><div class="sub">GO + special obligation</div></div>
+    <div class="stat-card"><div class="label">Bonded Debt</div><div class="value blue">$50.7B</div><div class="sub">State, MSBA, MBTA, other authorities</div></div>
     <div class="stat-card"><div class="label">Unfunded Pensions</div><div class="value red">$40.0B</div><div class="sub">SERS + MTRS + Boston Teachers</div></div>
     <div class="stat-card"><div class="label">Unfunded OPEB</div><div class="value red">$12.7B</div><div class="sub">Retiree healthcare</div></div>
-    <div class="stat-card"><div class="label">MBTA Pension+OPEB</div><div class="value amber">$3.8B</div><div class="sub">Separate authority</div></div>
-    <div class="stat-card"><div class="label">Net Deficit</div><div class="value red">-$60.2B</div><div class="sub">Liabilities − assets</div></div>
+    <div class="stat-card"><div class="label">MBTA Pension+OPEB</div><div class="value amber">$4.1B</div><div class="sub">Separate authority</div></div>
+    <div class="stat-card"><div class="label">Net Deficit</div><div class="value red">-$61.2B</div><div class="sub">Liabilities − assets</div></div>
   </div>
   <div class="chart-grid">
     <div class="chart-card"><h3>Total Liabilities Breakdown</h3><div class="chart-area"><canvas id="chartDebtBreak"></canvas></div></div>
-    <div class="chart-card"><h3>Net Deficit Trajectory (FY2015–2024)</h3><div class="chart-area"><canvas id="chartDebtTrend"></canvas></div><div class="source">Source: Commonwealth ACFR FY2015–FY2024</div></div>
+    <div class="chart-card"><h3>Net Deficit Trajectory (FY2015–2025)</h3><div class="chart-area"><canvas id="chartDebtTrend"></canvas></div><div class="source">Source: Commonwealth ACFR FY2025, ten-year schedule of net position (FY2016–FY2025); FY2015 from the ACFR FY2024. Read 2026-12-24.</div></div>
   </div>
   <div class="data-card"><h3>Complete Liability Inventory</h3>
     <table class="data-table"><thead><tr><th>Category</th><th>Amount</th><th>Entity</th></tr></thead><tbody>
-      <tr><td>General Obligation Bonds</td><td class="highlight">$27.7B</td><td>Commonwealth</td></tr>
-      <tr><td>Special Obligation Bonds</td><td class="highlight">$4.5B</td><td>Transportation, Convention Ctrs</td></tr>
-      <tr><td>MSBA School Construction</td><td class="highlight">$5.4B</td><td>School Building Authority</td></tr>
-      <tr><td>MBTA Bonded Debt</td><td class="highlight">$5.4B</td><td>Revenue bonds, RRIF, BABs</td></tr>
-      <tr><td>MassDOT + MWRA + Other</td><td class="highlight">$4.8B</td><td>Various authorities</td></tr>
+      <tr><td>General Obligation Bonds</td><td class="highlight">$29.6B</td><td>Commonwealth</td></tr>
+      <tr><td>Special Obligation Bonds</td><td class="highlight">$4.6B</td><td>Transportation, Convention Ctrs, highway grant notes</td></tr>
+      <tr><td>MSBA School Construction</td><td class="highlight">$5.3B</td><td>School Building Authority</td></tr>
+      <tr><td>MBTA Bonded Debt</td><td class="highlight">$6.4B</td><td>MBTA</td></tr>
+      <tr><td>MassDOT + Clean Water Trust + Other</td><td class="highlight">$4.9B</td><td>Various authorities</td></tr>
       <tr style="border-top:2px solid var(--navy)"><td><strong>Unfunded Pension Liability</strong></td><td class="highlight">$40.0B</td><td>SERS + MTRS + Boston Teachers (PERAC, 1 Jan 2026)</td></tr>
       <tr><td>Net OPEB Liability</td><td class="highlight">$12.7B</td><td>State Retirees Benefits Trust (ACFR FY2025)</td></tr>
-      <tr><td>MBTA OPEB</td><td class="highlight">$2.0B</td><td>Separate</td></tr>
-      <tr style="background:rgba(192,57,43,0.05);font-weight:700"><td>TOTAL</td><td class="highlight">$104.5B</td><td>Bonded $48.0B + pensions $40.0B + OPEB $12.7B + MBTA pension and OPEB $3.8B</td></tr>
-    </tbody></table></div>
+      <tr><td>MBTA Pension</td><td class="highlight">$1.8B</td><td>Separate (ACFR FY2025)</td></tr>
+      <tr><td>MBTA OPEB</td><td class="highlight">$2.3B</td><td>Separate (ACFR FY2025)</td></tr>
+      <tr style="background:rgba(192,57,43,0.05);font-weight:700"><td>TOTAL</td><td class="highlight">$107.5B</td><td>Bonded $50.7B + pensions $40.0B + OPEB $12.7B + MBTA pension and OPEB $4.1B</td></tr>
+    </tbody></table><div class="source">Source: Commonwealth ACFR FY2025 (30 June 2025, published 30 April 2026), read 2026-12-24. State and MSBA bonds are principal, from the note on long-term obligations; authority bonds are net of discounts and premiums, from the component-unit table. Pensions: PERAC, 1 January 2026. The total is this project&rsquo;s sum of unrounded figures. It leaves out $5.9B of revenue bonds held in the state&rsquo;s business-type activities, such as higher education and unemployment insurance.</div></div>
 </div>
 
 <!-- STATE COMPARISON -->
@@ -389,23 +392,23 @@ footer a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:1p
     <div class="chart-card"><h3>Pension Funded Ratios — MA vs. Selected States</h3><div class="chart-area tall"><canvas id="chartStateComp"></canvas></div><div class="source">Source: Public Plans Database; individual state ACFRs</div></div>
     <div class="chart-card"><h3>MA SERS vs. National Avg, 2001–2024</h3><div class="chart-area tall"><canvas id="chartMAvsNational"></canvas></div><div class="source">Source: Public Plans Database</div></div>
   </div>
-  <div class="info-box"><h4>📋 Context</h4><p>National aggregate funded ratio: 76.7% (FY2024). MA SERS (72.5%) is below average; MTRS (60.7%) is significantly worse. Both MA ratios are PERAC&rsquo;s 1 January 2024 valuation, the FY2024 basis of this comparison; by 1 January 2026 they were 75.2% and 65.2%. States like Illinois, NJ, and Kentucky have worse pension funding overall. But Massachusetts stands out for: (1) the sheer size of teachers' unfunded liability, (2) abysmal OPEB funding (5.9% statewide), and (3) the escalating annual cost ($5.13B FY2027). On the positive side, the Commonwealth has made its full ARC since FY2015.</p></div>
+  <div class="info-box"><h4>📋 Context</h4><p>National aggregate funded ratio: 76.7% (FY2024). MA SERS (72.5%) is below average; MTRS (60.7%) is significantly worse. Both MA ratios are PERAC&rsquo;s 1 January 2024 valuation, the FY2024 basis of this comparison; by 1 January 2026 they were 75.2% and 65.2%. States like Illinois, NJ, and Kentucky have worse pension funding overall. But Massachusetts stands out for: (1) the sheer size of teachers' unfunded liability, (2) abysmal OPEB funding (12.5% across the state, cities and towns), and (3) the escalating annual cost ($5.13B FY2027). On the positive side, the Commonwealth has made its full ARC since FY2015.</p></div>
   <div class="data-card"><h3>Data Sources</h3>
     <table class="data-table"><thead><tr><th>Source</th><th>Data Used</th><th>Date</th></tr></thead><tbody>
-      <tr><td><strong>Commonwealth ACFR FY2024</strong></td><td>Net position, pension/OPEB notes, bonded debt</td><td>Apr 2025</td></tr>
-      <tr><td><strong>PERAC Actuarial Valuations (2024)</strong></td><td>SERS/MTRS funded ratios, liabilities, membership</td><td>Fall 2024</td></tr>
+      <tr><td><strong>Commonwealth ACFR FY2025</strong></td><td>Net position, OPEB note, bonded debt, MBTA liabilities</td><td>Apr 2026</td></tr>
+      <tr><td><strong>PERAC Commonwealth Actuarial Valuation, 1 Jan 2026</strong></td><td>SERS/MTRS funded ratios and liabilities; membership counts are from the 2024 valuation</td><td>Nov 2026</td></tr>
       <tr><td><strong>PERAC Jan 2025 Funded Ratio List</strong></td><td>99 municipal funded ratios, ARR, schedules</td><td>Jan 2025</td></tr>
       <tr><td><strong>Public Plans Database (PPD #50)</strong></td><td>23-year SERS time series: assets, returns, ARC, demographics</td><td>FY2024</td></tr>
       <tr><td><strong>PRIT Fund ACFR FY2024</strong></td><td>Total assets, returns, allocation, fees</td><td>Dec 2024</td></tr>
       <tr><td><strong>PRIM FY2026 Operating Budget</strong></td><td>Fee projections, asset class costs</td><td>May 2025</td></tr>
       <tr><td><strong>Mass Retirees Association</strong></td><td>MTRS details, funding schedule amounts</td><td>Dec 2024</td></tr>
-      <tr><td><strong>PERAC OPEB Summary Reports</strong></td><td>Statewide OPEB liabilities by entity</td><td>May 2024</td></tr>
+      <tr><td><strong>PERAC OPEB Summary Reports</strong></td><td>State, cities and towns (May 2026); districts and authorities (May 2024)</td><td>May 2026</td></tr>
       <tr><td><strong>DLS/Mass.gov Analysis</strong></td><td>Municipal funded ratio analysis</td><td>Feb 2025</td></tr>
     </tbody></table></div>
 </div>
 
 </div>
-<footer><strong>Massachusetts Fiscal Transparency Project</strong><br>Data: Commonwealth ACFR FY2024 · PERAC Valuations · Public Plans Database · PRIT ACFR · PERAC Funded Ratio List (Jan 2025)<br><a href="./">← Back to Dashboard Index</a> &middot; <a href="tax-burden-dashboard.html">The Five Layers &mdash; where this lands on a household &rarr;</a></footer>
+<footer><strong>Massachusetts Fiscal Transparency Project</strong><br>Data: Commonwealth ACFR FY2025 · PERAC Valuations · Public Plans Database · PRIT ACFR · PERAC Funded Ratio List (Jan 2025)<br><a href="./">← Back to Dashboard Index</a> &middot; <a href="tax-burden-dashboard.html">The Five Layers &mdash; where this lands on a household &rarr;</a></footer>
 
 <script>
 const charts={};
@@ -426,7 +429,7 @@ function initOverview(){
   const arcMA=[7.4,5.3,10.5,9.1,9.9,10.6,9.8,8.1,14.8,13.7,9.8,12.6,13.5,13.5,11.1,12.3,13.8,16.1,17.0,18.0,17.5,20.6,20.2,18.3];
   const arcUS=[8.8,8.7,10.6,11.9,13.7,14.3,13.9,12.9,14.4,15.5,16.3,18.1,20.2,20.4,20.2,21.3,20.1,21.0,21.1,21.9,22.1,22.7,22.5,24.8];
   safeChart('chartARC',{type:'line',data:{labels:LBL,datasets:[{label:'MA SERS (%)',data:arcMA,borderColor:RED,backgroundColor:'rgba(168,23,51,0.08)',fill:true,tension:0.3,pointRadius:2},{label:'US Average',data:arcUS,borderColor:NAVY,borderDash:[4,4],tension:0.3,pointRadius:0}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{title:{display:true,text:'% of Payroll'},grid:GRID}}}});
-  safeChart('chartDeficitTrend',{type:'line',data:{labels:['FY15','FY16','FY17','FY18','FY19','FY20','FY21','FY22','FY23','FY24'],datasets:[{label:'Net Deficit ($B)',data:[49.6,52.1,53.8,69.1,68.2,73.0,66.8,67.4,63.6,60.2],borderColor:RED,backgroundColor:'rgba(168,23,51,0.08)',fill:true,tension:0.3,pointRadius:4,pointBackgroundColor:RED}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{title:{display:true,text:'$Billions'},grid:GRID}}}});
+  safeChart('chartDeficitTrend',{type:'line',data:{labels:['FY15','FY16','FY17','FY18','FY19','FY20','FY21','FY22','FY23','FY24','FY25'],datasets:[{label:'Net Deficit ($B)',data:[49.6,52.9,57.3,69.1,68.4,73.0,75.8,67.4,63.6,60.2,61.2],borderColor:RED,backgroundColor:'rgba(168,23,51,0.08)',fill:true,tension:0.3,pointRadius:4,pointBackgroundColor:RED}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{title:{display:true,text:'$Billions'},grid:GRID}}}});
 }
 function initPensions(){
   const sers=[91.8,94,79.5,83.9,82.8,81.5,85.1,89.4,71.6,76.5,81,73.8,69.1,70.3,67.5,63.5,64.7,64.9,63.7,null,66.4,72.9,71.3,72.5];
@@ -459,15 +462,15 @@ function initMunicipal(){
   safeChart('chartARRDist',{type:'bar',data:{labels:['5.5%','6–6.5%','6.5–6.75%','7.0%','7–7.5%','7.5%','7.5–7.88%'],datasets:[{label:'Systems',data:[1,5,8,49,18,12,6],backgroundColor:[GREEN,GREEN+'CC',GREEN+'99',NAVY,GOLD+'CC',GOLD,RED],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{grid:GRID}}}});
 }
 function initOPEB(){
-  safeChart('chartOPEB',{type:'bar',data:{labels:['State OPEB','Municipal','All Entities'],datasets:[{label:'Total Liability',data:[15.5,5,56.1],backgroundColor:RED,borderRadius:6,barPercentage:0.5},{label:'Assets',data:[2.8,0.716,3.3],backgroundColor:NAVY,borderRadius:6,barPercentage:0.5}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{title:{display:true,text:'$Billions'},grid:GRID}}}});
-  safeChart('chartOPEBvsPension',{type:'bar',data:{labels:['SERS','MTRS','State OPEB','Muni OPEB','All OPEB'],datasets:[{label:'Funded %',data:[75.2,65.2,18.1,14.4,5.9],backgroundColor:[GOLD,RED2,DARKRED,DARKRED+'CC',DARKRED+'99'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:100,grid:GRID}}}});
+  safeChart('chartOPEB',{type:'bar',data:{labels:['State','Cities & towns','State + cities & towns','Districts (2024)'],datasets:[{label:'Total Liability',data:[15.5,30.9,46.4,5.0],backgroundColor:RED,borderRadius:6,barPercentage:0.5},{label:'Assets',data:[2.8,3.0,5.8,0.716],backgroundColor:NAVY,borderRadius:6,barPercentage:0.5}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{title:{display:true,text:'$Billions'},grid:GRID}}}});
+  safeChart('chartOPEBvsPension',{type:'bar',data:{labels:['SERS','MTRS','State OPEB','City/town OPEB','State + local OPEB'],datasets:[{label:'Funded %',data:[75.2,65.2,18.1,9.8,12.5],backgroundColor:[GOLD,RED2,DARKRED,DARKRED+'CC',DARKRED+'99'],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true,max:100,grid:GRID}}}});
   // State Retiree Benefits Trust Fund deposit, GAA line 1595-6152, FY24-FY27 enacted.
   // Source: official mass.gov GAA export gaabudgets.xlsx, retrieved 2026-08-11.
   safeChart('chartSRBT',{type:'bar',data:{labels:['FY24','FY25','FY26','FY27'],datasets:[{label:'SRBT deposit ($M)',data:[550,550,450,400],backgroundColor:[NAVY,NAVY,GOLD,DARKRED],borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,title:{display:true,text:'$ Millions'},grid:GRID,ticks:{callback:v=>'$'+v+'M'}}}}});
 }
 function initDebt(){
-  safeChart('chartDebtBreak',{type:'doughnut',data:{labels:['Bonded ($48.0B)','Pensions ($40.0B)','OPEB ($12.7B)','MBTA P+O ($3.8B)'],datasets:[{data:[48,40.0,12.7,3.8],backgroundColor:[NAVY,RED,GOLD,PURPLE]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:11}}}}}});
-  safeChart('chartDebtTrend',{type:'line',data:{labels:['FY15','FY16','FY17','FY18','FY19','FY20','FY21','FY22','FY23','FY24'],datasets:[{label:'Net Deficit ($B)',data:[49.6,52.1,53.8,69.1,68.2,73,66.8,67.4,63.6,60.2],borderColor:RED,backgroundColor:'rgba(168,23,51,0.1)',fill:true,tension:0.3,pointRadius:5,pointBackgroundColor:RED}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{grid:GRID}}}});
+  safeChart('chartDebtBreak',{type:'doughnut',data:{labels:['Bonded ($50.7B)','Pensions ($40.0B)','OPEB ($12.7B)','MBTA P+O ($4.1B)'],datasets:[{data:[50.7,40.0,12.7,4.1],backgroundColor:[NAVY,RED,GOLD,PURPLE]}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{font:{size:11}}}}}});
+  safeChart('chartDebtTrend',{type:'line',data:{labels:['FY15','FY16','FY17','FY18','FY19','FY20','FY21','FY22','FY23','FY24','FY25'],datasets:[{label:'Net Deficit ($B)',data:[49.6,52.9,57.3,69.1,68.4,73.0,75.8,67.4,63.6,60.2,61.2],borderColor:RED,backgroundColor:'rgba(168,23,51,0.1)',fill:true,tension:0.3,pointRadius:5,pointBackgroundColor:RED}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{grid:GRID}}}});
 }
 function initComparison(){
   safeChart('chartStateComp',{type:'bar',data:{labels:['Wisconsin','Tennessee','New York','N Carolina','Natl Avg','MA SERS','California','CT','MA MTRS','New Jersey','Illinois','Kentucky'],datasets:[{label:'Funded %',data:[102,97,93,90,76.7,72.5,72,52,60.7,50,42,38],backgroundColor:[102,97,93,90,76.7,72.5,72,52,60.7,50,42,38].map(v=>v>80?GREEN:v>70?GOLD:v>60?'#14558F':RED),borderRadius:6}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',scales:{x:{beginAtZero:true,max:110,grid:GRID}}}});
