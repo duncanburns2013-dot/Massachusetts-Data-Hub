@@ -404,9 +404,10 @@ footer a:hover{color:var(--gold)}
     <table class="data-table">
       <tr><th>Income Bracket</th><th>Effective Rate</th><th>Notes</th></tr>
       <tr><td>&lt; $26,800</td><td>8.2%</td><td>Low income</td></tr>
-      <tr><td>$26,800 – $103,500</td><td>9.2 – 9.6%</td><td>Working/middle class</td></tr>
+      <tr><td>$26,800 – $59,100</td><td>9.2%</td><td>Working class</td></tr>
+      <tr><td>$59,100 – $103,500</td><td>9.6%</td><td>Middle class</td></tr>
       <tr><td class="highlight">$103,500 – $160,000</td><td class="highlight">10.0%</td><td class="highlight">HIGHEST burden — upper middle class</td></tr>
-      <tr><td>$160,000 – $391,100</td><td>9.0%</td><td>Upper income</td></tr>
+      <tr><td>$160,000 – $391,100</td><td>9.1%</td><td>Upper income</td></tr>
       <tr><td>$391,100 – $1,000,600</td><td class="good">7.9%</td><td>Lowest burden bracket</td></tr>
       <tr><td>&gt; $1,000,600</td><td>8.9%</td><td>Top 1% (post-surtax)</td></tr>
     </table>
@@ -1319,7 +1320,7 @@ footer a:hover{color:var(--gold)}
       </div>
       <div style="display:flex;align-items:center;gap:0;margin-bottom:2px;padding-left:48px">
         <div style="width:20px;flex-shrink:0;text-align:center;color:var(--muted);font-size:1.2rem">↓</div>
-        <div style="flex:1;background:#b8860b;color:#fff;padding:12px 16px;font-size:0.8rem;font-weight:600">Upper middle class ($104K–$233K) absorbs higher burden — already paying the highest effective rate</div>
+        <div style="flex:1;background:#b8860b;color:#fff;padding:12px 16px;font-size:0.8rem;font-weight:600">Upper middle class ($104K–$160K) absorbs higher burden — already paying the highest effective rate</div>
       </div>
       <div style="display:flex;align-items:center;gap:0;margin-bottom:2px;padding-left:72px">
         <div style="width:20px;flex-shrink:0;text-align:center;color:var(--muted);font-size:1.2rem">↓</div>
@@ -1337,7 +1338,7 @@ footer a:hover{color:var(--gold)}
     <div class="chart-card">
       <h3>Effective Tax Rate by Income Group — Who Actually Pays the Most?</h3>
       <div class="chart-area"><canvas id="chartImpactRate"></canvas></div>
-      <div class="source">Source: ITEP "Who Pays?" 2024 (bars: all MA state+local taxes) and IRS SOI tax year 2023 (line: <strong>federal</strong> income tax). The two series are not comparable and are shown together only for scale: the federal line rises above the ITEP bars at the top because it is a different tax, not because income tax exceeds all taxes. The IRS figures are percentile bands mapped approximately onto ITEP's dollar bands. On the ITEP bars alone, the upper middle class pays more of its income in MA state+local tax than millionaires do — a quirk of the near-flat income tax combined with regressive property and sales taxes.</div>
+      <div class="source">Source: ITEP "Who Pays?" 2024 (bars: all MA state+local taxes) and IRS SOI tax year 2023 (line: <strong>federal</strong> income tax). The two series are not comparable and are shown together only for scale: the federal line rises above the ITEP bars at the top because it is a different tax, not because income tax exceeds all taxes. The IRS publishes percentile bands, so each ITEP group shows the rate of the IRS band it overlaps most in dollars. $59K–$104K and $104K–$160K fall in the same IRS band, so both show 9.8%. On the ITEP bars alone, the upper middle class pays more of its income in MA state+local tax than millionaires do — a quirk of the near-flat income tax combined with regressive property and sales taxes.</div>
     </div>
     <div class="chart-card">
       <h3>The Double Squeeze: Income Tax vs. Sales and Property Tax</h3>
@@ -1622,8 +1623,8 @@ const SURTAX_FY26_BENCHMARK = 2.400;   // budgeted; the $980M gap is the story
 // ITEP "Who Pays?" 7th Ed. (2024): effective ALL state+local tax rate by income
 // band. chartBracket and chartImpactRate both plot this, and the "highest burden"
 // card derives its band and its rate from it rather than naming them by hand.
-const ITEP_BANDS = ['<$27K','$27K–$104K','$104K–$160K','$160K–$391K','$391K–$1M','>$1M'];
-const ITEP_RATES = [8.2, 9.4, 10.0, 9.0, 7.9, 8.9];
+const ITEP_BANDS = ['<$27K','$27K–$59K','$59K–$104K','$104K–$160K','$160K–$391K','$391K–$1M','>$1M'];
+const ITEP_RATES = [8.2, 9.2, 9.6, 10.0, 9.1, 7.9, 8.9];   // ITEP's TOTAL TAXES row, all seven groups
 
 // ── Derived once, read everywhere ───────────────────────────────────────────
 const gaaAt = fy => GAA_SIGNED[GAA_LABELS.indexOf(fy)];
@@ -1908,7 +1909,7 @@ function initCharts(tab) {
         type: 'bar',
         data: {
           labels: ITEP_BANDS,
-          datasets: [{ label: 'Effective Tax Rate %', data: ITEP_RATES, backgroundColor: ['#14558F','#14558F','#A81733','#14558F','#388557','#14558F'], borderRadius: 6 }]
+          datasets: [{ label: 'Effective Tax Rate %', data: ITEP_RATES, backgroundColor: ['#14558F','#14558F','#14558F','#A81733','#14558F','#388557','#14558F'], borderRadius: 6 }]
         },
         options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 12, title: { display: true, text: '% of Income' } } }, plugins: { legend: { display: false } } }
       });
@@ -2615,7 +2616,7 @@ function initCharts(tab) {
       // The highest-burden band and its rate both read off the ITEP series. The card
       // said "$104K - $233K ... 10%", but that band is a hybrid: $104K is ITEP's
       // $103,500 edge and $233K is the IRS top-10% floor ($232,957). ITEP's 10% band
-      // ends at $160,000; $160K-$391K is 9.0%, so the 10% claim did not reach $233K.
+      // ends at $160,000; $160K-$391K is 9.1%, so the 10% claim did not reach $233K.
       var iSq = ITEP_RATES.indexOf(Math.max.apply(null, ITEP_RATES));
       putTxt('cnSqBand', ITEP_BANDS[iSq]);
       putTxt('cnSqRate', ITEP_RATES[iSq].toFixed(1) + '%');
@@ -2634,8 +2635,8 @@ function initCharts(tab) {
         data: {
           labels: ITEP_BANDS,
           datasets: [
-            { label: 'MA state+local taxes, all types (ITEP)', data: ITEP_RATES, backgroundColor: ['#14558F','#14558F','#14558F','#14558F','#388557','#A81733'], borderRadius: 5 },
-            { label: 'Federal income tax only (IRS SOI, approx. band match)', data: [2.1, 6.2, 9.8, 13.0, 21.3, 27.3], backgroundColor: 'transparent', type: 'line', borderColor: '#0B1113', pointRadius: 5, pointBackgroundColor: '#0B1113', borderWidth: 2 }
+            { label: 'MA state+local taxes, all types (ITEP)', data: ITEP_RATES, backgroundColor: ['#14558F','#14558F','#14558F','#14558F','#14558F','#388557','#A81733'], borderRadius: 5 },
+            { label: 'Federal income tax only (IRS SOI, approx. band match)', data: [2.1, 6.2, 9.8, 9.8, 16.5, 21.3, 27.3], backgroundColor: 'transparent', type: 'line', borderColor: '#0B1113', pointRadius: 5, pointBackgroundColor: '#0B1113', borderWidth: 2 }
           ]
         },
         options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 30, title: { display: true, text: '% of income' } } }, plugins: { legend: { position: 'top', labels: { font: { size: 10 } } } } }
@@ -2643,7 +2644,7 @@ function initCharts(tab) {
       safeChart('chartDoubleSqueeze', {
         type: 'bar',
         data: {
-          labels: ['<$27K', '$27K–$59K', '$59K–$104K', '$104K–$160K', '$160K–$391K', '$391K–$1M', '>$1M'],
+          labels: ITEP_BANDS,
           datasets: [
             { label: 'Sales + property tax (% of income)', data: [9.2, 6.3, 5.6, 5.7, 4.9, 3.5, 2.1], backgroundColor: '#14558F', borderRadius: 5 },
             { label: 'State income tax (% of income)', data: [-1.0, 2.8, 3.9, 4.2, 4.2, 4.3, 6.8], backgroundColor: '#A81733', borderRadius: 5 }
