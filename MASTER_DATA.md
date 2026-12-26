@@ -244,6 +244,7 @@ The 18,758 is outflow 100,573 against inflow 81,815 (returns, 2023-24; data/irs-
 | MA returns of $1M or more | 27,450 in TY2023 ($86.0B AGI), 27,270 in TY2022 ($92.3B) | IRS Historic Table 2, `23in55cmcsv.csv` and `22in55cmcsv.csv`, read 2026-12-26 | ⏳ re-read by 2027-10-31 — tax year 2024 table |
 | 2024 US growth from immigration | 84% | Census Vintage 2026, `NST-EST2026-ALLDATA.csv`, US row: NIM 2,734,459 of 3,249,351 total growth, read 2026-12-17. CONFIRMED unchanged by the new vintage | ⏳ re-read by 2027-12-31 — Census Vintage 2027. The comparable 2026 share is **-6%**: NIM turned negative while population still grew on natural increase |
 | MA net international migration, 2024 to 2026 | **75,866 → 40,888 → 18,281** — a 76% fall in two years. This row was "Historic decline (2025 proj)" against Vintage 2025; Vintage 2026 measures it rather than projecting it | Census Vintage 2026, `NST-EST2026-ALLDATA.csv`, Massachusetts row, read 2026-12-17 | ⏳ re-read by 2027-12-31 — Census Vintage 2027, due December |
+| MA taxes as a share of family income, seven income groups, lowest to top 1% | Sales and excise plus property 9.2 / 6.3 / 5.6 / 5.7 / 4.9 / 3.5 / 2.1%; income tax -1.0 / 2.8 / 3.9 / 4.2 / 4.2 / 4.3 / 6.8%. The first set is ITEP's two lines added together | ITEP "Who Pays?" 7th Edition (Jan 2024), itep.org/massachusetts-who-pays-7th-edition | 🔒 ITEP 7th Edition, a published document. |
 
 ---
 

@@ -1273,10 +1273,10 @@ footer a:hover{color:var(--gold)}
       </ul>
     </div>
     <div style="background:#fff;border:1px solid var(--border);border-left:5px solid var(--blue);border-radius:14px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,0.03)">
-      <div style="font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--blue);margin-bottom:6px">Most regressive burden</div>
+      <div style="font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--blue);margin-bottom:6px">Squeezed by sales and property tax</div>
       <div style="font-family:'DM Serif Display',Georgia,serif;font-size:1.2rem;color:var(--navy);margin-bottom:10px">Working Class<br><span style="font-size:0.85rem;font-style:italic">$34K – $69K</span></div>
       <ul style="font-size:0.82rem;color:var(--text);line-height:1.8;list-style:none;padding:0">
-        <li style="padding:4px 0;border-bottom:1px solid var(--border)">💸 Pays <strong>1.4–2.1% of income</strong> toward immigration shelter costs — the most regressive share of any group</li>
+        <li style="padding:4px 0;border-bottom:1px solid var(--border)">💸 Sales and property taxes take <strong>6.3% of income</strong> at $27K–$59K, against 2.8% for income tax (ITEP, 2024)</li>
         <li style="padding:4px 0;border-bottom:1px solid var(--border)">🏘️ Concentrated in <strong>inner-ring cities</strong> bearing the direct service burden</li>
         <li style="padding:4px 0;border-bottom:1px solid var(--border)">🏠 Competes with new arrivals for <strong>housing, entry-level wages, and services</strong></li>
         <li style="padding:4px 0;border-bottom:1px solid var(--border)">⚡ <strong>Electricity, childcare, and rent</strong> consume a much larger share of income than for higher earners</li>
@@ -1340,9 +1340,9 @@ footer a:hover{color:var(--gold)}
       <div class="source">Source: ITEP "Who Pays?" 2024 (bars: all MA state+local taxes) and IRS SOI tax year 2023 (line: <strong>federal</strong> income tax). The two series are not comparable and are shown together only for scale: the federal line rises above the ITEP bars at the top because it is a different tax, not because income tax exceeds all taxes. The IRS figures are percentile bands mapped approximately onto ITEP's dollar bands. On the ITEP bars alone, the upper middle class pays more of its income in MA state+local tax than millionaires do — a quirk of the near-flat income tax combined with regressive property and sales taxes.</div>
     </div>
     <div class="chart-card">
-      <h3>Immigration Cost Burden vs. Income Tax Share — The Double Squeeze</h3>
+      <h3>The Double Squeeze: Income Tax vs. Sales and Property Tax</h3>
       <div class="chart-area"><canvas id="chartDoubleSqueeze"></canvas></div>
-      <div class="source">Source: ITEP / BU Study (immigration cost burden); IRS SOI (federal income tax share). The working class bears a disproportionate share of immigration costs, while on ITEP's figures the upper middle class bears the heaviest MA state+local burden relative to income.</div>
+      <div class="source">Source: ITEP "Who Pays?" 7th Edition (January 2024), Massachusetts state and local taxes as a share of family income, 2024 tax law at 2023 incomes, seniors excluded. Below $391K, sales and property taxes take more of a family's income than income tax does. The sales and property bar adds ITEP's two lines (sales and excise, property). The lowest group's income tax is negative because refundable credits exceed the tax owed. <strong>Corrected 26 December 2026:</strong> an earlier version plotted immigration cost and state income tax shares that no source supported, so both were removed.</div>
     </div>
   </div>
 
@@ -2643,10 +2643,10 @@ function initCharts(tab) {
       safeChart('chartDoubleSqueeze', {
         type: 'bar',
         data: {
-          labels: ['Under $25K', '$25K–$50K', '$50K–$75K', '$75K–$125K', 'Over $125K'],
+          labels: ['<$27K', '$27K–$59K', '$59K–$104K', '$104K–$160K', '$160K–$391K', '$391K–$1M', '>$1M'],
           datasets: [
-            { label: 'Immigration cost burden (% of income)', data: [2.1, 1.4, 0.9, 0.5, 0.13], backgroundColor: '#14558F', borderRadius: 5 },
-            { label: 'State income tax (% of income)', data: [2.0, 4.5, 6.2, 9.9, 18.0], backgroundColor: '#A81733', borderRadius: 5 }
+            { label: 'Sales + property tax (% of income)', data: [9.2, 6.3, 5.6, 5.7, 4.9, 3.5, 2.1], backgroundColor: '#14558F', borderRadius: 5 },
+            { label: 'State income tax (% of income)', data: [-1.0, 2.8, 3.9, 4.2, 4.2, 4.3, 6.8], backgroundColor: '#A81733', borderRadius: 5 }
           ]
         },
         options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: false }, y: { beginAtZero: true, title: { display: true, text: '% of income' } } }, plugins: { legend: { position: 'top', labels: { font: { size: 10 } } } } }
