@@ -1023,11 +1023,11 @@ footer a:hover{color:var(--gold)}
   </div>
   <div class="info-box" style="background:var(--red-bg);border-color:rgba(192,57,43,0.12);border-left-color:var(--red)">
     <h4 style="color:var(--red)">📊 What the 2023-24 IRS Data Shows</h4>
-    <p>The 2023-2024 migration data, released by the IRS on 19 November 2026, covers the <strong>second full tax year in which the 4% surtax was in effect</strong> (effective Jan 1, 2023). Net AGI outflow came in at <strong id="mgWhyAgi">—</strong> — the fourth-worst year on record, behind 2020-21 (−$4.30B), 2022-23 (−$4.18B) and 2021-22 (−$3.87B). Net filer loss rose to 18,758 from 16,921, while the income gap narrowed: the average departing filer reported $113,057 of AGI against $94,458 arriving, a 20% premium, down from 29% the year before. Set against the <span id="mgWhySurtax">—</span> the surtax collected across FY2024–FY2026, the state lost more AGI to migration in this single year than the surtax raised in any one of them. Two surtax years still cannot separate the surtax's effect from the tail of COVID-era remote-work migration: filer loss rose while AGI loss fell, and neither series on its own isolates a cause.</p>
+    <p>The 2023-2024 migration data, released by the IRS on 19 November 2026, covers the <strong>second full tax year in which the 4% surtax was in effect</strong> (effective Jan 1, 2023). Net AGI outflow came in at <strong id="mgWhyAgi">—</strong> — the fourth-worst year on record, behind 2020-21 (−$4.30B), 2022-23 (−$4.18B) and 2021-22 (−$3.87B). Net filer loss rose to 18,758 from 16,921, while the income gap narrowed: the average departing filer reported $113,057 of AGI against $94,458 arriving, a 20% premium per return (16% per person), down from 29% (23% per person) the year before. Set against the <span id="mgWhySurtax">—</span> the surtax collected across FY2024–FY2026, the state lost more AGI to migration in this single year than the surtax raised in any one of them. Two surtax years still cannot separate the surtax's effect from the tail of COVID-era remote-work migration: filer loss rose while AGI loss fell, and neither series on its own isolates a cause.</p>
   </div>
   <div class="info-box">
     <h4>ℹ️ About This Data</h4>
-    <p><strong>Source</strong>: IRS Statistics of Income (SOI) — State-to-State Migration Data, derived from individual income tax returns. A "return" represents a single tax filing (individual or joint), and "individuals" includes all exemptions claimed. AGI figures are in thousands of dollars.<br><br>
+    <p><strong>Source</strong>: IRS Statistics of Income (SOI) — State-to-State Migration Data, derived from individual income tax returns. A "return" represents a single tax filing (individual or joint), and "individuals" includes everyone on the return: the filer, a spouse on a joint return, and dependents. In tax year 2023, 32% of Massachusetts returns were joint, 55% single and 10% head of household (IRS Historic Table 2). The IRS does not say how many joint returns have two earners. AGI figures are in thousands of dollars.<br><br>
     <strong>Methodology</strong>: The IRS identifies migration by comparing filing addresses year-over-year. If a filer's address state changes between tax years, they are classified as a migrant. This captures approximately 95% of the filing population. "Net" figures = Inflow minus Outflow (negative = more people/money leaving MA).<br><br>
     <strong>Key context</strong>: The 2014-15 dip in volume reflects an IRS methodology change (switch from exemptions-based to dependent-based counting). The post-2019 acceleration coincides with COVID-era remote work migration and the passage of the "Millionaires Surtax" in 2022. ★ = latest released year. 2023-24 data added November 2026.</p>
   </div>
@@ -1037,27 +1037,27 @@ footer a:hover{color:var(--gold)}
 
 <div id="earners" class="tab-content">
   <h2 class="section-title">Are Wealthy People Leaving Massachusetts?</h2>
-  <p style="font-size:1rem;color:var(--red);font-weight:600;margin-bottom:8px;font-family:'DM Serif Display',Georgia,serif">2023–2024: People leaving MA earned ~20% more on average than people moving in — down from the record 29% gap in 2022–2023.</p>
+  <p style="font-size:1rem;color:var(--red);font-weight:600;margin-bottom:8px;font-family:'DM Serif Display',Georgia,serif">2023–2024: Tax filers leaving MA reported ~20% more income per return than those moving in (16% more per person) — down from the record 29% gap in 2022–2023.</p>
   <p style="font-size:0.75rem;color:var(--muted);margin-bottom:6px;font-family:monospace;letter-spacing:0.04em">Data through IRS SOI 19 November 2026 release &nbsp;·&nbsp; 2024-25 not yet published</p>
   <p style="font-size:0.85rem;color:var(--muted);margin-bottom:20px">Every year the IRS tracks who filed taxes in Massachusetts and what happened to them — did they stay, move in, or move out? This page looks at whether the people <em>leaving</em> Massachusetts are richer than the people <em>arriving</em>, and whether that changed after the new millionaires tax kicked in January 2023.</p>
 
   <div class="alert" style="background:var(--blue-bg);border-color:rgba(26,68,128,0.15);border-left-color:var(--blue)">
     <h4 style="color:var(--blue)">📊 The Short Version</h4>
     <div class="alert-grid">
-      <div class="alert-item">In 2023-24, the average filer <strong>leaving</strong> Massachusetts reported <strong>$113,057</strong> of AGI. The average filer <strong>moving in</strong> reported <strong>$94,458</strong>. That's a gap of <strong>$18,599</strong> per household.</div>
-      <div class="alert-item">The gap <strong>narrowed from $25,918 in 2022-23</strong>, which remains the widest on record. Earners over $200K drove an estimated <strong>70% of the $4.2B net income lost</strong> in 2022-23 (Pioneer Institute analysis of IRS data).</div>
-      <div class="alert-item">For the 10 years before the surtax, the people leaving and arriving earned <strong>roughly the same amount</strong>. Migration was basically income-neutral.</div>
-      <div class="alert-item">The number of Massachusetts residents in the top 1% of earners: <strong id="erCntFirst">—</strong> in <span id="erCntFirstYr">—</span>, <strong id="erCntPeak">—</strong> at its highest in <span id="erCntPeakYr">—</span>, and <strong id="erCntLast">—</strong> in <span id="erCntLastYr">—</span>. Note the count is a fixed 1% of all filers, so it tracks the size of the filing population. The 2023 numbers are not out yet.</div>
-      <div class="alert-item">To be in the top 1% of Massachusetts earners in 2022, you needed to make at least <strong>$891,100 a year</strong> — up from $579,500 in 2013.</div>
-      <div class="alert-item"><strong>Important:</strong> The 2023-24 migration data landed on 19 November 2026 and is on this page. The IRS has still not published 2023 resident-income data, so every top-1% figure below stops at 2022.</div>
+      <div class="alert-item">In 2023-24, the average filer <strong>leaving</strong> Massachusetts reported <strong>$113,057</strong> of AGI. The average filer <strong>moving in</strong> reported <strong>$94,458</strong>. That's a gap of <strong>$18,599</strong> per tax return. A return can be one person or a married couple filing together, so here it is per person: <strong>$77,452</strong> leaving, <strong>$66,955</strong> arriving, a <strong>16%</strong> gap instead of 20%.</div>
+      <div class="alert-item">The gap <strong>narrowed from $25,918 in 2022-23</strong>, which remains the widest on record. Returns over $200K made up <strong>64% of the net income lost</strong> in 2023-24, down from 70% in 2022-23 (IRS SOI migration by size of income). $200K and up is the top bracket the IRS publishes, so this data cannot split $200K–$500K from the very wealthy.</div>
+      <div class="alert-item">From 2013-14 to 2021-22, before the surtax, the gap per return ran from <strong>about zero to 7%</strong>, except 2020-21, when it reached 19%.</div>
+      <div class="alert-item">The number of Massachusetts residents in the top 1% of earners: <strong id="erCntFirst">—</strong> in <span id="erCntFirstYr">—</span>, <strong id="erCntPeak">—</strong> at its highest in <span id="erCntPeakYr">—</span>, and <strong id="erCntLast">—</strong> in <span id="erCntLastYr">—</span>. Note the count is a fixed 1% of all filers, so it tracks the size of the filing population.</div>
+      <div class="alert-item">To be in the top 1% of Massachusetts earners in 2023, you needed to make at least <strong>$895,000 a year</strong> — up from $579,500 in 2013.</div>
+      <div class="alert-item"><strong>Important:</strong> The 2023-24 migration data landed on 19 November 2026 and is on this page. The top-1% figures below run through tax year 2023, the newest the IRS has published.</div>
     </div>
   </div>
 
   <div class="stat-row">
-    <div class="stat-card"><div class="label">Avg Income — People Leaving MA (2023-24)</div><div class="value red">$113,057</div><div class="sub">Per household that moved out</div></div>
-    <div class="stat-card"><div class="label">Avg Income — People Moving Into MA (2023-24)</div><div class="value green">$94,458</div><div class="sub">Per household that moved in</div></div>
-    <div class="stat-card"><div class="label">How Much Richer Are the Leavers?</div><div class="value red">20% more</div><div class="sub">Narrowed from 29% in 2022-23, the widest on record</div></div>
-    <div class="stat-card"><div class="label">Top 1% Earners Still in MA (2022)</div><div class="value blue" id="erCntLast2">—</div><div class="sub">Highest was <span id="erCntPeak2">—</span> in <span id="erCntPeakYr2">—</span> — 2023 data not yet out</div></div>
+    <div class="stat-card"><div class="label">Avg Income — People Leaving MA (2023-24)</div><div class="value red">$113,057</div><div class="sub">Per tax return, single or joint. Per person: $77,452</div></div>
+    <div class="stat-card"><div class="label">Avg Income — People Moving Into MA (2023-24)</div><div class="value green">$94,458</div><div class="sub">Per tax return, single or joint. Per person: $66,955</div></div>
+    <div class="stat-card"><div class="label">How Much Richer Are the Leavers?</div><div class="value red">20% more</div><div class="sub">Per tax return; 16% per person. Down from 29% (23% per person) in 2022-23, the widest on record</div></div>
+    <div class="stat-card"><div class="label">Top 1% Tax Filers in MA (2023)</div><div class="value blue" id="erCntLast2">—</div><div class="sub">Highest was <span id="erCntPeak2">—</span> in <span id="erCntPeakYr2">—</span></div></div>
   </div>
 
   <!-- ===== GAP VISUAL ===== -->
@@ -1071,7 +1071,7 @@ footer a:hover{color:var(--gold)}
             <span style="font-family:'DM Serif Display',Georgia,serif;font-size:1.15rem;color:#fff;white-space:nowrap">$94,458</span>
           </div>
         </div>
-        <div style="width:52px;flex-shrink:0"><span style="font-size:0.6875rem;color:var(--muted)">per<br>household</span></div>
+        <div style="width:52px;flex-shrink:0"><span style="font-size:0.6875rem;color:var(--muted)">per tax<br>return</span></div>
       </div>
       <div style="display:flex;align-items:center;gap:16px;margin-bottom:32px">
         <div style="width:72px;text-align:right;flex-shrink:0"><span style="font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--red)">Moving<br>out</span></div>
@@ -1083,7 +1083,7 @@ footer a:hover{color:var(--gold)}
             <span style="font-size:0.6875rem;font-weight:700;color:#fff;white-space:nowrap">+$18,599</span>
           </div>
         </div>
-        <div style="width:52px;flex-shrink:0"><span style="font-size:0.6875rem;color:var(--muted)">per<br>household</span></div>
+        <div style="width:52px;flex-shrink:0"><span style="font-size:0.6875rem;color:var(--muted)">per tax<br>return</span></div>
       </div>
       <div style="border-top:1px solid var(--border);margin-bottom:28px"></div>
       <div style="display:flex;align-items:stretch;gap:1px;border-radius:10px;overflow:hidden;max-width:420px;margin:0 auto 24px">
@@ -1096,47 +1096,47 @@ footer a:hover{color:var(--gold)}
         </div>
         <div style="flex:1;background:var(--red);padding:18px 0;text-align:center">
           <div style="font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.7);margin-bottom:6px">Departs</div>
-          <div style="font-family:'DM Serif Display',Georgia,serif;font-size:2.2rem;color:#fff;line-height:1">$1.20</div>
+          <div style="font-family:'DM Serif Display',Georgia,serif;font-size:2.2rem;color:#fff;line-height:1">$1.47</div>
         </div>
       </div>
-      <p style="text-align:center;font-size:0.88rem;color:var(--text);line-height:1.6;max-width:440px;margin:0 auto">For every <strong>$1.00 of income</strong> moving into Massachusetts, <strong style="color:var(--red)">$1.20 walks out the door</strong> — down from $1.29 in 2022-23, which remains the widest gap on record.</p>
+      <p style="text-align:center;font-size:0.88rem;color:var(--text);line-height:1.6;max-width:440px;margin:0 auto">For every <strong>$1.00 of income</strong> moving into Massachusetts, <strong style="color:var(--red)">$1.47 walks out the door</strong> ($11.37B out, $7.73B in). That is down from $1.54 in 2022-23. The peak was $1.58 in 2020-21.</p>
     </div>
   </div>
   <!-- ===== END GAP VISUAL ===== -->
 
   <div class="chart-grid">
     <div class="chart-card">
-      <h3>Average Income: People Leaving MA vs. People Arriving (2013–2023)</h3>
+      <h3>Average Income per Tax Return: Leaving MA vs. Arriving (2013–2024)</h3>
       <div class="chart-area"><canvas id="chartAvgAgi"></canvas></div>
       <div class="source">When the two lines are close together, migration is income-neutral — roughly similar earners moving in and out. When the red line rises above the green, wealthier people are leaving than arriving. The gap spiked in 2022-23, the first year of the surtax. Source: IRS migration data.</div>
     </div>
     <div class="chart-card">
       <h3>How Much Richer Are the People Leaving? (% gap, each year)</h3>
       <div class="chart-area"><canvas id="chartAgiPremium"></canvas></div>
-      <div class="source">A bar at 0% means leavers and arrivers earn the same. A bar at +28.7% means leavers earn 29% more on average than the people moving in. The dark red bar in 2022-23 is still the highest in the record; 2023-24 came in at +19.7%. Source: IRS migration data.</div>
+      <div class="source">A bar at 0% means leavers and arrivers earn the same. A bar at +28.7% means leavers earn 29% more on average than the people moving in. The blue bar in 2022-23 is still the highest in the record; 2023-24 came in at +19.7%. Source: IRS migration data.</div>
     </div>
   </div>
 
   <div class="chart-grid">
     <div class="chart-card">
-      <h3>How Many Top-1% Earners Live in Massachusetts? (2013–2022)</h3>
+      <h3>How Many Top-1% Earners Live in Massachusetts? (2013–2023)</h3>
       <div class="chart-area"><canvas id="chartTop1Count"></canvas></div>
-      <div class="source">This counts the Massachusetts tax filers in the top 1% of earners each year. Because the top 1% is by definition 1% of all filers, this line tracks the total filing population rather than any decision by high earners — it peaked in 2020 and has not returned to that level. The 2023 data has not been released yet. Source: IRS resident income data.</div>
+      <div class="source">This counts the Massachusetts tax filers in the top 1% of earners each year. Because the top 1% is by definition 1% of all filers, this line tracks the total filing population rather than any decision by high earners — it peaked in 2020 and has not returned to that level. Source: IRS resident income data.</div>
     </div>
     <div class="chart-card">
-      <h3>How Much Do You Need to Earn to Be in the MA Top 1%? (2013–2022)</h3>
+      <h3>How Much Do You Need to Earn to Be in the MA Top 1%? (2013–2023)</h3>
       <div class="chart-area"><canvas id="chartTop1Floor"></canvas></div>
-      <div class="source">The minimum income needed to crack the top 1% of Massachusetts earners. It is not a one-way climb: the floor fell from <span id="erFloor21">—</span> in 2021 to <span id="erFloor22">—</span> in 2022, a drop of <span id="erFloorDrop">—</span>, after the 2021 capital-gains surge faded. A floor moves when incomes at the top change or when the filer pool changes, and this series on its own cannot separate the two. 2023 data not yet available. Source: IRS resident income data.</div>
+      <div class="source">The minimum income needed to crack the top 1% of Massachusetts earners. It is not a one-way climb: the floor fell from <span id="erFloor21">—</span> in 2021 to <span id="erFloor22">—</span> in 2022, a drop of <span id="erFloorDrop">—</span>, after the 2021 capital-gains surge faded. In 2023 it was $895,032. A floor moves when incomes at the top change or when the filer pool changes, and this series on its own cannot separate the two. Source: IRS resident income data.</div>
     </div>
   </div>
 
-  <p style="font-size:0.8rem;color:var(--muted);text-align:center;margin:-18px 0 20px;font-style:italic">We'll get a clearer picture when the IRS releases resident income data for 2023 and migration data for 2023–2024 (the IRS has indicated around March 2027). As of July 2026 the 2023 resident data has still not appeared; IRS Historic Table 2 remains at tax year 2022. Check back for updates.</p>
+  <p style="font-size:0.8rem;color:var(--muted);text-align:center;margin:-18px 0 20px;font-style:italic">Checked 26 December 2026: the newest IRS releases are tax year 2023 for resident income and 2023-24 for migration. Both are on this page.</p>
 
   <div class="data-card">
     <h3>Every Year Side by Side: Income of People Leaving vs. Arriving</h3>
     <table class="data-table">
       <thead>
-        <tr><th>Year</th><th>Avg Income — Leaving MA</th><th>Avg Income — Moving Into MA</th><th>Difference</th><th>New surtax in effect?</th></tr>
+        <tr><th>Year</th><th>Avg Income per Return — Leaving MA</th><th>Avg Income per Return — Moving Into MA</th><th>Difference</th><th>New surtax in effect?</th></tr>
       </thead>
       <tbody>
         <tr><td>2013-14</td><td>$72,300</td><td>$72,500</td><td class="good">Nearly identical — no gap</td><td>No</td></tr>
@@ -1152,7 +1152,7 @@ footer a:hover{color:var(--gold)}
         <tr style="background:rgba(26,68,128,0.05);font-weight:600"><td>2023-24</td><td class="highlight">$113,100</td><td>$94,500</td><td>Leavers earn 20% more — gap narrowed</td><td style="color:var(--red);font-weight:700">YES — full year</td></tr>
       </tbody>
     </table>
-    <div class="source">Source: IRS state-to-state migration data, 2013–2024. Each row is one tax year. ★ = first year the new 4% surtax on income over ~$1M was in effect. The estimate that $200k+ earners account for ~70% of net AGI outflow is consistent with Pioneer Institute and NTU Foundation analyses of the March 2026 IRS release.</div>
+    <div class="source">Source: IRS state-to-state migration data, 2013–2024. Each row is one tax year. ★ = first year the new 4% surtax on income over ~$1M was in effect. Returns over $200K accounted for 70% of the net income lost in 2022-23 and 64% in 2023-24 (IRS SOI, 2223inmigall.csv and 2324inmigall.csv).</div>
   </div>
 
   <div class="data-card">
@@ -1170,10 +1170,10 @@ footer a:hover{color:var(--gold)}
         <tr><td>2020</td><td>3,346,624</td><td>33,466</td><td>$777,100/yr</td><td>23.5%</td></tr>
         <tr><td>2021</td><td>3,259,802</td><td>32,598</td><td>$988,300/yr</td><td>30.0%</td></tr>
         <tr><td>2022</td><td>3,279,466</td><td>32,795</td><td>$891,100/yr</td><td>23.1%</td></tr>
-        <tr style="background:rgba(184,134,11,0.06);font-style:italic"><td>2023 — not yet released</td><td colspan="4" style="color:var(--amber)">The IRS hasn't published this yet. This is the number that will tell us whether top earners actually started leaving after the surtax hit.</td></tr>
+        <tr><td>2023</td><td>3,310,790</td><td>33,108</td><td>$895,000/yr</td><td>21.0%</td></tr>
       </tbody>
     </table>
-    <div class="source">Source: IRS resident income data, 2013–2022. The "top 1%" just means the highest-earning 1% of all Massachusetts tax filers that year — about 30,000–33,000 people. Across the years in this table they earn between <span id="erShareMin">—</span> and <span id="erShareMax">—</span> of all income reported in the state; the high point is 2021, a year of exceptional capital-gains realisations.</div>
+    <div class="source">Source: IRS resident income data, 2013–2023. The "top 1%" just means the highest-earning 1% of all Massachusetts tax filers that year — about 30,000–33,000 tax returns. Across the years in this table they earn between <span id="erShareMin">—</span> and <span id="erShareMax">—</span> of all income reported in the state; the high point is 2021, a year of exceptional capital-gains realisations.</div>
   </div>
 
   <!-- ===== THREE RISKS ===== -->
@@ -1183,24 +1183,24 @@ footer a:hover{color:var(--gold)}
     <div style="display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap">
       <div style="flex:1;min-width:260px">
         <h3 style="font-size:0.95rem;font-weight:700;color:var(--navy);margin-bottom:10px">⚖️ Risk 1 — The State Is Putting More Weight on Fewer Shoulders</h3>
-        <p style="font-size:0.84rem;color:var(--text);line-height:1.7;margin-bottom:10px">About <strong>32,800 people</strong> — the top 1% of Massachusetts earners — collectively earn 23% of all income in the state. The new surtax depends heavily on this same small group. That makes the state budget unusually sensitive to their decisions about where to live.</p>
-        <p style="font-size:0.84rem;color:var(--text);line-height:1.7">If just <strong>5% of them leave</strong> (roughly <span id="cnLoss5n">—</span> people), Massachusetts could lose an estimated <strong id="cnLoss5">—</strong> in annual income tax revenue. If 10% leave, that rises to <strong id="cnLoss10">—</strong> — <span id="cnLoss10Pct">—</span> of the <span id="cnSurtaxFy25">—</span> surtax the state collected in FY2025.</p>
+        <p style="font-size:0.84rem;color:var(--text);line-height:1.7;margin-bottom:10px">About <strong>33,100 tax filers</strong> — the top 1% of Massachusetts earners — collectively earn 21% of all income in the state. The new surtax depends heavily on this same small group. That makes the state budget unusually sensitive to their decisions about where to live.</p>
+        <p style="font-size:0.84rem;color:var(--text);line-height:1.7">If just <strong>5% of them leave</strong> (roughly <span id="cnLoss5n">—</span> tax filers), Massachusetts could lose an estimated <strong id="cnLoss5">—</strong> in annual income tax revenue. If 10% leave, that rises to <strong id="cnLoss10">—</strong> — <span id="cnLoss10Pct">—</span> of the <span id="cnSurtaxFy25">—</span> surtax the state collected in FY2025.</p>
       </div>
-      <div style="flex-shrink:0;min-width:200px">
+      <div style="flex-shrink:0;min-width:200px;max-width:100%">
         <div style="background:var(--bg);border-radius:10px;padding:20px;text-align:center;border:1px solid var(--border)">
           <div style="font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--muted);margin-bottom:14px">Revenue at risk if top-1% leave</div>
           <div style="display:flex;gap:12px;justify-content:center">
             <div style="text-align:center">
               <div style="font-family:'DM Serif Display',Georgia,serif;font-size:1.5rem;color:var(--amber)" id="cnCard5">—</div>
-              <div style="font-size:0.6875rem;color:var(--muted);margin-top:3px">if 5% leave<br>(~<span id="cnCard5n">—</span> people)</div>
+              <div style="font-size:0.6875rem;color:var(--muted);margin-top:3px">if 5% leave<br>(~<span id="cnCard5n">—</span> filers)</div>
             </div>
             <div style="width:1px;background:var(--border)"></div>
             <div style="text-align:center">
               <div style="font-family:'DM Serif Display',Georgia,serif;font-size:1.5rem;color:var(--red)" id="cnCard10">—</div>
-              <div style="font-size:0.6875rem;color:var(--muted);margin-top:3px">if 10% leave<br>(~<span id="cnCard10n">—</span> people)</div>
+              <div style="font-size:0.6875rem;color:var(--muted);margin-top:3px">if 10% leave<br>(~<span id="cnCard10n">—</span> filers)</div>
             </div>
           </div>
-          <div style="margin-top:12px;font-size:0.6875rem;color:var(--muted);line-height:1.5">Based on avg top-1% income of <span id="cnCardAgi">—</span> and the MA rates stated on this page (5% + 4% surtax over <span id="cnCardFloor">—</span>). 2022 IRS data. Assumes leavers are average for the band and are not replaced.</div>
+          <div style="margin-top:12px;font-size:0.6875rem;color:var(--muted);line-height:1.5">Based on avg top-1% income of <span id="cnCardAgi">—</span> and the MA rates stated on this page (5% + 4% surtax over <span id="cnCardFloor">—</span>). 2023 IRS data. Assumes leavers are average for the band and are not replaced.</div>
         </div>
       </div>
     </div>
@@ -1210,7 +1210,7 @@ footer a:hover{color:var(--gold)}
     <h3 style="font-size:0.95rem;font-weight:700;color:var(--navy);margin-bottom:10px">👻 Risk 2 — The Tax Revenue Massachusetts Never Gets to Collect</h3>
     <p style="font-size:0.84rem;color:var(--text);line-height:1.7;margin-bottom:10px">Most high earners hold the majority of their wealth not in paychecks, but in things they have not sold yet — a company stake, an investment portfolio, a home that has tripled in value. Massachusetts can only tax those gains <em>when the person actually sells</em>.</p>
     <p style="font-size:0.84rem;color:var(--text);line-height:1.7;margin-bottom:10px">If a high earner moves to a no-income-tax state <em>before</em> that sale happens, Massachusetts collects <strong>zero</strong> on what might be the single largest financial event of that person's life. By the time the IRS migration data shows them as "gone," the window has already closed.</p>
-    <p style="font-size:0.84rem;color:var(--text);line-height:1.7;background:rgba(26,68,128,0.04);padding:10px 14px;border-radius:6px;border-left:3px solid var(--blue)"><strong>Caveat:</strong> There is no public data on unrealized gains held by people who have moved, so this cannot be measured directly. But it is worth understanding: the 29% income gap we can measure may be the <em>smaller</em> part of the wealth quietly leaving Massachusetts.</p>
+    <p style="font-size:0.84rem;color:var(--text);line-height:1.7;background:rgba(26,68,128,0.04);padding:10px 14px;border-radius:6px;border-left:3px solid var(--blue)"><strong>Caveat:</strong> There is no public data on unrealized gains held by people who have moved, so this cannot be measured directly. But it is worth understanding: the income gap we can measure may be the <em>smaller</em> part of the wealth quietly leaving Massachusetts.</p>
   </div>
 
   <div style="background:#fff;border:1px solid var(--border);border-left:4px solid var(--amber);border-radius:14px;padding:26px 24px;margin-bottom:26px;box-shadow:0 1px 3px rgba(0,0,0,0.03)">
@@ -1223,7 +1223,7 @@ footer a:hover{color:var(--gold)}
   <div style="background:var(--navy);color:#fff;border-radius:14px;padding:28px 28px 24px;margin-bottom:26px">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap">
       <div style="background:rgba(201,168,76,0.2);border:1px solid rgba(201,168,76,0.4);border-radius:8px;padding:6px 12px;font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#c9a84c;cursor:help;position:relative" title="This analysis was independently reviewed by three AI models (Claude, Grok, and Gemini) to verify the data interpretations are mathematically sound, neutrally framed, and grounded in official IRS SOI sources.">Three-Model Consensus ⓘ</div>
-      <div style="font-size:0.6875rem;color:rgba(255,255,255,0.45)">Claude · Grok · Gemini &nbsp;&middot;&nbsp; March 2026</div>
+      <div style="font-size:0.6875rem;color:rgba(255,255,255,0.45)">Claude · Grok · Gemini &nbsp;&middot;&nbsp; March 2026 (figures updated from IRS files since, December 2026)</div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:18px">
       <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:16px">
@@ -1232,11 +1232,11 @@ footer a:hover{color:var(--gold)}
       </div>
       <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:16px">
         <div style="font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.45);margin-bottom:6px">The trend</div>
-        <div style="font-size:0.85rem;color:#fff;line-height:1.55">Outflow is becoming more <strong style="color:#c9a84c">concentrated among higher earners</strong> — the $200K+ group accounts for an estimated 70% of the net income lost.</div>
+        <div style="font-size:0.85rem;color:#fff;line-height:1.55">Income loss is <strong style="color:#c9a84c">concentrated among higher earners</strong>: returns over $200K were 64% of the net income lost in 2023-24, down from 70% in 2022-23.</div>
       </div>
       <div style="background:rgba(255,255,255,0.06);border-radius:8px;padding:16px">
         <div style="font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.45);margin-bottom:6px">What to watch</div>
-        <div style="font-size:0.85rem;color:#fff;line-height:1.55">The <strong style="color:#c9a84c">2023-24 migration data</strong> (expected March 2027) will determine whether 2022-23 was a one-time spike or the start of an accelerating trend.</div>
+        <div style="font-size:0.85rem;color:#fff;line-height:1.55">The 2023-24 data showed the gap <strong style="color:#c9a84c">narrowing from 29% to 20%</strong>. The next release, 2024-25, will show whether it keeps narrowing.</div>
       </div>
     </div>
     <p style="font-size:0.7rem;color:rgba(255,255,255,0.3);line-height:1.5;border-top:1px solid rgba(255,255,255,0.08);padding-top:14px;margin:0">This section reflects independent agreement across three AI models reviewing the same IRS data. It does not constitute a political endorsement. All figures from official IRS Statistics of Income sources. Revenue-at-risk estimates are based on 2022 income data and current tax rates, and are clearly marked as estimates.</p>
@@ -1245,16 +1245,16 @@ footer a:hover{color:var(--gold)}
   <div class="info-box" style="background:var(--amber-bg);border-color:rgba(184,134,11,0.15);border-left-color:var(--amber)">
     <h4 style="color:var(--amber)">⚠️ What We Know, What We Don't, and What We're Still Waiting For</h4>
     <p><strong>What we know:</strong> In the first year of the surtax (2022-23), people leaving Massachusetts earned 29% more on average than people arriving — the biggest gap in a decade of records. In the second year (2023-24) the gap narrowed to 20%, while the net filer loss rose from 16,921 to 18,758. One year set a record and the next moved back toward the prior range, which is why neither year on its own settles the question below.<br><br>
-    <strong>What we don't know yet:</strong> We don't have the 2023 resident data, so we can't confirm that the number of wealthy people <em>living</em> in Massachusetts actually went down. It's possible they left and were replaced. The migration data tells us about movement — not about whether the total pool shrank.<br><br>
-    <strong>Think of it this way:</strong> Imagine your neighborhood's block party budget. If the families with the biggest contributions keep moving away — taking their paychecks with them — things get tighter for everyone, even if the total number of houses stays about the same. That's what the data is hinting at for Massachusetts right now.<br><br><strong>What to watch for:</strong> Two IRS datasets will answer this definitively. The <strong>2023 in-state income data</strong> will show if fewer top earners filed from a Massachusetts address; it had been expected by 2026 but has not been published as of July 2026. The <strong>2023-24 migration data</strong> (the IRS has indicated around March 2027) will show if the trend continued into a second year. Until then, the 29% gap is the strongest evidence we have — suggestive, but not yet conclusive.</p>
+    <strong>What the 2023 resident data adds:</strong> The number of Massachusetts returns reporting $1 million or more went from 27,270 in 2022 to 27,450 in 2023, the surtax's first year. Their combined income fell from $92.3B to $86.0B (IRS Historic Table 2). So the count of million-dollar filers did not drop that year. This does not show who moved, because people cross the $1 million line in both directions every year.<br><br>
+    <strong>Think of it this way:</strong> Imagine your neighborhood's block party budget. If the families with the biggest contributions keep moving away — taking their paychecks with them — things get tighter for everyone, even if the total number of houses stays about the same. That's what the data is hinting at for Massachusetts right now.<br><br><strong>What to watch for:</strong> The 2024 resident income data and the 2024-25 migration data. Neither is out as of 26 December 2026. Two surtax years are not enough to separate the tax from remote work and housing costs.</p>
   </div>
 
 </div><!-- end earners tab -->
 
 <div id="concentration" class="tab-content">
   <h2 class="section-title">Who Actually Funds Massachusetts?</h2>
-  <p style="font-size:0.85rem;color:var(--muted);margin-bottom:6px">A breakdown of income taxes, capital gains, and economic activity by earnings percentile. Source: IRS SOI In-State AGI Shares, tax year 2022.</p>
-  <p style="font-size:1rem;color:var(--red);font-weight:600;margin-bottom:20px;font-family:'DM Serif Display',Georgia,serif">The top 1% of MA earners — about 32,800 people — pay more federal income tax than the bottom 75% of MA filers combined.</p>
+  <p style="font-size:0.85rem;color:var(--muted);margin-bottom:6px">A breakdown of income taxes, capital gains, and economic activity by earnings percentile. Source: IRS SOI In-State AGI Shares, tax year 2023.</p>
+  <p style="font-size:1rem;color:var(--red);font-weight:600;margin-bottom:20px;font-family:'DM Serif Display',Georgia,serif">The top 1% of MA earners — about 33,100 tax filers — pay more federal income tax than the bottom 75% of MA filers combined.</p>
   <p style="font-size:0.78rem;color:var(--muted);margin-bottom:20px;line-height:1.6"><strong>Read this before the numbers below.</strong> IRS SOI publishes <em>federal</em> tax paid by Massachusetts filers; it does not publish Massachusetts income tax. Every share and effective rate on this tab is therefore federal. They are a fair guide to how concentrated income and tax capacity are in Massachusetts, but they are not MA collections: taken as state tax the table would imply about $70B of MA income tax against actual collections in the low $20B range.</p>
 
   <h2 class="section-title" style="margin-top:8px">Which Group Is Hit Hardest?</h2>
@@ -1274,7 +1274,7 @@ footer a:hover{color:var(--gold)}
     </div>
     <div style="background:#fff;border:1px solid var(--border);border-left:5px solid var(--blue);border-radius:14px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,0.03)">
       <div style="font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--blue);margin-bottom:6px">Most regressive burden</div>
-      <div style="font-family:'DM Serif Display',Georgia,serif;font-size:1.2rem;color:var(--navy);margin-bottom:10px">Working Class<br><span style="font-size:0.85rem;font-style:italic">$32K – $65K</span></div>
+      <div style="font-family:'DM Serif Display',Georgia,serif;font-size:1.2rem;color:var(--navy);margin-bottom:10px">Working Class<br><span style="font-size:0.85rem;font-style:italic">$34K – $69K</span></div>
       <ul style="font-size:0.82rem;color:var(--text);line-height:1.8;list-style:none;padding:0">
         <li style="padding:4px 0;border-bottom:1px solid var(--border)">💸 Pays <strong>1.4–2.1% of income</strong> toward immigration shelter costs — the most regressive share of any group</li>
         <li style="padding:4px 0;border-bottom:1px solid var(--border)">🏘️ Concentrated in <strong>inner-ring cities</strong> bearing the direct service burden</li>
@@ -1285,18 +1285,18 @@ footer a:hover{color:var(--gold)}
     </div>
     <div style="background:#fff;border:1px solid var(--border);border-left:5px solid var(--amber);border-radius:14px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,0.03)">
       <div style="font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--amber);margin-bottom:6px">Most in absolute dollars — but most mobile</div>
-      <div style="font-family:'DM Serif Display',Georgia,serif;font-size:1.2rem;color:var(--navy);margin-bottom:10px">Top 1%<br><span style="font-size:0.85rem;font-style:italic">Over $891K</span></div>
+      <div style="font-family:'DM Serif Display',Georgia,serif;font-size:1.2rem;color:var(--navy);margin-bottom:10px">Top 1%<br><span style="font-size:0.85rem;font-style:italic">Over $895K</span></div>
       <ul style="font-size:0.82rem;color:var(--text);line-height:1.8;list-style:none;padding:0">
-        <li style="padding:4px 0;border-bottom:1px solid var(--border)">💰 Average <strong id="cnCardStateTax">—</strong> in MA state income taxes per year — per person</li>
+        <li style="padding:4px 0;border-bottom:1px solid var(--border)">💰 Average <strong id="cnCardStateTax">—</strong> in MA state income taxes per year — per return</li>
         <li style="padding:4px 0;border-bottom:1px solid var(--border)">➕ New surtax adds <strong>4% on every dollar over $1.11M</strong> (TY2026; indexed)</li>
-        <li style="padding:4px 0;border-bottom:1px solid var(--border)">✈️ Unlike other groups, they <strong>can leave — and the data shows they are</strong></li>
+        <li style="padding:4px 0;border-bottom:1px solid var(--border)">✈️ Unlike other groups, they <strong>can leave</strong>. The IRS shows a net loss of 3,811 returns over $200K in 2023-24, but does not track the top 1% separately</li>
         <li style="padding:4px 0;border-bottom:1px solid var(--border)">📊 <span id="cnCardStateRate">—</span> effective MA rate, vs 5% for filers under the surtax threshold (the 27.3% in the table below is <strong>federal</strong>)</li>
         <li style="padding:4px 0">🔄 Their departure <strong>transfers the burden downward</strong> to the groups above</li>
       </ul>
     </div>
     <div style="background:#fff;border:1px solid var(--border);border-left:5px solid var(--green);border-radius:14px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,0.03)">
       <div style="font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--green);margin-bottom:6px">Most dependent on stability</div>
-      <div style="font-family:'DM Serif Display',Georgia,serif;font-size:1.2rem;color:var(--navy);margin-bottom:10px">Bottom 25%<br><span style="font-size:0.85rem;font-style:italic">Under $32K</span></div>
+      <div style="font-family:'DM Serif Display',Georgia,serif;font-size:1.2rem;color:var(--navy);margin-bottom:10px">Bottom 25%<br><span style="font-size:0.85rem;font-style:italic">Under $34K</span></div>
       <ul style="font-size:0.82rem;color:var(--text);line-height:1.8;list-style:none;padding:0">
         <li style="padding:4px 0;border-bottom:1px solid var(--border)">✅ Pay only <strong>0.4%</strong> of all MA income taxes — largely insulated from income tax directly</li>
         <li style="padding:4px 0;border-bottom:1px solid var(--border)">🏥 Most dependent on <strong>MassHealth, housing vouchers, SNAP, and transit</strong></li>
@@ -1335,9 +1335,9 @@ footer a:hover{color:var(--gold)}
 
   <div class="chart-grid">
     <div class="chart-card">
-      <h3>Effective Tax Rate by Income Group — Who Actually Pays the Most? (2022)</h3>
+      <h3>Effective Tax Rate by Income Group — Who Actually Pays the Most?</h3>
       <div class="chart-area"><canvas id="chartImpactRate"></canvas></div>
-      <div class="source">Source: ITEP "Who Pays?" 2024 (bars: all MA state+local taxes) and IRS SOI 2022 (line: <strong>federal</strong> income tax). The two series are not comparable and are shown together only for scale: the federal line rises above the ITEP bars at the top because it is a different tax, not because income tax exceeds all taxes. The IRS figures are percentile bands mapped approximately onto ITEP's dollar bands. On the ITEP bars alone, the upper middle class pays more of its income in MA state+local tax than millionaires do — a quirk of the near-flat income tax combined with regressive property and sales taxes.</div>
+      <div class="source">Source: ITEP "Who Pays?" 2024 (bars: all MA state+local taxes) and IRS SOI tax year 2023 (line: <strong>federal</strong> income tax). The two series are not comparable and are shown together only for scale: the federal line rises above the ITEP bars at the top because it is a different tax, not because income tax exceeds all taxes. The IRS figures are percentile bands mapped approximately onto ITEP's dollar bands. On the ITEP bars alone, the upper middle class pays more of its income in MA state+local tax than millionaires do — a quirk of the near-flat income tax combined with regressive property and sales taxes.</div>
     </div>
     <div class="chart-card">
       <h3>Immigration Cost Burden vs. Income Tax Share — The Double Squeeze</h3>
@@ -1347,139 +1347,139 @@ footer a:hover{color:var(--gold)}
   </div>
 
   <div class="stat-row">
-    <div class="stat-card"><div class="label">Top 1% share of federal income tax paid by MA filers</div><div class="value red">38.2%</div><div class="sub">~32,800 people paying more than 2.46M people combined</div></div>
-    <div class="stat-card"><div class="label">Top 5% share of federal income tax paid by MA filers</div><div class="value red">58.8%</div><div class="sub">~164,000 people</div></div>
-    <div class="stat-card"><div class="label">Bottom 50% share of federal income tax paid by MA filers</div><div class="value green">3.9%</div><div class="sub">~1.64 million filers, avg income $32,188</div></div>
-    <div class="stat-card"><div class="label">Top 1% share of all capital gains</div><div class="value red">76.0%</div><div class="sub">Investment & wealth activity is even more concentrated</div></div>
+    <div class="stat-card"><div class="label">Top 1% share of federal income tax paid by MA filers</div><div class="value red">35.6%</div><div class="sub">~33,100 tax filers paying more than 2.48M combined</div></div>
+    <div class="stat-card"><div class="label">Top 5% share of federal income tax paid by MA filers</div><div class="value red">56.7%</div><div class="sub">~166,000 tax filers</div></div>
+    <div class="stat-card"><div class="label">Bottom 50% share of federal income tax paid by MA filers</div><div class="value green">4.2%</div><div class="sub">~1.66 million filers, avg income $34,307</div></div>
+    <div class="stat-card"><div class="label">Top 1% share of all capital gains</div><div class="value red">70.7%</div><div class="sub">Investment & wealth activity is even more concentrated</div></div>
   </div>
 
   <div style="background:#fff;border:1px solid var(--border);border-radius:14px;padding:32px 28px;margin-bottom:26px;box-shadow:0 1px 3px rgba(0,0,0,0.03)">
-    <p style="font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--muted);margin-bottom:22px">Share of federal income tax paid by Massachusetts filers · 2022 · Each bar = one group of filers</p>
+    <p style="font-size:0.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--muted);margin-bottom:22px">Share of federal income tax paid by Massachusetts filers · 2023 · Each bar = one group of filers</p>
     <div style="max-width:680px;margin:0 auto">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
-        <div style="width:130px;text-align:right;flex-shrink:0"><div style="font-size:0.72rem;font-weight:700;color:var(--red)">Top 1%</div><div style="font-size:0.6875rem;color:var(--muted)">32,800 people</div></div>
-        <div style="flex:1;height:38px;background:#f5f5f2;border-radius:4px;overflow:hidden"><div style="height:100%;width:38.2%;background:#8b1a1a;border-radius:4px;display:flex;align-items:center;padding-left:10px"><span style="font-family:'DM Serif Display',Georgia,serif;font-size:1rem;color:#fff;white-space:nowrap">38.2%</span></div></div>
-        <div style="width:56px;flex-shrink:0;font-size:0.6875rem;color:var(--muted)">avg $2.97M</div>
+        <div style="width:130px;text-align:right;flex-shrink:0"><div style="font-size:0.72rem;font-weight:700;color:var(--red)">Top 1%</div><div style="font-size:0.6875rem;color:var(--muted)">33,100 tax filers</div></div>
+        <div style="flex:1;height:38px;background:#f5f5f2;border-radius:4px;overflow:hidden"><div style="height:100%;width:35.6%;background:#8b1a1a;border-radius:4px;display:flex;align-items:center;padding-left:10px"><span style="font-family:'DM Serif Display',Georgia,serif;font-size:1rem;color:#fff;white-space:nowrap">35.6%</span></div></div>
+        <div style="width:56px;flex-shrink:0;font-size:0.6875rem;color:var(--muted)">avg $2.76M</div>
       </div>
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
-        <div style="width:130px;text-align:right;flex-shrink:0"><div style="font-size:0.72rem;font-weight:700;color:var(--red)">Next 4% (1–5%)</div><div style="font-size:0.6875rem;color:var(--muted)">131,000 people</div></div>
-        <div style="flex:1;height:38px;background:#f5f5f2;border-radius:4px;overflow:hidden"><div style="height:100%;width:20.6%;background:#c0392b;border-radius:4px;display:flex;align-items:center;padding-left:10px"><span style="font-family:'DM Serif Display',Georgia,serif;font-size:1rem;color:#fff;white-space:nowrap">20.6%</span></div></div>
-        <div style="width:56px;flex-shrink:0;font-size:0.6875rem;color:var(--muted)">avg $508K</div>
+        <div style="width:130px;text-align:right;flex-shrink:0"><div style="font-size:0.72rem;font-weight:700;color:var(--red)">Next 4% (1–5%)</div><div style="font-size:0.6875rem;color:var(--muted)">132,000 tax filers</div></div>
+        <div style="flex:1;height:38px;background:#f5f5f2;border-radius:4px;overflow:hidden"><div style="height:100%;width:21.1%;background:#c0392b;border-radius:4px;display:flex;align-items:center;padding-left:10px"><span style="font-family:'DM Serif Display',Georgia,serif;font-size:1rem;color:#fff;white-space:nowrap">21.1%</span></div></div>
+        <div style="width:56px;flex-shrink:0;font-size:0.6875rem;color:var(--muted)">avg $524K</div>
       </div>
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
-        <div style="width:130px;text-align:right;flex-shrink:0"><div style="font-size:0.72rem;font-weight:700;color:#b8860b">Next 5% (5–10%)</div><div style="font-size:0.6875rem;color:var(--muted)">164,000 people</div></div>
-        <div style="flex:1;height:38px;background:#f5f5f2;border-radius:4px;overflow:hidden"><div style="height:100%;width:11.0%;background:#b8860b;border-radius:4px;display:flex;align-items:center;padding-left:10px"><span style="font-family:'DM Serif Display',Georgia,serif;font-size:1rem;color:#fff;white-space:nowrap">11.0%</span></div></div>
-        <div style="width:56px;flex-shrink:0;font-size:0.6875rem;color:var(--muted)">avg $281K</div>
+        <div style="width:130px;text-align:right;flex-shrink:0"><div style="font-size:0.72rem;font-weight:700;color:#b8860b">Next 5% (5–10%)</div><div style="font-size:0.6875rem;color:var(--muted)">166,000 tax filers</div></div>
+        <div style="flex:1;height:38px;background:#f5f5f2;border-radius:4px;overflow:hidden"><div style="height:100%;width:11.5%;background:#b8860b;border-radius:4px;display:flex;align-items:center;padding-left:10px"><span style="font-family:'DM Serif Display',Georgia,serif;font-size:1rem;color:#fff;white-space:nowrap">11.5%</span></div></div>
+        <div style="width:56px;flex-shrink:0;font-size:0.6875rem;color:var(--muted)">avg $294K</div>
       </div>
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
-        <div style="width:130px;text-align:right;flex-shrink:0"><div style="font-size:0.72rem;font-weight:700;color:#b8860b">Next 15% (10–25%)</div><div style="font-size:0.6875rem;color:var(--muted)">492,000 people</div></div>
-        <div style="flex:1;height:38px;background:#f5f5f2;border-radius:4px;overflow:hidden"><div style="height:100%;width:15.7%;background:#d4a017;border-radius:4px;display:flex;align-items:center;padding-left:10px"><span style="font-family:'DM Serif Display',Georgia,serif;font-size:1rem;color:#fff;white-space:nowrap">15.7%</span></div></div>
-        <div style="width:56px;flex-shrink:0;font-size:0.6875rem;color:var(--muted)">avg $169K</div>
+        <div style="width:130px;text-align:right;flex-shrink:0"><div style="font-size:0.72rem;font-weight:700;color:#b8860b">Next 15% (10–25%)</div><div style="font-size:0.6875rem;color:var(--muted)">497,000 tax filers</div></div>
+        <div style="flex:1;height:38px;background:#f5f5f2;border-radius:4px;overflow:hidden"><div style="height:100%;width:16.4%;background:#d4a017;border-radius:4px;display:flex;align-items:center;padding-left:10px"><span style="font-family:'DM Serif Display',Georgia,serif;font-size:1rem;color:#fff;white-space:nowrap">16.4%</span></div></div>
+        <div style="width:56px;flex-shrink:0;font-size:0.6875rem;color:var(--muted)">avg $178K</div>
       </div>
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
-        <div style="width:130px;text-align:right;flex-shrink:0"><div style="font-size:0.72rem;font-weight:700;color:var(--blue)">Next 25% (25–50%)</div><div style="font-size:0.6875rem;color:var(--muted)">820,000 people</div></div>
-        <div style="flex:1;height:38px;background:#f5f5f2;border-radius:4px;overflow:hidden"><div style="height:100%;width:10.6%;background:#1a4480;border-radius:4px;display:flex;align-items:center;padding-left:10px"><span style="font-family:'DM Serif Display',Georgia,serif;font-size:1rem;color:#fff;white-space:nowrap">10.6%</span></div></div>
-        <div style="width:56px;flex-shrink:0;font-size:0.6875rem;color:var(--muted)">avg $91K</div>
+        <div style="width:130px;text-align:right;flex-shrink:0"><div style="font-size:0.72rem;font-weight:700;color:var(--blue)">Next 25% (25–50%)</div><div style="font-size:0.6875rem;color:var(--muted)">828,000 tax filers</div></div>
+        <div style="flex:1;height:38px;background:#f5f5f2;border-radius:4px;overflow:hidden"><div style="height:100%;width:11.2%;background:#1a4480;border-radius:4px;display:flex;align-items:center;padding-left:10px"><span style="font-family:'DM Serif Display',Georgia,serif;font-size:1rem;color:#fff;white-space:nowrap">11.2%</span></div></div>
+        <div style="width:56px;flex-shrink:0;font-size:0.6875rem;color:var(--muted)">avg $96K</div>
       </div>
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
-        <div style="width:130px;text-align:right;flex-shrink:0"><div style="font-size:0.72rem;font-weight:700;color:var(--muted)">50–75%</div><div style="font-size:0.6875rem;color:var(--muted)">820,000 people</div></div>
-        <div style="flex:1;height:38px;background:#f5f5f2;border-radius:4px;overflow:hidden"><div style="height:100%;width:3.5%;background:#6b7280;border-radius:4px;display:flex;align-items:center;padding-left:8px"><span style="font-size:0.8rem;color:#fff;white-space:nowrap">3.5%</span></div></div>
-        <div style="width:56px;flex-shrink:0;font-size:0.6875rem;color:var(--muted)">avg $48K</div>
+        <div style="width:130px;text-align:right;flex-shrink:0"><div style="font-size:0.72rem;font-weight:700;color:var(--muted)">50–75%</div><div style="font-size:0.6875rem;color:var(--muted)">828,000 tax filers</div></div>
+        <div style="flex:1;height:38px;background:#f5f5f2;border-radius:4px;overflow:hidden"><div style="height:100%;width:3.7%;background:#6b7280;border-radius:4px;display:flex;align-items:center;padding-left:8px"><span style="font-size:0.8rem;color:#fff;white-space:nowrap">3.7%</span></div></div>
+        <div style="width:56px;flex-shrink:0;font-size:0.6875rem;color:var(--muted)">avg $51K</div>
       </div>
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
-        <div style="width:130px;text-align:right;flex-shrink:0"><div style="font-size:0.72rem;font-weight:700;color:var(--green)">Bottom 25%</div><div style="font-size:0.6875rem;color:var(--muted)">820,000 people</div></div>
+        <div style="width:130px;text-align:right;flex-shrink:0"><div style="font-size:0.72rem;font-weight:700;color:var(--green)">Bottom 25%</div><div style="font-size:0.6875rem;color:var(--muted)">828,000 tax filers</div></div>
         <div style="flex:1;height:38px;background:#f5f5f2;border-radius:4px;overflow:hidden"><div style="height:100%;width:0.4%;background:#1a7a45;border-radius:4px;min-width:4px"></div></div>
-        <div style="width:56px;flex-shrink:0;font-size:0.6875rem;color:var(--muted)">0.4% · avg $16K</div>
+        <div style="width:56px;flex-shrink:0;font-size:0.6875rem;color:var(--muted)">0.4% · avg $18K</div>
       </div>
-      <p style="font-size:0.82rem;color:var(--text);line-height:1.65;border-top:1px solid var(--border);padding-top:16px">The top 5% of earners — about 164,000 people — pay <strong style="color:var(--red)">58.8% of the federal income tax paid by Massachusetts filers</strong>. The bottom half of all filers — 1.64 million people — pay just <strong>3.9%</strong> combined. This isn't unusual nationally, but it makes Massachusetts unusually exposed: a tiny group of mobile, high-income residents is carrying most of the fiscal load. Massachusetts' own income tax is close to flat, so the state-tax concentration is real but less extreme than these federal shares.</p>
+      <p style="font-size:0.82rem;color:var(--text);line-height:1.65;border-top:1px solid var(--border);padding-top:16px">The top 5% of earners — about 166,000 tax filers — pay <strong style="color:var(--red)">56.7% of the federal income tax paid by Massachusetts filers</strong>. The bottom half of all filers — 1.66 million tax filers — pay just <strong>4.2%</strong> combined. This isn't unusual nationally, but it makes Massachusetts unusually exposed: a tiny group of mobile, high-income residents is carrying most of the fiscal load. Massachusetts' own income tax is close to flat, so the state-tax concentration is real but less extreme than these federal shares.</p>
     </div>
   </div>
 
   <div class="chart-grid">
     <div class="chart-card">
-      <h3>Share of Federal Income Tax Paid by MA Filers, by Percentile Band (2022)</h3>
+      <h3>Share of Federal Income Tax Paid by MA Filers, by Percentile Band (2023)</h3>
       <div class="chart-area"><canvas id="chartTaxConc"></canvas></div>
-      <div class="source">Source: IRS SOI In-State AGI Shares, 2022. Shares are of <strong>federal</strong> income tax paid by MA filers — IRS SOI does not publish state income tax. "Effective rate" = federal income tax paid ÷ AGI.</div>
+      <div class="source">Source: IRS SOI In-State AGI Shares, 2023. Shares are of <strong>federal</strong> income tax paid by MA filers — IRS SOI does not publish state income tax. "Effective rate" = federal income tax paid ÷ AGI.</div>
     </div>
     <div class="chart-card">
-      <h3>Top 1% Share of Federal Income Tax Paid by MA Filers — Trend 2013–2022</h3>
+      <h3>Top 1% Share of Federal Income Tax Paid by MA Filers — Trend 2013–2023</h3>
       <div class="chart-area"><canvas id="chartTaxTrend"></canvas></div>
-      <div class="source">Source: IRS SOI In-State AGI Shares, 2013–2022. The 2021 spike reflects extraordinary capital gains realizations in a bull market year.</div>
+      <div class="source">Source: IRS SOI In-State AGI Shares, 2013–2023. The 2021 spike reflects extraordinary capital gains realizations in a bull market year.</div>
     </div>
   </div>
 
   <div class="chart-grid">
     <div class="chart-card">
-      <h3>Economic Activity by Percentile — Capital Gains, Business Income, Dividends (2022)</h3>
+      <h3>Economic Activity by Percentile — Capital Gains, Business Income, Dividends (2023)</h3>
       <div class="chart-area"><canvas id="chartEconActivity"></canvas></div>
       <div class="source">Source: IRS SOI In-State AGI Shares. Capital gains = actual sales of stocks/property/business. S-corp = business ownership income. Dividends = investment portfolio income.</div>
     </div>
     <div class="chart-card">
-      <h3>Effective Federal Tax Rate by Band — What % of Income Goes to Federal Income Tax? (2022)</h3>
+      <h3>Effective Federal Tax Rate by Band — What % of Income Goes to Federal Income Tax? (2023)</h3>
       <div class="chart-area"><canvas id="chartEffRate"></canvas></div>
-      <div class="source">Source: IRS SOI In-State AGI Shares, tax year 2022. <strong>Federal</strong> income tax only — it does not include Massachusetts income tax, property tax or sales tax. This caption previously said the reverse.</div>
+      <div class="source">Source: IRS SOI In-State AGI Shares, tax year 2023. <strong>Federal</strong> income tax only — it does not include Massachusetts income tax, property tax or sales tax. This caption previously said the reverse.</div>
     </div>
   </div>
 
   <div class="data-card">
-    <h3>Complete Breakdown — Every Percentile Band (Tax Year 2022)</h3>
+    <h3>Complete Breakdown — Every Percentile Band (Tax Year 2023)</h3>
     <table class="data-table">
       <thead>
         <tr><th>Who</th><th>How Many</th><th>Avg Income</th><th>% of All MA Income</th><th>% of Federal Income Tax Paid by MA Filers</th><th>Effective Federal Tax Rate</th></tr>
       </thead>
       <tbody>
-        <tr style="background:rgba(139,26,26,0.04)"><td style="font-weight:700;color:var(--red)">Top 1%</td><td>32,795</td><td>$2,972,000</td><td>23.1%</td><td style="font-weight:700;color:var(--red)">38.2%</td><td>27.3%</td></tr>
-        <tr style="background:rgba(192,57,43,0.03)"><td>Next 4% (1–5%)</td><td>131,178</td><td>$508,000</td><td>15.8%</td><td style="font-weight:700;color:var(--red)">20.6%</td><td>21.6%</td></tr>
-        <tr style="background:rgba(184,134,11,0.03)"><td>Next 5% (5–10%)</td><td>163,974</td><td>$281,000</td><td>10.9%</td><td style="font-weight:600;color:#b8860b">11.0%</td><td>16.7%</td></tr>
-        <tr><td>Next 15% (10–25%)</td><td>491,920</td><td>$169,000</td><td>19.8%</td><td style="font-weight:600;color:#b8860b">15.7%</td><td>13.1%</td></tr>
-        <tr><td>Next 25% (25–50%)</td><td>819,866</td><td>$91,000</td><td>17.8%</td><td>10.6%</td><td>9.9%</td></tr>
-        <tr><td>50–75%</td><td>819,867</td><td>$48,000</td><td>9.3%</td><td>3.5%</td><td>6.2%</td></tr>
-        <tr style="background:rgba(26,122,69,0.03)"><td style="color:var(--green)">Bottom 25%</td><td>819,866</td><td>$16,000</td><td>3.2%</td><td style="color:var(--green)">0.4%</td><td>2.0%</td></tr>
-        <tr style="font-weight:700;border-top:2px solid var(--navy)"><td>All MA Filers</td><td>3,279,466</td><td>$128,000 avg</td><td>100%</td><td>100%</td><td>—</td></tr>
+        <tr style="background:rgba(139,26,26,0.04)"><td style="font-weight:700;color:var(--red)">Top 1%</td><td>33,108</td><td>$2,759,000</td><td>21.0%</td><td style="font-weight:700;color:var(--red)">35.6%</td><td>27.3%</td></tr>
+        <tr style="background:rgba(192,57,43,0.03)"><td>Next 4% (1–5%)</td><td>132,432</td><td>$524,000</td><td>16.0%</td><td style="font-weight:700;color:var(--red)">21.1%</td><td>21.3%</td></tr>
+        <tr style="background:rgba(184,134,11,0.03)"><td>Next 5% (5–10%)</td><td>165,539</td><td>$294,000</td><td>11.2%</td><td style="font-weight:600;color:#b8860b">11.5%</td><td>16.5%</td></tr>
+        <tr><td>Next 15% (10–25%)</td><td>496,619</td><td>$178,000</td><td>20.4%</td><td style="font-weight:600;color:#b8860b">16.4%</td><td>13.0%</td></tr>
+        <tr><td>Next 25% (25–50%)</td><td>827,697</td><td>$96,000</td><td>18.4%</td><td>11.2%</td><td>9.8%</td></tr>
+        <tr><td>50–75%</td><td>827,698</td><td>$51,000</td><td>9.7%</td><td>3.7%</td><td>6.2%</td></tr>
+        <tr style="background:rgba(26,122,69,0.03)"><td style="color:var(--green)">Bottom 25%</td><td>827,697</td><td>$18,000</td><td>3.4%</td><td style="color:var(--green)">0.4%</td><td>2.1%</td></tr>
+        <tr style="font-weight:700;border-top:2px solid var(--navy)"><td>All MA Filers</td><td>3,310,790</td><td>$131,000 avg</td><td>100%</td><td>100%</td><td>—</td></tr>
       </tbody>
     </table>
-    <div class="source">Source: IRS SOI In-State AGI Shares, tax year 2022. Effective rate = <strong>federal</strong> income tax paid ÷ AGI. IRS SOI reports federal liability and does not publish state income tax, so this column is not a Massachusetts rate: the top-1% figure of 27.3% exceeds Massachusetts' 9% top statutory rate, and the share column beside it is a share of federal tax paid by MA filers, not of MA collections. For MA state tax at the rates on this page, the top 1% averages <span id="cnStateTax">—</span> — an effective <span id="cnStateRate">—</span>.</div>
+    <div class="source">Source: IRS SOI In-State AGI Shares, tax year 2023. Effective rate = <strong>federal</strong> income tax paid ÷ AGI. IRS SOI reports federal liability and does not publish state income tax, so this column is not a Massachusetts rate: the top-1% figure of 27.3% exceeds Massachusetts' 9% top statutory rate, and the share column beside it is a share of federal tax paid by MA filers, not of MA collections. For MA state tax at the rates on this page, the top 1% averages <span id="cnStateTax">—</span> — an effective <span id="cnStateRate">—</span>.</div>
   </div>
 
   <div class="data-card">
-    <h3>Economic Activity Concentration — Top 1% and 10% Share of Key Income Types (2022)</h3>
+    <h3>Economic Activity Concentration — Top 1% and 10% Share of Key Income Types (2023)</h3>
     <table class="data-table">
       <thead>
         <tr><th>Income Type</th><th>What It Represents</th><th>Top 1% Share</th><th>Top 5% Share</th><th>Top 10% Share</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>Capital Gains</strong></td><td>Profits from selling stocks, property, businesses</td><td class="highlight">76.0%</td><td class="highlight">88.6%</td><td class="highlight">93.1%</td></tr>
-        <tr><td><strong>S-Corp / Business Income</strong></td><td>Income from owning a business</td><td class="highlight">69.8%</td><td class="highlight">87.7%</td><td class="highlight">92.9%</td></tr>
-        <tr><td><strong>Dividends</strong></td><td>Income from investment portfolios</td><td class="highlight">45.3%</td><td class="highlight">64.6%</td><td class="highlight">74.1%</td></tr>
-        <tr><td><strong>Interest Income</strong></td><td>Savings, bonds, lending</td><td class="highlight">51.8%</td><td class="highlight">65.4%</td><td class="highlight">72.6%</td></tr>
-        <tr><td><strong>Salaries & Wages</strong></td><td>Regular employment income</td><td>11.6%</td><td>27.1%</td><td>38.9%</td></tr>
-        <tr><td><strong>Total AGI</strong></td><td>All income combined</td><td>23.1%</td><td>38.9%</td><td>49.8%</td></tr>
+        <tr><td><strong>Capital Gains</strong></td><td>Profits from selling stocks, property, businesses</td><td class="highlight">70.7%</td><td class="highlight">85.8%</td><td class="highlight">91.4%</td></tr>
+        <tr><td><strong>S-Corp / Business Income</strong></td><td>Income from owning a business</td><td class="highlight">69.7%</td><td class="highlight">87.4%</td><td class="highlight">92.6%</td></tr>
+        <tr><td><strong>Dividends</strong></td><td>Income from investment portfolios</td><td class="highlight">49.6%</td><td class="highlight">67.9%</td><td class="highlight">76.6%</td></tr>
+        <tr><td><strong>Interest Income</strong></td><td>Savings, bonds, lending</td><td class="highlight">47.7%</td><td class="highlight">62.5%</td><td class="highlight">70.4%</td></tr>
+        <tr><td><strong>Salaries & Wages</strong></td><td>Regular employment income</td><td>11.0%</td><td>27.8%</td><td>40.7%</td></tr>
+        <tr><td><strong>Total AGI</strong></td><td>All income combined</td><td>21.0%</td><td>37.0%</td><td>48.2%</td></tr>
       </tbody>
     </table>
-    <div class="source">Source: IRS SOI In-State AGI Shares, 2022.</div>
+    <div class="source">Source: IRS SOI In-State AGI Shares, 2023.</div>
   </div>
 
   <div class="data-card">
-    <h3>What Income Level Puts You in Each Group? — Massachusetts 2022</h3>
+    <h3>What Income Level Puts You in Each Group? — Massachusetts 2023</h3>
     <table class="data-table">
       <thead>
         <tr><th>Percentile Group</th><th>Income Range</th><th>Average Income</th><th>% of Federal Income Tax Paid by MA Filers</th><th>Plain English</th></tr>
       </thead>
       <tbody>
-        <tr style="background:rgba(139,26,26,0.04)"><td style="font-weight:700;color:var(--red)">Top 1%</td><td><strong>Over $891,118</strong></td><td>$2,972,000</td><td style="font-weight:700;color:var(--red)">38.2%</td><td>~32,800 people. Mostly business owners, investors, senior executives, high-paid professionals.</td></tr>
-        <tr style="background:rgba(192,57,43,0.03)"><td style="font-weight:700;color:var(--red)">Top 1–5%</td><td>$349,399 – $891,118</td><td>$508,000</td><td style="font-weight:700;color:var(--red)">20.6%</td><td>~131,000 people. Senior doctors, lawyers, finance professionals, tech leads.</td></tr>
-        <tr style="background:rgba(184,134,11,0.03)"><td style="font-weight:700;color:#b8860b">Top 5–10%</td><td>$232,957 – $349,399</td><td>$281,000</td><td style="font-weight:600;color:#b8860b">11.0%</td><td>~164,000 people. Dual-income professional households, mid-level executives, specialists.</td></tr>
-        <tr><td style="font-weight:700">Top 10–25%</td><td>$127,196 – $232,957</td><td>$169,000</td><td style="font-weight:600;color:#b8860b">15.7%</td><td>~492,000 people. Upper-middle class. Managers, engineers, teachers with dual incomes.</td></tr>
-        <tr><td>Top 25–50%</td><td>$65,279 – $127,196</td><td>$91,000</td><td>10.6%</td><td>~820,000 people. Middle class. Nurses, tradespeople, office workers, single earners.</td></tr>
-        <tr><td style="color:var(--muted)">50–75%</td><td>$32,457 – $65,279</td><td>$48,000</td><td>3.5%</td><td>~820,000 people. Working class. Retail, food service, part-time workers, young earners.</td></tr>
-        <tr style="background:rgba(26,122,69,0.03)"><td style="color:var(--green)">Bottom 25%</td><td>Under $32,457</td><td>$16,000</td><td style="color:var(--green)">0.4%</td><td>~820,000 people. Very low income, part-year workers, retirees on fixed income, students.</td></tr>
+        <tr style="background:rgba(139,26,26,0.04)"><td style="font-weight:700;color:var(--red)">Top 1%</td><td><strong>Over $895,032</strong></td><td>$2,759,000</td><td style="font-weight:700;color:var(--red)">35.6%</td><td>~33,100 tax filers. Mostly business owners, investors, senior executives, high-paid professionals.</td></tr>
+        <tr style="background:rgba(192,57,43,0.03)"><td style="font-weight:700;color:var(--red)">Top 1–5%</td><td>$365,076 – $895,032</td><td>$524,000</td><td style="font-weight:700;color:var(--red)">21.1%</td><td>~132,000 tax filers. Senior doctors, lawyers, finance professionals, tech leads.</td></tr>
+        <tr style="background:rgba(184,134,11,0.03)"><td style="font-weight:700;color:#b8860b">Top 5–10%</td><td>$244,782 – $365,076</td><td>$294,000</td><td style="font-weight:600;color:#b8860b">11.5%</td><td>~166,000 tax filers. Dual-income professional households, mid-level executives, specialists.</td></tr>
+        <tr><td style="font-weight:700">Top 10–25%</td><td>$133,934 – $244,782</td><td>$178,000</td><td style="font-weight:600;color:#b8860b">16.4%</td><td>~497,000 tax filers. Upper-middle class. Managers, engineers, teachers with dual incomes.</td></tr>
+        <tr><td>Top 25–50%</td><td>$68,947 – $133,934</td><td>$96,000</td><td>11.2%</td><td>~828,000 tax filers. Middle class. Nurses, tradespeople, office workers, single earners.</td></tr>
+        <tr><td style="color:var(--muted)">50–75%</td><td>$34,769 – $68,947</td><td>$51,000</td><td>3.7%</td><td>~828,000 tax filers. Working class. Retail, food service, part-time workers, young earners.</td></tr>
+        <tr style="background:rgba(26,122,69,0.03)"><td style="color:var(--green)">Bottom 25%</td><td>Under $34,769</td><td>$18,000</td><td style="color:var(--green)">0.4%</td><td>~828,000 tax filers. Very low income, part-year workers, retirees on fixed income, students.</td></tr>
       </tbody>
     </table>
-    <div class="source">Source: IRS SOI In-State AGI Shares, tax year 2022.</div>
+    <div class="source">Source: IRS SOI In-State AGI Shares, tax year 2023.</div>
   </div>
 
   <div class="data-card">
-    <h3>How Have the Income Thresholds Changed Over Time? (2013–2022)</h3>
+    <h3>How Have the Income Thresholds Changed Over Time? (2013–2023)</h3>
     <p style="font-size:0.82rem;color:var(--muted);margin-bottom:14px">Minimum income needed to reach each percentile group. Rising floors mean you need to earn more each year just to stay in the same relative position.</p>
     <table class="data-table">
       <thead>
@@ -1495,20 +1495,21 @@ footer a:hover{color:var(--gold)}
         <tr><td>2019</td><td>$765,791</td><td>$298,602</td><td>$201,983</td><td>$112,732</td><td>$57,700</td></tr>
         <tr><td>2020</td><td>$777,052</td><td>$299,165</td><td>$201,228</td><td>$110,189</td><td>$56,192</td></tr>
         <tr><td>2021</td><td>$988,253</td><td>$348,886</td><td>$226,688</td><td>$122,039</td><td>$62,005</td></tr>
-        <tr style="background:rgba(26,68,128,0.04);font-weight:600"><td>2022</td><td>$891,118</td><td>$349,399</td><td>$232,957</td><td>$127,196</td><td>$65,279</td></tr>
+        <tr><td>2022</td><td>$891,118</td><td>$349,399</td><td>$232,957</td><td>$127,196</td><td>$65,279</td></tr>
+        <tr style="background:rgba(26,68,128,0.04);font-weight:600"><td>2023</td><td>$895,032</td><td>$365,076</td><td>$244,782</td><td>$133,934</td><td>$68,947</td></tr>
       </tbody>
     </table>
-    <div class="source">Source: IRS SOI In-State AGI Shares, 2013–2022.</div>
+    <div class="source">Source: IRS SOI In-State AGI Shares, 2013–2023.</div>
   </div>
 
   <div class="chart-grid">
     <div class="chart-card">
-      <h3>Income Thresholds Over Time — All Percentile Floors (2013–2022)</h3>
+      <h3>Income Thresholds Over Time — All Percentile Floors (2013–2023)</h3>
       <div class="chart-area"><canvas id="chartFloorTrend"></canvas></div>
       <div class="source">Source: IRS SOI In-State AGI Shares.</div>
     </div>
     <div class="chart-card">
-      <h3>MA Median Filer Income vs. Top 1% Floor (2013–2022)</h3>
+      <h3>MA Median Filer Income vs. Top 1% Floor (2013–2023)</h3>
       <div class="chart-area"><canvas id="chartMedianVsTop"></canvas></div>
       <div class="source">Source: IRS SOI In-State AGI Shares.</div>
     </div>
@@ -1516,8 +1517,8 @@ footer a:hover{color:var(--gold)}
 
   <div class="info-box">
     <h4>📋 What This Actually Means — And What It Doesn't</h4>
-    <p>The top 1% paying 38% of the federal income tax collected from MA filers isn't unique to Massachusetts — this pattern exists in most high-income states. What makes Massachusetts unusual is the combination: an <strong>unusually mobile top-1%</strong> (many work in finance, tech, and biotech — sectors with location flexibility), an <strong>unusually high new surtax</strong> that directly targets them, and an <strong>unusually volatile revenue base</strong> (76% of capital gains concentrated in 33,000 people whose investment portfolios swing with markets).<br><br>
-    The bottom 50% aren't "doing nothing" — they contribute enormously through sales taxes, property taxes (via rent), payroll taxes, and as workers. But for <em>state income tax specifically</em>, the fiscal math is stark: lose <span id="cnEqLeavers">—</span> of those 32,800 top earners, and Massachusetts loses as much income tax revenue as it would gain from about <span id="cnEqFilers">—</span> average-income filers — at the file's own $128,000 average and 5% flat rate. (This previously read 200,000, which would be <span id="cnEqWrong">—</span> of tax, roughly 3.5× the figure it was equated to.)</p>
+    <p>The top 1% paying 36% of the federal income tax collected from MA filers isn't unique to Massachusetts — this pattern exists in most high-income states. What makes Massachusetts unusual is the combination: an <strong>unusually mobile top-1%</strong> (many work in finance, tech, and biotech — sectors with location flexibility), an <strong>unusually high new surtax</strong> that directly targets them, and an <strong>unusually volatile revenue base</strong> (71% of capital gains concentrated in 33,100 tax filers whose investment portfolios swing with markets).<br><br>
+    The bottom 50% aren't "doing nothing" — they contribute enormously through sales taxes, property taxes (via rent), payroll taxes, and as workers. But for <em>state income tax specifically</em>, the fiscal math is stark: lose <span id="cnEqLeavers">—</span> of those 33,100 top earners, and Massachusetts loses as much income tax revenue as it would gain from about <span id="cnEqFilers">—</span> average-income filers — at the file's own $131,000 average and 5% flat rate. (This previously read 200,000, which would be <span id="cnEqWrong">—</span> of tax, roughly 3.9× the figure it was equated to.)</p>
   </div>
 
 </div><!-- end concentration tab -->
@@ -1528,7 +1529,7 @@ footer a:hover{color:var(--gold)}
   <p style="margin-bottom:8px;font-weight:600;color:#1a4480">Tracked series refresh automatically as each source publishes; each chart's final point shows the month it runs through, and the headline figures are derived from those series rather than typed alongside them. Hand-maintained figures carry their own vintage where they appear.</p>
   <a href="./">← Back to Massachusetts Data Hub</a><br>
   <span>Sources: BEA (Regional Price Parities, Real Personal Income), BLS (CPI-U Boston), Census Bureau (ACS), EIA (Electric Power Monthly), Tax Foundation, MA DOR, MA DLS, ITEP, EPI, DOL, MA State Auditor BSI, USDA-FNS, GAO, LexisNexis, IRS Statistics of Income (SOI State-to-State Migration Data 2011–2024)</span><br>
-  <span>Sources update on their own schedules — see each chart and table for its vintage. Most recent additions: FY2027 enacted GAA line items (parsed July 2026; re-verified against the official mass.gov export, August 2026); IRS 2022-23 migration data (released March 2026). All data from official government sources.</span><br><span>Companion: <a href="immigration-dashboard.html" style="color:var(--navy);font-weight:600;border-bottom:1px solid var(--gold)">Immigration &amp; Massachusetts Population Dashboard</a> — demographic context for these tax trends</span>
+  <span>Sources update on their own schedules — see each chart and table for its vintage. Most recent additions: FY2027 enacted GAA line items (parsed July 2026; re-verified against the official mass.gov export, August 2026); IRS 2023-24 migration data (released November 2026); IRS tax year 2023 resident income data (added December 2026). All data from official government sources.</span><br><span>Companion: <a href="immigration-dashboard.html" style="color:var(--navy);font-weight:600;border-bottom:1px solid var(--gold)">Immigration &amp; Massachusetts Population Dashboard</a> — demographic context for these tax trends</span>
 </footer>
 
 <script>
@@ -1735,8 +1736,8 @@ const INCOME_GROWTH_FY18_26 = (INC_FY2026 / INC_FY2018 - 1) * 100;  // +52.4%
 const MA_SURTAX_FLOOR = 1107750;   // TY2026 threshold (MA DOR; data/burden-constants.json states.MA.surtaxThreshold), indexed annually
 const maTax = agi => 0.05 * agi + 0.04 * Math.max(0, agi - MA_SURTAX_FLOOR);
 
-// IRS SOI In-State AGI Shares, tax year 2022 — top-1% band and all-filer average.
-const TOP1_AVG_AGI = 2972000, TOP1_COUNT = 32795, ALL_FILER_AVG_AGI = 128000;
+// IRS SOI In-State AGI Shares, tax year 2023 — top-1% band and all-filer average.
+const TOP1_AVG_AGI = 2759000, TOP1_COUNT = 33108, ALL_FILER_AVG_AGI = 131000;
 
 // Named putTxt, not setTxt: the costliving case declares its own `var setTxt`,
 // which is function-scoped and would shadow a module-level setTxt across every
@@ -2521,10 +2522,10 @@ function initCharts(tab) {
       // lower now. The stat card's "Growing steadily" sub-label asserted the opposite
       // of its own data -- on the exact metric this tab exists to interrogate.
       // Both now read the series: first / peak / last, with no direction asserted.
-      var t1Years = ['2013','2014','2015','2016','2017','2018','2019','2020','2021','2022'];
-      var t1Count = [29951,30369,30831,30963,31409,31744,31695,33466,32598,32795];
-      var t1Floor = [579.5,632.5,649.8,655.7,698.3,740.0,765.8,777.1,988.3,891.1];  // $K
-      var t1Share = [21.0,22.8,22.7,21.6,23.7,23.3,22.3,23.5,30.0,23.1];            // % of all MA income
+      var t1Years = ['2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023'];
+      var t1Count = [29951,30369,30831,30963,31409,31744,31695,33466,32598,32795,33108];
+      var t1Floor = [579.5,632.5,649.8,655.7,698.3,740.0,765.8,777.1,988.3,891.1,895.0];  // $K
+      var t1Share = [21.0,22.8,22.7,21.6,23.7,23.3,22.3,23.5,30.0,23.1,21.0];            // % of all MA income
       var iPeak = t1Count.indexOf(Math.max.apply(null, t1Count)), iLast = t1Count.length - 1;
       var nfmt = function(n){ return n.toLocaleString('en-US'); };
       putTxt('erCntFirst',   nfmt(t1Count[0]));      putTxt('erCntFirstYr', t1Years[0]);
@@ -2567,7 +2568,7 @@ function initCharts(tab) {
       // "$735M -- more than a quarter of the surtax" was the wrong side of the line:
       // against this file's own FY2025 surtax ($3.0B) it is 24.5%, just under a quarter.
       var lossPct = loss(0.10) / (SURTAX_FY25_ACTUAL * 1e9) * 100;
-      putTxt('cnLoss10Pct', lossPct.toFixed(1) + '% (just under a quarter)');
+      putTxt('cnLoss10Pct', lossPct.toFixed(1) + '%');
       putTxt('cnSurtaxFy25', '$' + SURTAX_FY25_ACTUAL.toFixed(1) + 'B');
 
       safeChart('chartTop1Count', {
@@ -2634,7 +2635,7 @@ function initCharts(tab) {
           labels: ITEP_BANDS,
           datasets: [
             { label: 'MA state+local taxes, all types (ITEP)', data: ITEP_RATES, backgroundColor: ['#14558F','#14558F','#14558F','#14558F','#388557','#A81733'], borderRadius: 5 },
-            { label: 'Federal income tax only (IRS SOI, approx. band match)', data: [2.0, 6.2, 9.9, 13.1, 21.6, 27.3], backgroundColor: 'transparent', type: 'line', borderColor: '#0B1113', pointRadius: 5, pointBackgroundColor: '#0B1113', borderWidth: 2 }
+            { label: 'Federal income tax only (IRS SOI, approx. band match)', data: [2.1, 6.2, 9.8, 13.0, 21.3, 27.3], backgroundColor: 'transparent', type: 'line', borderColor: '#0B1113', pointRadius: 5, pointBackgroundColor: '#0B1113', borderWidth: 2 }
           ]
         },
         options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, max: 30, title: { display: true, text: '% of income' } } }, plugins: { legend: { position: 'top', labels: { font: { size: 10 } } } } }
@@ -2654,26 +2655,26 @@ function initCharts(tab) {
         type: 'bar',
         data: {
           labels: ['Top 1%', 'Next 4%\n(1–5%)', 'Next 5%\n(5–10%)', 'Next 15%\n(10–25%)', 'Next 25%\n(25–50%)', '50–75%', 'Bottom 25%'],
-          datasets: [{ label: '% of MA Income Taxes Paid', data: [38.2, 20.6, 11.0, 15.7, 10.6, 3.5, 0.4], backgroundColor: ['#14558F','#A81733','#14558F','#14558F','#14558F','#14558F','#388557'], borderRadius: 6 }]
+          datasets: [{ label: '% of federal income tax paid by MA filers', data: [35.6, 21.1, 11.5, 16.4, 11.2, 3.7, 0.4], backgroundColor: ['#14558F','#A81733','#14558F','#14558F','#14558F','#14558F','#388557'], borderRadius: 6 }]
         },
-        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: '% of all MA income taxes' } } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.parsed.y + '% of all MA income taxes' } } } }
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: '% of federal income tax paid by MA filers' } } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.parsed.y + '% of federal income tax paid by MA filers' } } } }
       });
       safeChart('chartTaxTrend', {
         type: 'line',
         data: {
-          labels: ['2013','2014','2015','2016','2017','2018','2019','2020','2021','2022'],
-          datasets: [{ label: 'Top 1% share of MA income taxes', data: [37.8, 39.6, 39.2, 37.3, 38.6, 40.2, 38.1, 40.3, 45.8, 38.2], borderColor: '#A81733', backgroundColor: 'rgba(168,23,51,0.08)', fill: true, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#A81733' }]
+          labels: ['2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023'],
+          datasets: [{ label: 'Top 1% share of federal income tax paid by MA filers', data: [37.8, 39.6, 39.2, 37.3, 38.6, 40.2, 38.1, 40.3, 45.8, 38.2, 35.6], borderColor: '#A81733', backgroundColor: 'rgba(168,23,51,0.08)', fill: true, tension: 0.3, pointRadius: 5, pointBackgroundColor: '#A81733' }]
         },
-        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: false, min: 30, max: 50, title: { display: true, text: '% of all MA income taxes' } } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.parsed.y + '% of all MA income taxes' } } } }
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: false, min: 30, max: 50, title: { display: true, text: '% of federal income tax paid by MA filers' } } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.parsed.y + '% of federal income tax paid by MA filers' } } } }
       });
       safeChart('chartEconActivity', {
         type: 'bar',
         data: {
           labels: ['Capital Gains', 'Business Income\n(S-Corp)', 'Dividends', 'Interest', 'Salaries'],
           datasets: [
-            { label: 'Top 1%', data: [76.0, 69.8, 45.3, 51.8, 11.6], backgroundColor: '#A81733', borderRadius: 4 },
-            { label: 'Top 5% (excl. top 1%)', data: [12.6, 17.9, 19.3, 13.6, 15.5], backgroundColor: '#14558F', borderRadius: 4 },
-            { label: 'Top 10% (excl. top 5%)', data: [4.5, 5.2, 9.5, 7.2, 11.8], backgroundColor: '#388557', borderRadius: 4 }
+            { label: 'Top 1%', data: [70.7, 69.7, 49.6, 47.7, 11.0], backgroundColor: '#A81733', borderRadius: 4 },
+            { label: 'Top 5% (excl. top 1%)', data: [15.1, 17.7, 18.3, 14.8, 16.8], backgroundColor: '#14558F', borderRadius: 4 },
+            { label: 'Top 10% (excl. top 5%)', data: [5.6, 5.2, 8.7, 7.9, 12.9], backgroundColor: '#388557', borderRadius: 4 }
           ]
         },
         options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true, max: 100, title: { display: true, text: '% of total MA income in each category' } } }, plugins: { legend: { position: 'top', labels: { font: { size: 10 } } }, tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.parsed.y + '%' } } } }
@@ -2682,20 +2683,20 @@ function initCharts(tab) {
         type: 'bar',
         data: {
           labels: ['Top 1%', 'Next 4%', 'Next 5%', 'Next 15%', 'Next 25%', '50–75%', 'Bottom 25%'],
-          datasets: [{ label: 'Effective State Income Tax Rate', data: [27.3, 21.6, 16.7, 13.1, 9.9, 6.2, 2.0], backgroundColor: ['#14558F','#A81733','#14558F','#14558F','#14558F','#14558F','#388557'], borderRadius: 6 }]
+          datasets: [{ label: 'Effective federal income tax rate', data: [27.3, 21.3, 16.5, 13.0, 9.8, 6.2, 2.1], backgroundColor: ['#14558F','#A81733','#14558F','#14558F','#14558F','#14558F','#388557'], borderRadius: 6 }]
         },
-        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: '% of AGI paid in state income tax' } } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.parsed.y + '% effective state income tax rate' } } } }
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true, title: { display: true, text: '% of AGI paid in federal income tax' } } }, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.parsed.y + '% effective federal income tax rate' } } } }
       });
       safeChart('chartFloorTrend', {
         type: 'line',
         data: {
-          labels: ['2013','2014','2015','2016','2017','2018','2019','2020','2021','2022'],
+          labels: ['2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023'],
           datasets: [
-            { label: 'Top 1% floor', data: [579524,632541,649796,655689,698256,739998,765791,777052,988253,891118], borderColor: '#A81733', backgroundColor: 'transparent', tension: 0.3, pointRadius: 3, borderWidth: 2.5 },
-            { label: 'Top 5% floor', data: [232456,245221,253701,258706,271807,287128,298602,299165,348886,349399], borderColor: '#A81733', backgroundColor: 'transparent', tension: 0.3, pointRadius: 3, borderWidth: 2 },
-            { label: 'Top 10% floor', data: [162639,169921,175492,178580,186479,195224,201983,201228,226688,232957], borderColor: '#14558F', backgroundColor: 'transparent', tension: 0.3, pointRadius: 3, borderWidth: 2 },
-            { label: 'Top 25% floor', data: [93965,97347,100185,101497,105178,109361,112732,110189,122039,127196], borderColor: '#14558F', backgroundColor: 'transparent', tension: 0.3, pointRadius: 3, borderWidth: 2 },
-            { label: 'Median (top 50% floor)', data: [47611,49179,50670,51641,53560,55740,57700,56192,62005,65279], borderColor: '#388557', backgroundColor: 'transparent', tension: 0.3, pointRadius: 3, borderWidth: 2, borderDash: [4,3] }
+            { label: 'Top 1% floor', data: [579524,632541,649796,655689,698256,739998,765791,777052,988253,891118,895032], borderColor: '#A81733', backgroundColor: 'transparent', tension: 0.3, pointRadius: 3, borderWidth: 2.5 },
+            { label: 'Top 5% floor', data: [232456,245221,253701,258706,271807,287128,298602,299165,348886,349399,365076], borderColor: '#A81733', backgroundColor: 'transparent', tension: 0.3, pointRadius: 3, borderWidth: 2 },
+            { label: 'Top 10% floor', data: [162639,169921,175492,178580,186479,195224,201983,201228,226688,232957,244782], borderColor: '#14558F', backgroundColor: 'transparent', tension: 0.3, pointRadius: 3, borderWidth: 2 },
+            { label: 'Top 25% floor', data: [93965,97347,100185,101497,105178,109361,112732,110189,122039,127196,133934], borderColor: '#14558F', backgroundColor: 'transparent', tension: 0.3, pointRadius: 3, borderWidth: 2 },
+            { label: 'Median (top 50% floor)', data: [47611,49179,50670,51641,53560,55740,57700,56192,62005,65279,68947], borderColor: '#388557', backgroundColor: 'transparent', tension: 0.3, pointRadius: 3, borderWidth: 2, borderDash: [4,3] }
           ]
         },
         options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: false, ticks: { callback: v => '$' + (v/1000).toFixed(0) + 'K' }, title: { display: true, text: 'Min income to reach that percentile ($)' } } }, plugins: { legend: { position: 'top', labels: { font: { size: 10 } } }, tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': $' + ctx.parsed.y.toLocaleString() } } } }
@@ -2703,10 +2704,10 @@ function initCharts(tab) {
       safeChart('chartMedianVsTop', {
         type: 'line',
         data: {
-          labels: ['2013','2014','2015','2016','2017','2018','2019','2020','2021','2022'],
+          labels: ['2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023'],
           datasets: [
-            { label: 'Top 1% floor', data: [579524,632541,649796,655689,698256,739998,765791,777052,988253,891118], borderColor: '#A81733', backgroundColor: 'rgba(168,23,51,0.06)', fill: true, tension: 0.3, pointRadius: 4, borderWidth: 2.5 },
-            { label: 'Median filer income', data: [47611,49179,50670,51641,53560,55740,57700,56192,62005,65279], borderColor: '#388557', backgroundColor: 'rgba(56,133,87,0.06)', fill: true, tension: 0.3, pointRadius: 4, borderWidth: 2.5 }
+            { label: 'Top 1% floor', data: [579524,632541,649796,655689,698256,739998,765791,777052,988253,891118,895032], borderColor: '#A81733', backgroundColor: 'rgba(168,23,51,0.06)', fill: true, tension: 0.3, pointRadius: 4, borderWidth: 2.5 },
+            { label: 'Median filer income', data: [47611,49179,50670,51641,53560,55740,57700,56192,62005,65279,68947], borderColor: '#388557', backgroundColor: 'rgba(56,133,87,0.06)', fill: true, tension: 0.3, pointRadius: 4, borderWidth: 2.5 }
           ]
         },
         options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: false, ticks: { callback: v => '$' + (v/1000).toFixed(0) + 'K' } } }, plugins: { legend: { position: 'top', labels: { font: { size: 11 } } }, tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': $' + ctx.parsed.y.toLocaleString() } } } }
