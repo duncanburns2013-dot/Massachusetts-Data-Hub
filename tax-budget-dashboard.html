@@ -242,7 +242,7 @@ footer a:hover{color:var(--gold)}
   </div>
   <div class="info-box">
     <h4>📋 MA Tax Structure at a Glance</h4>
-    <p>Massachusetts levies a 5% flat income tax, plus a 4% surtax on income over $1,107,750 in tax year 2026, a threshold indexed to inflation (9% total). Sales tax is 6.25% with no local add-ons. Property taxes average $8,104/year for a single-family home (FY2026 statewide average across all 351 cities and towns, on an average assessed value of $742,001 &mdash; an effective rate of 1.092%). The state also imposes an estate tax (threshold: $1M), a real estate transfer tax, and one of the nation's most burdensome unemployment insurance tax systems. MA is an outlier in imposing a separate payroll tax for non-UI purposes.</p>
+    <p>Massachusetts levies a 5% flat income tax, plus a 4% surtax on income over $1,107,750 in tax year 2026, a threshold indexed to inflation (9% total). Sales tax is 6.25% with no local add-ons. Property taxes average $8,104/year for a single-family home (FY2026 statewide average across all 351 cities and towns, on an average assessed value of $742,001 &mdash; an effective rate of 1.092%). The state also imposes an estate tax (on estates over $2M, for deaths since 2023), a real estate transfer tax, and one of the nation's most burdensome unemployment insurance tax systems. MA is an outlier in imposing a separate payroll tax for non-UI purposes.</p>
   </div>
 </div>
 
@@ -355,7 +355,7 @@ footer a:hover{color:var(--gold)}
     <div class="chart-card">
       <h3>Surtax Revenue Collections</h3>
       <div class="chart-area"><canvas id="chartSurtax"></canvas></div>
-      <div class="source">Source: MA DOR. Surtax collections as revised in DOR&rsquo;s December certification of 15 Dec 2025 (FY2024 $2.416B, FY2025 $3.049B; the July preliminaries were $2.199B and $2.987B) and the July 2026 preliminary for FY2026 ($3.380B, final report due by 15 Dec 2026); the FY2024 benchmark of $1.000B is from the revised revenue estimate of 12 Jan 2024. Retrieved 2026-11-21.</div>
+      <div class="source">Source: MA DOR. Surtax collections as revised in DOR&rsquo;s December certification of 15 Dec 2025 (FY2024 $2.416B, FY2025 $3.049B; the July preliminaries were $2.199B and $2.987B) and the July 2026 preliminary for FY2026 ($3.380B, final report was due by 15 Dec 2026 and was not posted as of 26 Dec 2026); the FY2024 benchmark of $1.000B is from the revised revenue estimate of 12 Jan 2024. Retrieved 2026-11-21.</div>
     </div>
     <div class="chart-card">
       <h3>FY2026 Surtax Spending Plan (sized to DOR&rsquo;s $2.4B revenue benchmark)</h3>
@@ -376,7 +376,7 @@ footer a:hover{color:var(--gold)}
         <tr style="font-weight:700;border-top:2px solid var(--navy)"><td>FY2024–26</td><td>$8.846B</td><td>$8.192B</td><td>$6.166B</td><td class="highlight">$4.401B</td><td>$0.437B</td><td>$1.301B at end of FY2026</td><td class="highlight">50%</td></tr>
       </tbody>
     </table>
-    <div class="source">Source: surtax collected — MA DOR, FY2024 and FY2025 as revised in the December certification of 15 Dec 2025, FY2026 the July 2026 preliminary (★; DOR&rsquo;s final FY2026 report is due by 15 Dec 2026). Fund inflows, appropriations, transfers and spending — MA Comptroller via CTHRU, Socrata <em>kcy7-ivxi</em> (revenue) and <em>kv7m-35wn</em> (budget vs actual; appropriated = original enacted + supplemental), re-read 13 Dec 2026, rows updated 8 Dec 2026. Spending covers the Education and Transportation Fund (2017) and the Education and Transportation Innovation and Capital Fund (2019). Inflows are counted once, at fund 2017: funds 2018 and 2019 also receive operating transfers, but those are sweeps of fund 2017’s unspent balance rather than new surtax, and adding them would have put FY2025 receipts at $4.5B against DOR’s $3.049B. What establishes 2017 as the surtax fund is that its inflow matched DOR&rsquo;s July certifications to within about 1% in FY2024 and FY2025, not an assumption; against DOR&rsquo;s December 2025 revisions the gap is 8.3% in FY2024 and 1.1% in FY2025. FY2027 is part-year and excluded; $0.841B had been spent by 22 Nov 2026.</div>
+    <div class="source">Source: surtax collected — MA DOR, FY2024 and FY2025 as revised in the December certification of 15 Dec 2025, FY2026 the July 2026 preliminary (★; DOR&rsquo;s December FY2026 report was due by 15 Dec 2026 and was not posted as of 26 Dec 2026). Fund inflows, appropriations, transfers and spending — MA Comptroller via CTHRU, Socrata <em>kcy7-ivxi</em> (revenue) and <em>kv7m-35wn</em> (budget vs actual; appropriated = original enacted + supplemental), re-read 13 Dec 2026, rows updated 8 Dec 2026. Spending covers the Education and Transportation Fund (2017) and the Education and Transportation Innovation and Capital Fund (2019). Inflows are counted once, at fund 2017: funds 2018 and 2019 also receive operating transfers, but those are sweeps of fund 2017’s unspent balance rather than new surtax, and adding them would have put FY2025 receipts at $4.5B against DOR’s $3.049B. What establishes 2017 as the surtax fund is that its inflow matched DOR&rsquo;s July certifications to within about 1% in FY2024 and FY2025, not an assumption; against DOR&rsquo;s December 2025 revisions the gap is 8.3% in FY2024 and 1.1% in FY2025. FY2027 is part-year and excluded; $0.841B had been spent by 22 Nov 2026.</div>
   </div>
   <div class="info-box" style="background:var(--amber-bg);border-color:rgba(184,134,11,0.15);border-left-color:var(--amber)">
     <h4 style="color:var(--amber)">🏦 Surtax Collected Against Surtax Spent, FY2024–26</h4>
@@ -1617,7 +1617,7 @@ const CPI_FY2026 = 327.645;
 // FY25 $1.300B, FY26 $2.400B. Collections have beaten the benchmark every year.
 const SURTAX_FY24_ACTUAL = 2.416;   // DOR December certification, 15 Dec 2025 ($2,416.45M; July 2024 preliminary was 2.199)
 const SURTAX_FY25_ACTUAL = 3.049;   // DOR December certification, 15 Dec 2025 ($3,048.97M; July 2025 preliminary was 2.987)
-const SURTAX_FY26_ACTUAL = 3.380;   // July 2026 PRELIMINARY; final due by 15 Dec 2026 -- re-read then
+const SURTAX_FY26_ACTUAL = 3.380;   // July 2026 PRELIMINARY; December report overdue, not posted as of 26 Dec 2026
 const SURTAX_FY26_BENCHMARK = 2.400;   // budgeted; the $980M gap is the story
 
 // ITEP "Who Pays?" 7th Ed. (2024): effective ALL state+local tax rate by income

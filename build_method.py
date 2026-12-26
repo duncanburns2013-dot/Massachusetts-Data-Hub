@@ -47,7 +47,8 @@ def strip_emoji(t):
 
 def inline(t):
     """bold, code, links and the two status marks."""
-    t = H.escape(t, quote=False)
+    # The register may hold entities (&mdash;); decode first or they show as raw text.
+    t = H.escape(H.unescape(t), quote=False)
     t = re.sub(r'\[([^\]]+)\]\(([^)]+)\)',
                r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
     t = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', t)
