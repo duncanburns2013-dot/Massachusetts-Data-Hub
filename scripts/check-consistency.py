@@ -44,6 +44,18 @@ def money(v):
 
 BAD_FEEDS = []
 
+TAX_MIG = 'domestic-migration-latest.json (tax page)'
+
+
+def tax_mig_values():
+    """Census values printed on the tax page. A key whose copies disagree is
+    dropped, so one stale copy fails instead of hiding behind a good one."""
+    html = (REPO / 'tax-budget-dashboard.html').read_text(encoding='utf-8')
+    seen = {}
+    for key, val in re.findall(r'data-mig="([^"]+)"[^>]*>([^<]*)<', html):
+        seen.setdefault(key, set()).add(val)
+    return {f'{k}={v.pop()}' for k, v in seen.items() if len(v) == 1}
+
 
 def load(name):
     """A feed, or a named failure. Never a traceback.
@@ -263,6 +275,13 @@ def checks():
     mig = load('domestic-migration-latest.json')
     out.append(('Net domestic out-migration', money(mig['net_domestic_outmigration']),
                 'domestic-migration-latest.json'))
+    out.append(('Net domestic out-migration, latest year',
+                money(-mig['latest_year_net']), 'domestic-migration-latest.json'))
+    for key, val in (('total.dom.abs', money(mig['net_domestic_outmigration'])),
+                     ('last.dom.abs', money(-mig['latest_year_net'])),
+                     ('last.year', str(mig['latest_year'])),
+                     ('vintage', str(mig['vintage']))):
+        out.append((f'Tax page Census {key}', f'{key}={val}', TAX_MIG))
     # Natural change was the one component of this block with no comparison:
     # the register carried +26,617 and the feed carries the six yearly values
     # that sum to it, and nothing added them up. Added 2026-11-22.
@@ -389,6 +408,7 @@ def main():
     # that publishes it.
     pages = {'ma-lobbying-firms-latest.json':
              (REPO / 'pay-to-play-dashboard.html').read_text(encoding='utf-8', errors='replace'),
+             TAX_MIG: tax_mig_values(),
              'u6-latest.json':
              (REPO / 'employment-dashboard.html').read_text(encoding='utf-8', errors='replace')}
 
@@ -476,7 +496,10 @@ def main():
     if stale:
         print(f'\n{len(stale)} published figure(s) no longer match the feed:\n')
         for label, value, src in stale:
-            where = 'pay-to-play-dashboard.html' if src in pages else 'MASTER_DATA.md'
+            where = {TAX_MIG: 'tax-budget-dashboard.html',
+                     'u6-latest.json': 'employment-dashboard.html',
+                     'ma-lobbying-firms-latest.json': 'pay-to-play-dashboard.html',
+                     }.get(src, 'MASTER_DATA.md')
             print(f'  {label}: feed says {value} ({src}), {where} does not contain it')
         if any(src not in pages for _, _, src in stale):
             print('\nMASTER_DATA.md generates method.html via build_method.py, so this drift is')

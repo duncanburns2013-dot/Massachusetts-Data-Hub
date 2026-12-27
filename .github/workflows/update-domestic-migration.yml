@@ -1,7 +1,7 @@
 # .github/workflows/update-domestic-migration.yml
 #
 # Refreshes MA net domestic out-migration from the Census components-of-change
-# file and stamps immigration-dashboard.html.
+# file and stamps immigration-dashboard.html and tax-budget-dashboard.html.
 #
 # Census publishes one vintage a year, in December, and restates every earlier
 # year when it does -- so this runs monthly to catch the release rather than
@@ -56,7 +56,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add immigration-dashboard.html data/domestic-migration-latest.json
+          git add immigration-dashboard.html tax-budget-dashboard.html data/domestic-migration-latest.json
           git commit -m "Auto-update: MA domestic migration $(date +'%B %Y')"
           for attempt in 1 2 3 4 5; do
             if git push; then

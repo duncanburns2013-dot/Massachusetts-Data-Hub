@@ -864,6 +864,7 @@ footer a:hover{color:var(--gold)}
       <div class="alert-item">Florida is still the #1 destination by AGI: <strong>$1.96B</strong> left for FL in 2023-24</div>
       <div class="alert-item">Net AGI loss was <strong>$3.64B in 2023-24</strong> — fourth worst on record; $4.30B in 2020-21 remains worst</div>
       <div class="alert-item">MA loses more filers to <strong>FL, NH, NY, CA, RI, and CT</strong> — pattern unchanged in 2023-24</div>
+      <div class="alert-item" style="grid-column:1/-1">Census: <strong><span data-mig="total.dom.abs">229,442</span> people</strong> lost to other states, net, April 2020 to July <span data-mig="last.year">2026</span>. Census counts people moving between states. The IRS figures on this tab count tax returns and include moves abroad, so never add or compare the two totals.</div>
     </div>
   </div>
   <h2 class="section-title">13-Year Migration Summary (2011–2024)</h2>
@@ -873,14 +874,19 @@ footer a:hover{color:var(--gold)}
     <div class="stat-card"><div class="label">2023-24 Net Outflow</div><div class="value red">-18,758</div><div class="sub">Filer loss incl. moves abroad; AGI loss eased to $3.64B from $4.18B</div></div>
     <div class="stat-card"><div class="label">2023-24 Net AGI Loss</div><div class="value red">-$3.64B</div><div class="sub">4th worst on record; $1.47 out per $1 in</div></div>
   </div>
+  <!-- Census card: data-mig values here and in the alert above are written by update-domestic-migration.py. Do not hand-edit. -->
+  <h2 class="section-title">Census: People Moving Between States (2020–<span data-mig="last.year">2026</span>)</h2>
+  <div class="stat-row">
+    <div class="stat-card"><div class="label">People Lost to Other States, Net</div><div class="value red">-<span data-mig="total.dom.abs">229,442</span></div><div class="sub">People, not tax returns. April 2020 to July <span data-mig="last.year">2026</span>; latest year <span data-mig="last.dom.abs">34,452</span>. Source: Census Bureau, NST-EST<span data-mig="vintage">2026</span></div></div>
+  </div>
   <div class="chart-grid">
     <div class="chart-card">
-      <h3>Net Migration (Tax Returns) — 2011 to 2023</h3>
+      <h3>Net Migration (Tax Returns) — 2011 to 2024</h3>
       <div class="chart-area"><canvas id="chartMigNet"></canvas></div>
       <div class="source">Source: IRS Statistics of Income — State-to-State Migration Data</div>
     </div>
     <div class="chart-card">
-      <h3>Net AGI Flow ($K) — 2011 to 2023</h3>
+      <h3>Net AGI Flow ($K) — 2011 to 2024</h3>
       <div class="chart-area"><canvas id="chartAgiNet"></canvas></div>
       <div class="source">Source: IRS Statistics of Income — State-to-State Migration Data</div>
     </div>
