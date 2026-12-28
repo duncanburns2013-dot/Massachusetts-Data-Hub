@@ -312,13 +312,13 @@ Boston $1,288,995. Quote it with its as-of date or not at all.
 ### New Hampshire — Market Data (PrimeMLS)
 
 🔄 Source of truth: `data/nh-figures.json`, refreshed daily by `update-nh-figures.py`.
-Values below are that file as of **2026-12-27**. (Feed is PrimeMLS, not Paragon.)
+Values below are that file as of **2026-12-28**. (Feed is PrimeMLS, not Paragon.)
 
 | Region | Median Price | Avg Sale | Avg DOM | SP/LP |
 |--------|-------------|----------|---------|-------|
-| NH Statewide | $448,881 | $536,644 | 29 days | 100.27% |
+| NH Statewide | $448,877 | $536,639 | 29 days | 100.27% |
 
-- **Active inventory:** 2,132 listings · median list $579,900 · avg list $803,701
+- **Active inventory:** 2,122 listings · median list $579,900 · avg list $805,158
 - Also tracked per-market: Portsmouth, Salem, Derry, Windham
 
 ### Boston — Commercial Real Estate (CMBS)
