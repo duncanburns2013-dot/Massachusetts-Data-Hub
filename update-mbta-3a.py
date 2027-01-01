@@ -35,11 +35,10 @@ read back out of the filename so the page can print which edition it is showing.
 
 TRANSPORT
 ---------
-mass.gov returns 403 to a bare request, which is why an earlier note in this
-repo concluded mass.gov "blocks bots". It does not fingerprint the client the
-way cbp.gov does -- the filter is header-based, and a full browser header set
-gets 200 from plain curl. Verified 2026-09-25 from this machine and required for
-the scheduled run to work at all.
+mass.gov filters on request headers, and which set it accepts has changed. In 2026
+it returned 403 to a bare request and 200 to a full browser header set; on
+2027-01-01 it did the reverse. fetch() therefore tries the plain request first and
+the browser headers second, and uses whichever gets 200.
 """
 import csv
 import io
@@ -60,7 +59,7 @@ PAGE_URL = ("https://www.mass.gov/info-details/"
 
 EXIT_BLOCKED = 75
 
-# mass.gov's edge rejects requests that do not look like a browser navigation.
+# The fallback header set, for when mass.gov refuses a plain request.
 HEADERS = [
     "-H", "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
           "(KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",
@@ -86,6 +85,10 @@ def fail(msg):
 
 
 def fetch(url):
+    return _fetch(url, []) or _fetch(url, HEADERS)
+
+
+def _fetch(url, headers):
     """Text of a mass.gov URL, or None. Never raises on a transport problem --
     the caller decides between a neutral skip and a hard failure."""
     fd, out = tempfile.mkstemp()
@@ -93,7 +96,7 @@ def fetch(url):
     try:
         r = subprocess.run(
             ["curl", "-sSL", "--compressed", "--max-time", "90", "--retry", "3",
-             "--retry-delay", "2", "-o", out, "-w", "%{http_code}", *HEADERS, url],
+             "--retry-delay", "2", "-o", out, "-w", "%{http_code}", *headers, url],
             capture_output=True, text=True, timeout=180)
         if r.returncode != 0 or r.stdout.strip() != "200":
             return None
