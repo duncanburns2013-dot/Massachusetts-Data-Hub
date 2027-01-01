@@ -148,17 +148,22 @@ def slug(name):
 
 # --------------------------------------------------------------------- mass.gov
 def massgov(url):
-    """mass.gov refuses bare requests; a full browser header set is accepted."""
-    heads = [
+    """Plain request first, browser headers second. mass.gov has refused each of them at different
+    times (bare requests in 2026, browser headers on 2027-01-01), so whichever it accepts is used."""
+    browser = [
         "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36",
         "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         "Accept-Language: en-US,en;q=0.9", "Sec-Fetch-Dest: document", "Sec-Fetch-Mode: navigate",
         "Sec-Fetch-Site: none", "Sec-Fetch-User: ?1", "Upgrade-Insecure-Requests: 1",
     ]
-    args = ["curl", "-sL", "--fail", "--compressed"]
-    for h in heads:
-        args += ["-H", h]
-    return cached("mass:" + url, lambda: subprocess.run(args + [url], capture_output=True, check=True).stdout)
+
+    def go():
+        args = ["curl", "-sL", "--fail", "--compressed", url]
+        plain = subprocess.run(args, capture_output=True)
+        if plain.returncode == 0:
+            return plain.stdout
+        return subprocess.run(args + [x for h in browser for x in ("-H", h)], capture_output=True, check=True).stdout
+    return cached("mass:" + url, go)
 
 
 def massgov_csv(page, name_part):
@@ -922,7 +927,8 @@ def assistance(towns):
     summary = wb["City-Town Summary"].iter_rows(values_only=True)
     total = next(r[3] for r in summary if r[0] == "Grand Total")
     read = sum(v["SNAP"][0] for v in now.values())
-    if read != total:
+    # The summary tab is a pivot: SNAP only in most months, all three programs in November 2026.
+    if total not in (read, sum(v[p][0] for v in now.values() for p in PROGRAMS)):
         sys.exit(f"DTA {month} {year}: read {read} SNAP people, the file totals {total}")
 
     history = {}
