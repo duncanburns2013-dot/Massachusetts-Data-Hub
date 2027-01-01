@@ -2,7 +2,9 @@ name: Update Employment Dashboard
 
 on:
   schedule:
-    - cron: '30 14 15-21 * 5'
+    # State report: 10:00 ET, usually the 15th to 28th (BLS 2027 schedule: Jan 26, Jun 22).
+    # Days 15-28 plus every Friday. 15:30 UTC is after 10:00 ET in winter and summer.
+    - cron: '30 15 15-28 * 5'
     - cron: '0 13 1-7 * 5'
   workflow_dispatch:
     inputs:
