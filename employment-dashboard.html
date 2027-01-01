@@ -796,7 +796,7 @@ footer a:hover{color:var(--gold)}
          jobs YoY") and by the chart's own three positive bars. The count and the
          names now read off the c-metro-yoy array, so they cannot disagree with the
          bars they describe. -->
-    <p><strong>Geography of the recovery:</strong> Strongest year-over-year in <span id="metroTopNames">Worcester, Pittsfield and Boston Metro Div</span>. Of the seven published metro areas, <span id="metroPosN">seven</span> — <span id="metroPosNames">Worcester, Pittsfield, Boston Metro Div, Springfield, Amherst-Northampton, Cambridge-Newton-Framingham and Barnstable</span> — gained jobs year-over-year, reflecting a broader pivot of activity outside the Boston core. Over the same window, unemployment rose in <span data-field="metro-ur-rose">0</span> of the <span data-field="metro-ur-n">7</span> areas, fell in <span data-field="metro-ur-fell">5</span> and was unchanged in <span data-field="metro-ur-same">2</span> (<span data-field="metro-ur-window">Sep 2025 → Sep 2026</span>; BLS LAUS, not seasonally adjusted).</p>
+    <p><strong>Geography of the recovery:</strong> Strongest year-over-year in <span id="metroTopNames">Worcester, Pittsfield and Boston Metro Div</span>. Of the seven published metro areas, <span id="metroPosN">seven</span> — <span id="metroPosNames">Worcester, Pittsfield, Boston Metro Div, Springfield, Amherst-Northampton, Cambridge-Newton-Framingham and Barnstable</span> — gained jobs year-over-year, reflecting a broader pivot of activity outside the Boston core. Over the same window, unemployment rose in <span data-field="metro-ur-rose">0</span> of the <span data-field="metro-ur-n">7</span> areas, fell in <span data-field="metro-ur-fell">7</span> and was unchanged in <span data-field="metro-ur-same">0</span> (<span data-field="metro-ur-window">Nov 2025 → Nov 2026</span>; BLS LAUS, not seasonally adjusted).</p>
   </div>
 </div>
 
@@ -898,7 +898,7 @@ footer a:hover{color:var(--gold)}
           <tr><td>Employed persons since Sep 2025</td><td class="td-red" colspan="2" data-field="nat-cum-sep">−19,000 cumulative</td></tr>
         </tbody>
       </table>
-      <div class="source">Headline aggregates auto-updated <span data-field="nat-src-date">December 25, 2026</span> from BLS CPS/CES. Sector breakdown and revisions are below, from the same CES series.</div>
+      <div class="source">Headline aggregates auto-updated <span data-field="nat-src-date">January 1, 2027</span> from BLS CPS/CES. Sector breakdown and revisions are below, from the same CES series.</div>
     </div>
   </div>
 
@@ -950,7 +950,7 @@ footer a:hover{color:var(--gold)}
        the page reflects the MA April release long after MA had moved to May and
        national to June — provenance contradicting the date stamped beside it. Both
        vintages are read from the series now. -->
-  <span style="margin-top:6px;display:block">Updated <span data-field="foot-updated">December 25, 2026</span> · MA data through <span data-field="foot-ma-mo">November 2026</span> · national data through <span data-field="foot-nat-mo">November 2026</span> · <a href="https://github.com/duncanburns2013-dot/Massachusetts-Data-Hub">Massachusetts Data Hub</a></span>
+  <span style="margin-top:6px;display:block">Updated <span data-field="foot-updated">January 1, 2027</span> · MA data through <span data-field="foot-ma-mo">November 2026</span> · national data through <span data-field="foot-nat-mo">November 2026</span> · <a href="https://github.com/duncanburns2013-dot/Massachusetts-Data-Hub">Massachusetts Data Hub</a></span>
 </footer>
 
 <script>
@@ -1008,7 +1008,7 @@ var momData=[/*@mom-data*/7600,4300,15100,3700,4300,-4900,1600,3400,800,4700,820
 // day the MAY vintage was published — while the prose above it had already been
 // re-derived to June data (released July 21). The citation and the figure it
 // cites now come from the same month key, so they cannot drift apart again.
-var maRelSched=/*@ma-rel-sched*/{"2025-11":"January 7, 2026","2025-12":"January 27, 2026","2026-01":"April 8, 2026","2026-02":"April 22, 2026","2026-03":"May 6, 2026","2026-04":"May 22, 2026","2026-05":"June 23, 2026","2026-06":"July 21, 2026","2026-07":"August 21, 2026","2026-08":"September 18, 2026","2026-09":"October 20, 2026","2026-10":"November 20, 2026","2026-11":"December 18, 2026"}/*@*/;
+var maRelSched=/*@ma-rel-sched*/{"2025-11":"January 7, 2026","2025-12":"January 27, 2026","2026-01":"April 8, 2026","2026-02":"April 22, 2026","2026-03":"May 6, 2026","2026-04":"May 22, 2026","2026-05":"June 23, 2026","2026-06":"July 21, 2026","2026-07":"August 21, 2026","2026-08":"September 18, 2026","2026-09":"October 20, 2026","2026-10":"November 20, 2026","2026-11":"December 18, 2026","2026-12":"January 26, 2027","2027-01":"March 15, 2027","2027-02":"March 26, 2027","2027-03":"April 20, 2027","2027-04":"May 21, 2027","2027-05":"June 22, 2027","2027-06":"July 20, 2027","2027-07":"August 20, 2027","2027-08":"September 21, 2027","2027-09":"October 22, 2027","2027-10":"November 19, 2027","2027-11":"December 17, 2027"}/*@*/;
 
 // Release date for a month key, or null when the schedule has not been topped
 // up. Callers render an em dash rather than a date for the wrong month.
@@ -1020,21 +1020,21 @@ var jobsData=[/*@jobs-data*/188400,73400,37400,-4300,-17300/*@*/];
 
 // MA labor force level (BLS LAUS). Note Oct 2025 is absent, not zero: the
 // appropriations lapse meant BLS published no value for that month.
-var lfLab=[/*@lf-lab*/'Jan 24','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan 25','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Nov','Dec','Jan 26','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov 26'/*@*/];
-var lfData=[/*@lf-data*/3881436,3891422,3900976,3910936,3920289,3926808,3930779,3933101,3935220,3937670,3939859,3944592,3949077,3951911,3952593,3951418,3949636,3948218,3946177,3943000,3939694,3935591,3935586,3926744,3915281,3900230,3888509,3879513,3873490,3870952,3871820,3880154,3886404,3899748/*@*/];
+var lfLab=[/*@lf-lab*/'Jan 25','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Nov','Dec','Jan 26','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov 26'/*@*/];
+var lfData=[/*@lf-data*/3949077,3951911,3952593,3951418,3949636,3948218,3946177,3943000,3939694,3935591,3935586,3926744,3915281,3900230,3888509,3879513,3873490,3870952,3871820,3880154,3886404,3899748/*@*/];
 
 // Participation rate (16+), MA and US on one shared axis. MA is LAUS and has no
 // Oct 2025 (the appropriations lapse); the US CPS series does, so the two columns
 // are aligned by index and a missing month is null, never carried forward.
-var lfprLab=[/*@lfpr2-lab*/'Jan 24','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan 25','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Nov','Dec','Jan 26','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov 26'/*@*/];
-var lfprMA=[/*@lfpr2-ma*/66.1,66.2,66.3,66.4,66.5,66.5,66.5,66.5,66.5,66.6,66.6,66.6,66.7,66.7,66.7,66.7,66.7,66.6,66.5,66.5,66.4,66.3,66.3,66.2,66.0,65.8,65.6,65.4,65.3,65.3,65.3,65.4,65.5,65.7/*@*/];
-var lfprUS=[/*@lfpr2-us*/62.5,62.6,62.7,62.6,62.6,62.6,62.7,62.7,62.7,62.5,62.4,62.5,62.6,62.5,62.5,62.6,62.4,62.3,62.2,62.3,62.5,62.5,62.4,62.1,62.0,61.9,61.8,61.8,61.5,61.4,61.6,61.8,61.9,61.8/*@*/];
+var lfprLab=[/*@lfpr2-lab*/'Jan 25','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Nov','Dec','Jan 26','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov 26'/*@*/];
+var lfprMA=[/*@lfpr2-ma*/66.7,66.7,66.7,66.7,66.7,66.6,66.5,66.5,66.4,66.3,66.3,66.2,66.0,65.8,65.6,65.4,65.3,65.3,65.3,65.4,65.5,65.7/*@*/];
+var lfprUS=[/*@lfpr2-us*/62.6,62.5,62.5,62.6,62.4,62.3,62.2,62.3,62.5,62.5,62.4,62.1,62.0,61.9,61.8,61.8,61.5,61.4,61.6,61.8,61.9,61.8/*@*/];
 
 // MA unemployed persons, level (BLS LAUS LASST250000000000004, SA). Fetched every
 // run already but never reached the page, so the paragraph that explains WHY the
 // rate moved carried a hand-typed "dropped by 4,771" that nothing could update.
-var ulLab=[/*@ul-lab*/'Jan 24','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan 25','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Nov','Dec','Jan 26','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov 26'/*@*/];
-var ulData=[/*@ul-data*/144777,147132,149015,151856,155183,157721,159982,161058,161158,161146,161013,163499,166500,169411,171528,173012,173969,174702,176064,178270,181092,184213,183984,186297,186148,183430,181278,176514,170994,168539,166279,166922,164964,160696/*@*/];
+var ulLab=[/*@ul-lab*/'Jan 25','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Nov','Dec','Jan 26','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov 26'/*@*/];
+var ulData=[/*@ul-data*/166500,169411,171528,173012,173969,174702,176064,178270,181092,184213,183984,186297,186148,183430,181278,176514,170994,168539,166279,166922,164964,160696/*@*/];
 
 // MA unemployment rate, trailing months (same Oct-2025 hole as above).
 var trendLab=[/*@trend-lab*/'Jul 25','Aug','Sep','Nov','Dec','Jan 26','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov 26'/*@*/];
@@ -1056,17 +1056,17 @@ var ur2Nat=[/*@ur2-nat*/4.5,4.4,4.3,4.4,4.3,4.3,4.3,4.2,4.1,4.1,4.2,4.1,4/*@*/];
 // August US and misstate every gap on the page.
 // MA labour force is published in PERSONS and is divided to thousands here so
 // both columns share a unit. fetch-bls-data.js does the same on refresh.
-var cmpLab=[/*@cmp-lab*/'Oct 24','Nov','Dec','Jan 25','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan 26','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov 26'/*@*/];
-var cmpMaUr=[/*@cmp-ma-ur*/4.1,4.1,4.1,4.2,4.3,4.3,4.4,4.4,4.4,4.5,4.5,4.6,null,4.7,4.7,4.7,4.8,4.7,4.7,4.5,4.4,4.4,4.3,4.3,4.2,4.1/*@*/];
-var cmpUsUr=[/*@cmp-us-ur*/4.1,4.2,4.1,4.0,4.2,4.2,4.2,4.3,4.1,4.3,4.3,4.4,null,4.5,4.4,4.3,4.4,4.3,4.3,4.3,4.2,4.1,4.1,4.2,4.1,4.0/*@*/];
-var cmpMaNf=[/*@cmp-ma-nf*/3726.2,3722.9,3723.0,3723.0,3717.5,3714.9,3714.8,3714.6,3701.5,3706.7,3697.7,3694.7,3701.0,3701.4,3705.7,3707.7,3700.6,3707.8,3715.2,3711.1,3717.1,3713.1,3707.5,3707.5,3714.5,3717.0/*@*/];
-var cmpUsNf=[/*@cmp-us-nf*/157945.0,158079.0,158316.0,158268.0,158310.0,158377.0,158485.0,158498.0,158478.0,158542.0,158472.0,158548.0,158408.0,158449.0,158432.0,158592.0,158436.0,158650.0,158798.0,158861.0,158892.0,158882.0,159068.0,159071.0,159215.0,159209.0/*@*/];
-var cmpMaLf=[/*@cmp-ma-lf*/3937.670,3939.859,3944.592,3949.077,3951.911,3952.593,3951.418,3949.636,3948.218,3946.177,3943.000,3939.694,null,3935.591,3935.586,3926.744,3915.281,3900.230,3888.509,3879.513,3873.490,3870.952,3871.820,3880.154,3886.404,3899.748/*@*/];
-var cmpUsLf=[/*@cmp-us-lf*/168395.0,168248.0,168506.0,170696.0,170441.0,170641.0,171054.0,170492.0,170380.0,170412.0,170750.0,171261.0,null,171541.0,171495.0,170465.0,170483.0,170087.0,169995.0,170078.0,169358.0,169094.0,169777.0,170262.0,170683.0,170505.0/*@*/];
+var cmpLab=[/*@cmp-lab*/'Jan 25','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan 26','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov 26'/*@*/];
+var cmpMaUr=[/*@cmp-ma-ur*/4.2,4.3,4.3,4.4,4.4,4.4,4.5,4.5,4.6,null,4.7,4.7,4.7,4.8,4.7,4.7,4.5,4.4,4.4,4.3,4.3,4.2,4.1/*@*/];
+var cmpUsUr=[/*@cmp-us-ur*/4.0,4.2,4.2,4.2,4.3,4.1,4.3,4.3,4.4,null,4.5,4.4,4.3,4.4,4.3,4.3,4.3,4.2,4.1,4.1,4.2,4.1,4.0/*@*/];
+var cmpMaNf=[/*@cmp-ma-nf*/3723.0,3717.5,3714.9,3714.8,3714.6,3701.5,3706.7,3697.7,3694.7,3701.0,3701.4,3705.7,3707.7,3700.6,3707.8,3715.2,3711.1,3717.1,3713.1,3707.5,3707.5,3714.5,3717.0/*@*/];
+var cmpUsNf=[/*@cmp-us-nf*/158268.0,158310.0,158377.0,158485.0,158498.0,158478.0,158542.0,158472.0,158548.0,158408.0,158449.0,158432.0,158592.0,158436.0,158650.0,158798.0,158861.0,158892.0,158882.0,159068.0,159071.0,159215.0,159209.0/*@*/];
+var cmpMaLf=[/*@cmp-ma-lf*/3949.077,3951.911,3952.593,3951.418,3949.636,3948.218,3946.177,3943.000,3939.694,null,3935.591,3935.586,3926.744,3915.281,3900.230,3888.509,3879.513,3873.490,3870.952,3871.820,3880.154,3886.404,3899.748/*@*/];
+var cmpUsLf=[/*@cmp-us-lf*/170696.0,170441.0,170641.0,171054.0,170492.0,170380.0,170412.0,170750.0,171261.0,null,171541.0,171495.0,170465.0,170483.0,170087.0,169995.0,170078.0,169358.0,169094.0,169777.0,170262.0,170683.0,170505.0/*@*/];
 
 // National job openings rate (JOLTS JOR), monthly.
-var joltsLab=[/*@jolts-lab*/'Jan 24','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan 25','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan 26','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct 26'/*@*/];
-var joltsNat=[/*@jolts-nat*/5.1,5.1,5.0,4.6,4.7,4.5,4.5,4.6,4.2,4.5,4.6,4.4,4.5,4.4,4.2,4.3,4.4,4.3,4.3,4.2,4.3,4.3,4.1,4.0,4.4,4.2,4.2,4.6,4.5,4.3,4.4,4.3,4.5,4.6/*@*/];
+var joltsLab=[/*@jolts-lab*/'Jan 25','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan 26','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct 26'/*@*/];
+var joltsNat=[/*@jolts-nat*/4.5,4.4,4.2,4.3,4.4,4.3,4.3,4.2,4.3,4.3,4.1,4.0,4.4,4.2,4.2,4.6,4.5,4.3,4.4,4.3,4.5,4.6/*@*/];
 // MA state JOLTS openings rate, quarterly samples. BLS discontinued monthly state
 // JOLTS after Dec 2025, so this is a closed historical series — a verified
 // constant, not something the updater can refresh. Keyed by year-month so it stays
