@@ -9,6 +9,11 @@ const DATA_PREV_PATH    = path.join(__dirname, '..', 'data', 'employment-previou
 const RELEASE_SCHED_PATH = path.join(__dirname, '..', 'data', 'bls-release-schedule.json');
 const VINTAGES_PATH      = path.join(__dirname, '..', 'data', 'national-payroll-vintages.json');
 
+// The charts are anchored here, so the fetch has to start here too. It used to ask
+// for currentYear - 2, which stopped covering 2024 on 2027-01-01 and cut a year off
+// the page. A fixed start cannot roll forward.
+const CHART_START_YEAR = 2024;
+
 // ── Series IDs ────────────────────────────────────────────────────────────────
 const EMPLOYMENT_SERIES = {
   MA_UNEMPLOYMENT_RATE:  'LASST250000000000003',
@@ -771,6 +776,17 @@ function buildComparisonBox(html, s) {
   return html;
 }
 
+// A series that no longer reaches January of CHART_START_YEAR must stop the run
+// before the page is written. Otherwise a short fetch trims the charts and the
+// re-pin step in update-employment.yml records the trimmed version as correct.
+function requireStart(points, name) {
+  const p = points[0];
+  if (!p || p.year !== CHART_START_YEAR || p.mon !== 0) {
+    throw new Error(`${name} starts at ${p ? `${MON[p.mon]} ${p.year}` : 'nothing'}, ` +
+                    `not Jan ${CHART_START_YEAR}. Page not written.`);
+  }
+}
+
 // Build every auto-chart literal from the fetched series, then inject into the HTML.
 function updateCharts(html, find, findLong) {
   const maUR  = monthsOf(find(EMPLOYMENT_SERIES.MA_UNEMPLOYMENT_RATE));
@@ -798,8 +814,9 @@ function updateCharts(html, find, findLong) {
   // decline. Feeding it 2019 makes the peak Feb 2020 and quietly turns a sentence
   // about the current cycle into one about the pandemic — a different claim than
   // the page is making. The chart slices to its 16-month window at the point of use.
-  const LF_ANCHOR = { year: 2024, mon: 0 };
+  const LF_ANCHOR = { year: CHART_START_YEAR, mon: 0 };
   const lfW = maLF.filter(p => ordOf(p) >= ordOf(LF_ANCHOR));
+  requireStart(lfW, 'MA labor force');
   if (lfW.length) {
     html = inject(html, 'lf-lab',  axisLabels(lfW));
     html = inject(html, 'lf-data', lfW.map(p => p.value).join(','));
@@ -919,8 +936,9 @@ function updateJobsAnnual(html, findLong) {
 // updating never — it had drifted to 4.1 for Mar 2026 against an actual 4.2 and
 // stopped two months short of the published data.
 function updateJoltsChart(html, find) {
-  const jor = monthsOf(find(JOLTS_SERIES.US_OPENINGS_RATE)).filter(p => p.year >= 2024);
+  const jor = monthsOf(find(JOLTS_SERIES.US_OPENINGS_RATE)).filter(p => p.year >= CHART_START_YEAR);
   if (!jor.length) return html;
+  requireStart(jor, 'national job openings rate');
   html = inject(html, 'jolts-lab', axisLabels(jor));
   html = inject(html, 'jolts-nat', jor.map(p => p.value.toFixed(1)).join(','));
   return html;
@@ -1584,7 +1602,7 @@ async function main() {
   try {
     empSeries = await fetchBLSData(
       Object.values(EMPLOYMENT_SERIES),
-      currentYear - 2,
+      CHART_START_YEAR,
       currentYear
     );
   } catch (err) {
@@ -1632,7 +1650,7 @@ async function main() {
     // that month falls into the year before last.
     const joltsSeries = await fetchBLSData(
       Object.values(JOLTS_SERIES),
-      currentYear - 2,
+      CHART_START_YEAR,
       currentYear
     );
     empSeries.push(...joltsSeries);
@@ -1647,7 +1665,7 @@ async function main() {
   // ── 2b. Nativity (non-critical — feeds the Foreign-Born tab charts) ────────
   console.log('\n🔄 Fetching foreign-born / native-born data (NSA)...');
   try {
-    const natSeries = await fetchBLSData(Object.values(NATIVITY_SERIES), currentYear - 2, currentYear);
+    const natSeries = await fetchBLSData(Object.values(NATIVITY_SERIES), CHART_START_YEAR, currentYear);
     empSeries.push(...natSeries);
     const fb = natSeries.find(s => s.seriesID === NATIVITY_SERIES.FB_EMP);
     console.log(`   ✅ Nativity series fetched (${natSeries.length}) — FB employed latest ${getLatestValue(fb)?.date}`);
@@ -1658,7 +1676,7 @@ async function main() {
   // ── 2c. Gender / race / education (non-critical — feeds the White-Collar tab) ─
   console.log('\n🔄 Fetching gender / race / education data (SA)...');
   try {
-    const grSeries = await fetchBLSData(Object.values(GENDER_RACE_SERIES), currentYear - 2, currentYear);
+    const grSeries = await fetchBLSData(Object.values(GENDER_RACE_SERIES), CHART_START_YEAR, currentYear);
     empSeries.push(...grSeries);
     const wm = grSeries.find(s => s.seriesID === GENDER_RACE_SERIES.UR_WHITEMEN);
     console.log(`   ✅ Gender/race series fetched (${grSeries.length}) — White men UR latest ${getLatestValue(wm)?.value}% (${getLatestValue(wm)?.date})`);
@@ -1694,7 +1712,7 @@ async function main() {
   try {
     const metro = await fetchBLSData(
       [...Object.values(MA_METRO_SERIES), ...Object.values(MA_METRO_UR_SERIES)],
-      currentYear - 2, currentYear);
+      CHART_START_YEAR, currentYear);
     empSeries.push(...metro);
     console.log(`   ✅ MA metros fetched (${metro.length}/${Object.keys(MA_METRO_SERIES).length})`);
   } catch (err) {
@@ -1730,4 +1748,4 @@ if (process.env.BLS_SKIP_MAIN !== '1') {
   });
 }
 
-export { stampMasterData, monthsOf, inject, injectHTMLBlock, buildComparisonBox, CMP_TAGS, buildMetroCharts, METRO_TAGS, MA_METRO_SERIES, MA_METRO_UR_SERIES, updateMASectorSpectrum, MA_SECTOR_SERIES, MA_SECTOR_META, loadReleaseSchedule, releaseDateFor, buildSectorRows, buildRevisionRows, momAdjacent, US_SECTOR_META };
+export { stampMasterData, monthsOf, inject, injectHTMLBlock, buildComparisonBox, CMP_TAGS, buildMetroCharts, METRO_TAGS, MA_METRO_SERIES, MA_METRO_UR_SERIES, updateMASectorSpectrum, MA_SECTOR_SERIES, MA_SECTOR_META, loadReleaseSchedule, releaseDateFor, requireStart, buildSectorRows, buildRevisionRows, momAdjacent, US_SECTOR_META };

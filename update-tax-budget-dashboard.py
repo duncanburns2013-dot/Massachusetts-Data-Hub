@@ -167,7 +167,10 @@ def bls_cpi(series_ids, start_yr, end_yr):
         # IDs were wrong for the life of this function and the only trace was
         # a None in one printed line. Surface it.
         for note in data.get("message", []):
-            if "does not exist" in note or "No Data Available" in note:
+            # Normal every January: the new year has no CPI until February.
+            if "No Data Available" in note and note.rstrip().endswith(f"Year: {end_yr}"):
+                print(f"  note: BLS says {note}")
+            elif "does not exist" in note or "No Data Available" in note:
                 fail(f"BLS: {note}")
             else:
                 print(f"  note: BLS says {note}")
@@ -667,7 +670,9 @@ def main():
     # May 2026, and it had Boston energy at 5.6% against an actual 23.1%.
     ne_ids = ["CUUR0100" + c for _, c in CPI_CATS]
     us_ids = ["CUSR0000" + c for _, c in CPI_CATS]
-    cpi = bls_cpi(ne_ids + us_ids, now.year - 1, now.year)
+    # Two years back: until January's CPI is out, the newest month is last year's
+    # and its year-ago twin is in the year before that.
+    cpi = bls_cpi(ne_ids + us_ids, now.year - 2, now.year)
     us_cpi, us_lbl = yoy(cpi.get("CUSR0000SA0", []))
     ne_cpi, ne_lbl = yoy(cpi.get("CUUR0100SA0", []))
     us_sh, _ = yoy(cpi.get("CUSR0000SAH1", []))

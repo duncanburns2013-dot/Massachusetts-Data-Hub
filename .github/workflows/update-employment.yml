@@ -94,6 +94,13 @@ jobs:
         if: ${{ !cancelled() }}
         run: node scripts/bake-static-fallback.mjs employment-dashboard.html
 
+      # Every new month changes the pinned arrays on employment-dashboard.html, so
+      # re-pin here or the next freshness run reads the refresh as a hand-edit.
+      # A shortened series never gets this far: fetch-bls-data.js refuses to write it.
+      - name: Re-pin chart arrays the employment updater rewrote
+        if: ${{ !cancelled() }}
+        run: python scripts/check-chart-arrays.py --update
+
       - name: Check for changes
         id: changes
         # Four independent sources feed this job (BLS, NY Fed, U-1..U-6, bake).
@@ -117,6 +124,7 @@ jobs:
           git add employment-dashboard.html
           git add data/employment-latest.json
           git add data/u6-latest.json
+          git add data/chart-array-owners.json
           # Append-only record of each month's first-print payroll figure. BLS
           # serves only the current vintage, so a first print not committed here
           # on release day is gone for good and its revision can never be shown.
