@@ -22,10 +22,13 @@ from pathlib import Path
 import openpyxl
 import pymupdf
 
+from mls_year import sales_year
+
 REPO = Path(__file__).resolve().parent
 SITE = "https://massachusettsdatahub.com"
 TODAY = dt.date.today()
 YEAR = TODAY.year
+SALES_YEAR = sales_year(TODAY)  # home sales start a new year in April
 UA = "Mozilla/5.0"
 FY = list(range(2004, 2027))
 MIN_SALES = 5          # below this a median is one or two houses, so none is shown
@@ -594,7 +597,7 @@ def sales(town):
     def go():
         token = os.environ.get("BRIDGE_TOKEN") or sys.exit("BRIDGE_TOKEN env var not set")
         out = {"sf": {}, "co": {}, "mf": {}}
-        for y in range(2014, YEAR + 1):
+        for y in range(2014, SALES_YEAR + 1):
             end = min(dt.date(y + 1, 1, 1), TODAY + dt.timedelta(days=1))
             base = {"City.in": MLS_NAMES.get(town, town), "StandardStatus.in": "Closed",
                     "PropertyType.in": "Residential,Residential Income",
@@ -636,9 +639,9 @@ def state_sf_median():
     hist = json.loads((REPO / "data/mls-history.json").read_text(encoding="utf-8"))["cells"]
     out = {int(k.split("|")[2]): v["median_price"] for k, v in hist.items() if k.startswith("ma|sf|")}
     ytd = json.loads((REPO / "data/mls-ytd-latest.json").read_text(encoding="utf-8"))["years"]
-    cell = ytd.get(str(YEAR), {}).get("cells", {}).get(f"ma|sf|{YEAR}")
+    cell = ytd.get(str(SALES_YEAR), {}).get("cells", {}).get(f"ma|sf|{SALES_YEAR}")
     if cell:
-        out[YEAR] = cell["median_price"]
+        out[SALES_YEAR] = cell["median_price"]
     return out
 
 

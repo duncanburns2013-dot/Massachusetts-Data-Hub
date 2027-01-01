@@ -16,7 +16,9 @@ exec(compile(head, 'update-mls-figures.py', 'exec'), mod.__dict__)
 
 hist = json.loads((REPO / 'data' / 'mls-history.json').read_text(encoding='utf-8'))
 cells = hist['cells']
-HS, HE = mod.HIST_START, mod.HIST_END
+# The newest year cached: on 1 April the window moves on hours before the nightly fills it.
+HS, HE = mod.HIST_START, min(mod.HIST_END, max(int(k.split('|')[2]) for k in cells))
+mod.HIST_END, mod.HIST_YEARS = HE, list(range(HS, HE + 1))
 print(f"history window {HS}-{HE}")
 
 def shift(delta):

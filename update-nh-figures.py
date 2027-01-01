@@ -27,6 +27,7 @@ import statistics
 import sys
 from pathlib import Path
 
+from mls_year import sales_year
 from primemls import Throttled, fetch_all
 
 HERE = Path(__file__).resolve().parent
@@ -38,6 +39,7 @@ MD = HERE / "MASTER_DATA.md"                           # NH block stamped from O
 
 START_YEAR = 2020
 TODAY = datetime.datetime.now(datetime.timezone.utc).date()
+LAST_YEAR_SHOWN = str(sales_year(TODAY))  # by_year starts a new year in April, not January
 BIN = 5000
 SELECT = "ListingId,ClosePrice,ListPrice,CloseDate,DaysOnMarket,BedroomsTotal,City"
 SF = ("StandardStatus eq 'Closed' and PropertyType eq 'Residential' "
@@ -110,6 +112,8 @@ def statewide_from_monthly(monthly, active):
         by_year.setdefault(ym[:4], []).append(m)
     by_year_out = {}
     for y, ms in sorted(by_year.items()):
+        if y > LAST_YEAR_SHOWN:
+            continue
         ya, _, yh = _combine(ms)
         by_year_out[y] = {"n": ya["count"], "median": _median_from_hist(yh),
                           "avg": round(ya["sum_cp"] / max(1, ya["count"]))}
@@ -155,7 +159,7 @@ def aggregate(sold, active):
         "active_median_list": round(statistics.median(act_list)) if act_list else None,
         "by_bedroom": {k: {"avg": round(statistics.mean(v)), "n": len(v)} for k, v in sorted(beds.items())},
         "by_year": {y: {"n": len(v), "median": round(statistics.median(v)), "avg": round(statistics.mean(v))}
-                    for y, v in sorted(yearly.items())},
+                    for y, v in sorted(yearly.items()) if str(y) <= LAST_YEAR_SHOWN},
         "distribution": [{"band": lbl, "count": sum(1 for p in cp if lo <= p < hi)} for lbl, lo, hi in DIST_BANDS],
     }
 

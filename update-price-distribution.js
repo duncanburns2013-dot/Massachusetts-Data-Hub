@@ -24,7 +24,8 @@ if (!TOKEN) {
 const REPO = __dirname;
 const BASE = 'https://api.bridgedataoutput.com/api/v2/mlspin/listings';
 const TODAY = new Date();
-const CURRENT_YEAR = TODAY.getUTCFullYear();
+// Same rule as mls_year.py: no new-year column until April.
+const CURRENT_YEAR = TODAY.getUTCFullYear() - (TODAY.getUTCMonth() < 3 ? 1 : 0);
 
 // 8-bucket standard ladder (lower inclusive, upper exclusive; null = open)
 const BUCKETS = [
@@ -40,7 +41,7 @@ const BUCKETS = [
 
 // 5 full prior years + current YTD
 const YEARS = Array.from({length: 6}, (_, i) => CURRENT_YEAR - 5 + i);
-const YTD_LABEL = `${CURRENT_YEAR} YTD`;
+const YTD_LABEL = CURRENT_YEAR === TODAY.getUTCFullYear() ? `${CURRENT_YEAR} YTD` : String(CURRENT_YEAR);
 
 const GN_TOWNS = ['Newburyport','Amesbury','Salisbury','Newbury','Rowley','West Newbury'];
 

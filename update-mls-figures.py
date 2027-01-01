@@ -61,6 +61,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from mls_year import sales_year
 import envfile  # noqa: E402  -- fills missing keys from .env
 envfile.load()
 
@@ -93,7 +94,7 @@ if not TOKEN:
 REPO = Path(__file__).resolve().parent
 BASE = "https://api.bridgedataoutput.com/api/v2/mlspin/listings"
 TODAY = datetime.datetime.now(datetime.timezone.utc).date()
-YEAR = TODAY.year
+YEAR = sales_year(TODAY)  # the newest column; stays on last year until April
 MONTHS_ELAPSED = max(TODAY.month, 1)
 TRAILING_12MO_START = (TODAY - datetime.timedelta(days=365)).strftime("%Y-%m-%d")
 
@@ -725,6 +726,15 @@ if ARGS.backfill_history:
     print("[mls-update] backfill pass done — cache written; pages left to the nightly.")
     sys.exit(0)
 
+# First run in April: last year becomes history. The nightly already fetches a year this
+# size for every cell, so it fills that one year itself instead of waiting on a person.
+_missing = {
+    y for y in HIST_YEARS for s in SCOPES for p in PT_BY_LABEL
+    if _cell_key(s, p, y) not in HISTORY["cells"]
+}
+if _missing == {HIST_END}:
+    HISTORY, _ = backfill_history(HISTORY)
+
 HIST_READY = all(
     history_series(HISTORY, s, p, "avg_price") is not None
     for s in SCOPES
@@ -742,10 +752,10 @@ if HIST_READY:
             "refusing to publish. This is the off-by-one guard; see fhfa_crosscheck()."
         )
 else:
-    print(
-        f"[mls-update] NOTE: data/mls-history.json does not yet cover {HIST_START}-{HIST_END}. "
-        "Writing the trailing-12mo tail only and leaving the inherited historical values "
-        "in place. Run with --backfill-history to have MLS take ownership of them."
+    # Writing only the tail here would put a new window under last year's label.
+    sys.exit(
+        f"[mls-update] data/mls-history.json does not cover {HIST_START}-{HIST_END} — "
+        "pages left unchanged. Run with --backfill-history, then re-run."
     )
 
 results: dict[str, dict[str, dict]] = {}
@@ -1173,6 +1183,12 @@ if all(_appr_cells):
     appr_row = f"| {YEAR} | " + " | ".join(_appr_cells) + " |"
     cur_pat = rf"^\| {YEAR} \| \$[\d,]+ \| \$[\d,]+ \| \$[\d,]+ \| \$[\d,]+ \|$"
     prev_pat = rf"^\| {YEAR - 1} \| \$[\d,]+ \| \$[\d,]+ \| \$[\d,]+ \| \$[\d,]+ \|$"
+    # Last year's row holds its final calendar figures, not the rolling window it carried.
+    _prev = f"| {HIST_END} | " + " | ".join(
+        _money_full(HISTORY["cells"][_cell_key(s, "sf", HIST_END)]["avg_price"])
+        for s in ("ma", "essex", "boston", "newburyport")) + " |"
+    md, n = re.subn(prev_pat, lambda m: _prev, md, count=1, flags=re.MULTILINE)
+    md_changes.append((f"MASTER_DATA MA {HIST_END} appreciation row", n > 0))
     if re.search(cur_pat, md, flags=re.MULTILINE):
         md, n = re.subn(cur_pat, lambda m: appr_row, md, count=1, flags=re.MULTILINE)
         md_changes.append((f"MASTER_DATA MA {YEAR} appreciation row", n > 0))
@@ -1191,6 +1207,15 @@ if all(_appr_cells):
 # restructure was made to end (see the note under the table). They target the
 # THIRD column, and the header carries the as-of date they were written on.
 _TRAIL = r"(\| {metric} \| [^|]*\| )[^|]*(\| MLS PIN)"
+
+# The SECOND column is the newest complete calendar year, from the history cache.
+_cal = HISTORY["cells"][_cell_key("ma", "sf", HIST_END)]
+for _metric, _v in (("Avg DOM", f"{_cal['avg_dom']} days"), ("SP/LP Ratio", f"{_cal['sp_lp_pct']}%"),
+                    ("Units Sold", f"{_cal['count']:,}"), ("Median Price", _money_full(_cal["median_price"]))):
+    md = md_replace(md, rf"(\| {_metric} \| )[^|]*(\| [^|]*\| MLS PIN)", rf"\g<1>{_v} \g<2>",
+                    f"MASTER_DATA MA calendar {_metric}")
+md = md_replace(md, r"(\| Metric \| Calendar )\d{4}( \| Trailing 12mo)", rf"\g<1>{HIST_END}\g<2>",
+                "MASTER_DATA calendar-year heading")
 
 # MA Avg DOM
 if results["ma"]["sf"]["avg_dom"] is not None:
@@ -1300,7 +1325,7 @@ if TODAY.weekday() == 6 or _ytd_old.get("year") != YEAR:
     try:
         _ytd = {"as_of": str(TODAY), "year": YEAR, "source": "MLS PIN via Bridge, closed sales by CloseDate; "
                 "same filter and aggregate() as the rest of update-mls-figures.py",
-                "years": {str(YEAR): {"window": "ytd", "cells": {}}}}
+                "years": {str(YEAR): {"window": "ytd" if TODAY.year == YEAR else "full", "cells": {}}}}
         for _s, _p in YTD_CELLS:
             _ytd["years"][str(YEAR)]["cells"][f"{_s}|{_p}|{YEAR}"] = aggregate(
                 fetch_closed_year(SCOPES[_s], PT_BY_LABEL[_p], YEAR))

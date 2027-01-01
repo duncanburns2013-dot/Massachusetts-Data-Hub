@@ -255,27 +255,29 @@
 
   function homeTab() {
     var h = d.home, years = Object.keys(h.sales.sf).map(Number).sort(), now = years[years.length - 1];
-    var labels = years.map(function (y) { return y === now ? y + ' YTD' : String(y); });
+    var partial = now === +d.checked.slice(0, 4);   // January to March the newest year shown is complete
+    var labels = years.map(function (y) { return y === now && partial ? y + ' YTD' : String(y); });
     var col = function (t, k) { return years.map(function (y) { var c = h.sales[t][y]; return c ? c[k] : null; }); };
     var mls = src('MLS PIN closed sales');
+    var full = partial ? now - 1 : now;   // newest complete year
     var aff = h.affordability, a = aff[aff.length - 1], ay = aff.map(function (x) { return String(x.year); });
     var aSrc = src('MLS PIN; Census ACS 5-year household income; Freddie Mac 30-year rate');
-    var med = function (t, label, color) { var c = h.sales[t][now]; return c ? kpi(c.median_price, f.usd, label + ', median ' + now + ' to date', color) : null; };
+    var med = function (t, label, color) { var c = h.sales[t][now]; return c ? kpi(c.median_price, f.usd, label + ', median ' + now + (partial ? ' to date' : ''), color) : null; };
     var sold = ['sf', 'co', 'mf'].reduce(function (sum, t) { return sum + (h.sales[t][now] ? h.sales[t][now].count : 0); }, 0);
     var none = function (t) { return years.every(function (y) { return !(h.sales[t][y] && h.sales[t][y].median_price); }); };
     var why = [];
     if (none('co')) why.push('No condo price is shown: no year had ' + h.min_sales + ' or more condo sales.');
     if (none('mf')) why.push('No multi-family price is shown: no year had ' + h.min_sales + ' or more multi-family sales.');
     if (none('sf')) why.push('No single-family price is shown: no year had ' + h.min_sales + ' or more sales.');
-    else if (!(h.sales.sf[now] && h.sales.sf[now].median_price)) why.push('No ' + now + ' single-family price yet: fewer than ' + h.min_sales + ' sales so far.');
+    else if (!(h.sales.sf[now] && h.sales.sf[now].median_price)) why.push('No ' + now + ' single-family price' + (partial ? ' yet' : '') + ': fewer than ' + h.min_sales + ' sales' + (partial ? ' so far.' : '.'));
     if (!aff.length) why.push('No affordability chart: it needs a year with both a median single-family price and a Census household income.');
 
-    var p0 = h.sales.sf[2015] && h.sales.sf[2015].median_price, p1 = h.sales.sf[now - 1] && h.sales.sf[now - 1].median_price;
-    var lead = p0 && p1 && !thinSales ? finding('The median single-family sale price in ' + town + ' ' + rose(p0, p1) + ' from ' + f.usd(p0) + ' in 2015 to ' + f.usd(p1) + ' in ' + (now - 1) + ', ' + chg(p0, p1) + '.' +
+    var p0 = h.sales.sf[2015] && h.sales.sf[2015].median_price, p1 = h.sales.sf[full] && h.sales.sf[full].median_price;
+    var lead = p0 && p1 && !thinSales ? finding('The median single-family sale price in ' + town + ' ' + rose(p0, p1) + ' from ' + f.usd(p0) + ' in 2015 to ' + f.usd(p1) + ' in ' + full + ', ' + chg(p0, p1) + '.' +
       (a ? ' In ' + a.year + ' buying the median home took an income of about ' + f.usd(a.income_needed) + ', against a median household income of ' + f.usd(a.household_income) + '.' : '')) : '';
 
     return lead + (why.length ? '<div class="co blue">' + esc(why.join(' ')) + '</div>' : '') + (thinSales ? '<div class="co red">MLS PIN shows only ' + f.int(allSales) + ' closed sales in ' + esc(town) + ' since ' + years[0] + '. Treat these prices as a partial picture of the market.</div>' : '') + kpis([med('sf', 'Single family', 'blue'), med('co', 'Condo', 'green'), med('mf', 'Multi-family', 'red'), [f.int(sold), 'Homes sold ' + now + ' to date', 'amber']]) +
-      '<p class="note">' + now + ' runs from January 1 to ' + esc(d.checked) + '. No median is shown for a year with fewer than ' + h.min_sales + ' sales.</p>' + grid([
+      '<p class="note">' + (partial ? now + ' runs from January 1 to ' + esc(d.checked) + '. ' : '') + 'No median is shown for a year with fewer than ' + h.min_sales + ' sales.</p>' + grid([
       chart({title: 'Median sale price by type', note: 'Closed sales each calendar year.', labels: labels, fmt: f.usd, source: mls, series: [S('Single family', col('sf', 'median_price')), S('Condo', col('co', 'median_price')), S('Multi-family', col('mf', 'median_price'))]}),
       chart({title: 'Single family: ' + town + ' vs Massachusetts', note: 'Median closed sale price each calendar year.', labels: labels, fmt: f.usd, source: mls, series: [S(town, col('sf', 'median_price')), S('Massachusetts', years.map(function (y) { return h.state_sf_median[y] || null; }), P.bay, [6, 4])]}),
       chart({title: 'Homes sold each year, by type', note: 'Count of closed sales.', labels: labels, type: 'bar', stacked: true, fmt: f.int, source: mls, series: [S('Single family', col('sf', 'count')), S('Condo', col('co', 'count')), S('Multi-family', col('mf', 'count'))]}),
