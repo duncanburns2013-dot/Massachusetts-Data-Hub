@@ -449,7 +449,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
       "name": "Massachusetts"
     }
   ],
-  "dateModified": "2026-12-27",
+  "dateModified": "2027-01-01",
   "distribution": [
     {
       "@type": "DataDownload",
@@ -755,7 +755,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
 
     </div></section>
     
-    <footer class="footer"><p class="footer-text"><strong>Data:</strong> MLS PIN • Census ACS • Bankrate</p><p class="footer-text" style="font-size:0.75rem;color:var(--text-muted);max-width:760px;margin:10px auto 0;line-height:1.5;"><span id="hist-prov">—</span> The <span class="yr-cur">—</span> column of every series is the live MLS PIN trailing-12-month window, refreshed daily. Months supply is current-period only: MLS records a listing's status now, not its status on a past date, so prior years are shown empty rather than estimated. The <a href="haverhill-market-report.html" style="color:inherit;">Haverhill report</a> draws its Massachusetts and Essex County benchmarks from this same series — one source, so the two pages cannot disagree.</p><p class="footer-date">Updated July 16, 2026 • Year-over-Year Analysis (2025→2026)</p></footer>
+    <footer class="footer"><p class="footer-text"><strong>Data:</strong> MLS PIN • Census ACS • Bankrate</p><p class="footer-text" style="font-size:0.75rem;color:var(--text-muted);max-width:760px;margin:10px auto 0;line-height:1.5;"><span id="hist-prov">—</span> The latest-12-month column of every series is the live MLS PIN trailing-12-month window, refreshed daily. Months supply is current-period only: MLS records a listing's status now, not its status on a past date, so prior years are shown empty rather than estimated. The <a href="haverhill-market-report.html" style="color:inherit;">Haverhill report</a> draws its Massachusetts and Essex County benchmarks from this same series — one source, so the two pages cannot disagree.</p><p class="footer-date">Updated July 16, 2026 • Year-over-Year Analysis (2025→2026)</p></footer>
 
     <script>
     // ══════════════════════════════════════════════════════════════════════════
@@ -792,8 +792,9 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
     // Year labels come from the data, never typed: one per slot, starting at 2014.
     // They used to be hand-typed in 15 places, so the January rollover would have
     // added a data point and left every label one year behind.
-    const years = d.ma.price.map((_, i) => String(2014 + i));
+    const years = d.ma.price.map((_, i, a) => i === a.length - 1 ? 'Latest 12 mo' : String(2014 + i));  // the last point is a rolling window, not a calendar year
     const last5 = years.slice(-5);
+    const axis5 = [...last5.slice(0, -1), ['Latest', '12 mo']];  // two lines, so it fits on a phone
 
     // Palette lives in assets/chart-kit.js, validated by the dataviz checker.
     // The old set failed two checks: the green read grey (chroma 0.092) and
@@ -833,7 +834,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
         colors: [C.ma, C.boston, C.essex, C.nbpt],
         stroke: { curve: 'smooth', width: 3, dashArray: [0, 0, 0, K.DASH.nbpt] },
         markers: { size: 0, strokeWidth: 2, strokeColors: '#fff', hover: { size: 8, sizeOffset: 3 } },
-        xaxis: { categories: last5, axisBorder: { show: false }, axisTicks: { show: false }, labels: { rotate: 0 } },
+        xaxis: { categories: axis5, axisBorder: { show: false }, axisTicks: { show: false }, labels: { rotate: 0 } },
         yaxis: { labels: { formatter: fmtMoney } },
         tooltip: { ...baseOpts.tooltip, y: { formatter: fmtMoneyFull } }
     }).render();
@@ -850,7 +851,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
         plotOptions: { bar: { borderRadius: 4, borderRadiusApplication: 'end', columnWidth: '75%' } },
         fill: { type: 'gradient', gradient: { shade:'light', type:'vertical', shadeIntensity:0.5, opacityFrom:1, opacityTo:0.75, stops:[0,100] } },
         stroke: { width: 0 },
-        xaxis: { categories: last5, axisBorder: { show: false }, axisTicks: { show: false } },
+        xaxis: { categories: axis5, axisBorder: { show: false }, axisTicks: { show: false } },
         yaxis: { labels: { formatter: v => Math.round(v) + 'd' } },
         tooltip: { ...baseOpts.tooltip, y: { formatter: fmtDom } }
     }).render();
@@ -872,7 +873,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
         stroke: { width: 2, curve: 'smooth' },
         fill: { type: 'solid' },
         markers: { size: 4, hover: { size: 9 } },
-        xaxis: { categories: last5, axisBorder: { show: false }, axisTicks: { show: false } },
+        xaxis: { categories: axis5, axisBorder: { show: false }, axisTicks: { show: false } },
         yaxis: { labels: { formatter: v => Math.round(v) }, title: { text: last5[0] + ' = 100', style: { fontWeight: 600 } } },
         tooltip: { ...baseOpts.tooltip, y: { formatter: function(v, {seriesIndex, dataPointIndex}) {
             if (v == null) return '—';
@@ -893,7 +894,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
             { name: '$/SqFt', data: K.indexTo100(d.ma.sqft.slice(-5)) }
         ],
         colors: [C.ma, C.gold],
-        xaxis: { categories: last5, axisBorder: { show: false }, axisTicks: { show: false } },
+        xaxis: { categories: axis5, axisBorder: { show: false }, axisTicks: { show: false } },
         yaxis: { labels: { formatter: v => Math.round(v) }, title: { text: last5[0] + ' = 100', style: { fontWeight: 600 } } },
         tooltip: { ...baseOpts.tooltip, y: { formatter: K.indexedTooltip(macombochartRaw, [fmtMoneyFull, fmtSqft]) } }
     }).render();
@@ -905,7 +906,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
         stroke: { curve: 'smooth', width: [4, 2], dashArray: [0, 5] },
         fill: { type: 'gradient', gradient: { shade:'light', type:'vertical', shadeIntensity:0.5, opacityFrom:0.6, opacityTo:0.05, stops:[0,100] } },
         markers: { size: [5, 4], hover: { size: 9 }, strokeColors: '#fff', strokeWidth: 2 },
-        xaxis: { categories: last5, axisBorder: { show: false }, axisTicks: { show: false } },
+        xaxis: { categories: axis5, axisBorder: { show: false }, axisTicks: { show: false } },
         yaxis: { labels: { formatter: fmtMoney } },
         tooltip: { ...baseOpts.tooltip, y: { formatter: fmtMoneyFull } }
     }).render();
@@ -917,7 +918,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
         stroke: { curve: 'smooth', width: [4, 2], dashArray: [0, 5] },
         fill: { type: 'gradient', gradient: { shade:'light', type:'vertical', shadeIntensity:0.5, opacityFrom:0.55, opacityTo:0.04, stops:[0,100] } },
         markers: { size: [5, 4], hover: { size: 9 }, strokeColors: '#fff', strokeWidth: 2 },
-        xaxis: { categories: last5, axisBorder: { show: false }, axisTicks: { show: false } },
+        xaxis: { categories: axis5, axisBorder: { show: false }, axisTicks: { show: false } },
         yaxis: { labels: { formatter: fmtSqft } },
         tooltip: { ...baseOpts.tooltip, y: { formatter: fmtSqft } }
     }).render();
@@ -932,7 +933,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
             { name: 'Days on Market', data: K.indexTo100(d.boston.dom.slice(-5)) }
         ],
         colors: [C.boston, C.amber],
-        xaxis: { categories: last5, axisBorder: { show: false }, axisTicks: { show: false } },
+        xaxis: { categories: axis5, axisBorder: { show: false }, axisTicks: { show: false } },
         yaxis: { labels: { formatter: v => Math.round(v) }, title: { text: last5[0] + ' = 100', style: { fontWeight: 600 } } },
         tooltip: { ...baseOpts.tooltip, y: { formatter: K.indexedTooltip(bostondomvolchartRaw, [fmtNum, fmtDom]) } }
     }).render();
@@ -944,7 +945,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
         stroke: { curve: 'smooth', width: [4, 2], dashArray: [0, 5] },
         fill: { type: 'gradient', gradient: { shade:'light', type:'vertical', shadeIntensity:0.5, opacityFrom:0.6, opacityTo:0.05, stops:[0,100] } },
         markers: { size: [5, 4], hover: { size: 9 }, strokeColors: '#fff', strokeWidth: 2 },
-        xaxis: { categories: last5, axisBorder: { show: false }, axisTicks: { show: false } },
+        xaxis: { categories: axis5, axisBorder: { show: false }, axisTicks: { show: false } },
         yaxis: { labels: { formatter: fmtMoney } },
         tooltip: { ...baseOpts.tooltip, y: { formatter: fmtMoneyFull } }
     }).render();
@@ -956,7 +957,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
         stroke: { curve: 'smooth', width: [4, 2], dashArray: [0, 5] },
         fill: { type: 'gradient', gradient: { shade:'light', type:'vertical', shadeIntensity:0.5, opacityFrom:0.55, opacityTo:0.04, stops:[0,100] } },
         markers: { size: [5, 4], hover: { size: 9 }, strokeColors: '#fff', strokeWidth: 2 },
-        xaxis: { categories: last5, axisBorder: { show: false }, axisTicks: { show: false } },
+        xaxis: { categories: axis5, axisBorder: { show: false }, axisTicks: { show: false } },
         yaxis: { labels: { formatter: fmtSqft } },
         tooltip: { ...baseOpts.tooltip, y: { formatter: fmtSqft } }
     }).render();
@@ -971,7 +972,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
             { name: 'Days on Market', data: K.indexTo100(d.essex.dom.slice(-5)) }
         ],
         colors: [C.essex, C.amber],
-        xaxis: { categories: last5, axisBorder: { show: false }, axisTicks: { show: false } },
+        xaxis: { categories: axis5, axisBorder: { show: false }, axisTicks: { show: false } },
         yaxis: { labels: { formatter: v => Math.round(v) }, title: { text: last5[0] + ' = 100', style: { fontWeight: 600 } } },
         tooltip: { ...baseOpts.tooltip, y: { formatter: K.indexedTooltip(essexdomvolchartRaw, [fmtNum, fmtDom]) } }
     }).render();
@@ -1045,7 +1046,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
         colors: gnColors,
         stroke: { curve: 'smooth', width: 3 },
         markers: { size: 4, hover: { size: 8 }, strokeColors: '#fff', strokeWidth: 2 },
-        xaxis: { categories: last5, axisBorder: { show: false }, axisTicks: { show: false } },
+        xaxis: { categories: axis5, axisBorder: { show: false }, axisTicks: { show: false } },
         yaxis: { labels: { formatter: fmtMoney } },
         tooltip: { ...baseOpts.tooltip, y: { formatter: fmtMoneyFull } }
     }).render();
@@ -1060,7 +1061,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
             { name: '$/SqFt', data: K.indexTo100(d.nbpt.sqft.slice(-5)) }
         ],
         colors: [C.amber, C.boston],
-        xaxis: { categories: last5, axisBorder: { show: false }, axisTicks: { show: false } },
+        xaxis: { categories: axis5, axisBorder: { show: false }, axisTicks: { show: false } },
         yaxis: { labels: { formatter: v => Math.round(v) }, title: { text: last5[0] + ' = 100', style: { fontWeight: 600 } } },
         tooltip: { ...baseOpts.tooltip, y: { formatter: K.indexedTooltip(nbptchartRaw, [fmtMoneyFull, fmtSqft]) } }
     }).render();
@@ -1079,7 +1080,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
         series: [{ name: 'Volume (12mo)', data: d.nbpt.units.slice(-5) }],
         colors: [C.nbpt],
         fill: { type: 'gradient', gradient: { shade:'light', type:'vertical', shadeIntensity:0.4, opacityFrom:0.55, opacityTo:0.05, stops:[0,100] } },
-        xaxis: { categories: last5, axisBorder: { show: false }, axisTicks: { show: false } },
+        xaxis: { categories: axis5, axisBorder: { show: false }, axisTicks: { show: false } },
         yaxis: { labels: { formatter: fmtNum }, title: { text: 'Units (12mo)', style: { fontWeight: 600 } } },
         legend: { show: false },
         tooltip: { ...baseOpts.tooltip, y: { formatter: fmtNum } }
@@ -1232,7 +1233,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
             series: mkSeries('price'), colors,
             stroke: { curve: 'smooth', width: 3, dashArray: dashes },
             markers: { size: 0, hover: { size: 8 } },
-            xaxis: { categories: years5.map(String), axisBorder: { show: false }, axisTicks: { show: false } },
+            xaxis: { categories: axis5, axisBorder: { show: false }, axisTicks: { show: false } },
             yaxis: { labels: { formatter: fmtMoney } },
             tooltip: { ...baseOpts.tooltip, y: { formatter: fmtMoneyFull } }
         });
@@ -1253,7 +1254,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
             colors,
             stroke: { curve: 'smooth', width: 3, dashArray: dashes },
             markers: { size: 5, hover: { size: 8 }, strokeColors: '#fff', strokeWidth: 2 },
-            xaxis: { categories: years5.map(String), axisBorder: { show: false }, axisTicks: { show: false } },
+            xaxis: { categories: axis5, axisBorder: { show: false }, axisTicks: { show: false } },
             yaxis: { labels: { formatter: v => Math.round(v) },
                      title: { text: years5[0] + ' = 100', style: { fontSize: '11px', color: K.HUB.muted, fontWeight: 400 } } },
             tooltip: { ...baseOpts.tooltip, y: { formatter: K.indexedTooltip(volRaw, colors.map(() => fmtNum)) } }
@@ -1265,7 +1266,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
             series: mkSeries('dom'), colors,
             stroke: { curve: 'smooth', width: 4, dashArray: dashes },
             markers: { size: 6, hover: { size: 9 }, strokeColors: '#fff', strokeWidth: 2 },
-            xaxis: { categories: years5.map(String), axisBorder: { show: false }, axisTicks: { show: false } },
+            xaxis: { categories: axis5, axisBorder: { show: false }, axisTicks: { show: false } },
             yaxis: { labels: { formatter: fmtDom } },
             tooltip: { ...baseOpts.tooltip, y: { formatter: fmtDom } }
         });
@@ -1684,7 +1685,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
             e.className = e.className.replace(/\b(up|down)\b/g, '').replace(/\s+/g, ' ').trim() + ' ' + cls(v);
         };
 
-        setAll('yr-cur', yrCur); setAll('yr-prev', yrPrev); setAll('yr-first', yrFirst);
+        setAll('yr-cur', yrCur.toLowerCase()); setAll('yr-prev', yrPrev); setAll('yr-first', yrFirst);
         setAll('yr-five', last5[0]); setAll('yr-count', years.length);
         setAll('data-window', DATA_ASOF); setAll('gn-vintage', GN_SNAPSHOT);
         setTxt('hist-prov', HIST_PROV);
@@ -1692,7 +1693,7 @@ footer a,.footer a{color:#14558F !important;border-bottom:1px solid #C98A1E !imp
         const heroDate = document.querySelector('.hero-date');
         if (heroDate) heroDate.textContent = DATA_ASOF;
         const footDate = document.querySelector('.footer-date');
-        if (footDate) footDate.textContent = 'Updated ' + DATA_ASOF + ' • Trailing 12 months • Year-over-Year Analysis (' + yrPrev + '→' + yrCur + ')';
+        if (footDate) footDate.textContent = 'Updated ' + DATA_ASOF + ' • Trailing 12 months • Year-over-Year Analysis (' + yrPrev + '→' + yrCur.toLowerCase() + ')';
 
         const tail = (g, m) => d[g][m][iCur];
         const prev = (g, m) => d[g][m][iPrev];

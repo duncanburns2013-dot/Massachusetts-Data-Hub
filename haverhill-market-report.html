@@ -285,7 +285,7 @@ td{border-bottom:1px solid #CDD3D1 !important}
       "name": "Haverhill, Massachusetts"
     }
   ],
-  "dateModified": "2026-12-27",
+  "dateModified": "2027-01-01",
   "distribution": [
     {
       "@type": "DataDownload",
@@ -486,7 +486,7 @@ td{border-bottom:1px solid #CDD3D1 !important}
 
 <footer class="footer">
 <p><strong>Data:</strong> MLS PIN • Haverhill, MA Area Market Review • Essex County & Massachusetts Statewide</p>
-<p style="font-size:0.75rem;color:#8e95a2;max-width:760px;margin:10px auto 0;line-height:1.5;"><span id="hist-prov">—</span> The '26 column of every series is the live MLS PIN trailing-12-month window, refreshed daily. Active inventory and months supply are current-period only: MLS records a listing's status now, not its status on a past date, so prior years are shown empty rather than estimated. The Essex County and Massachusetts benchmark lines are the same series published on the <a href="ma-housing-dashboard.html" style="color:inherit;">MA Housing dashboard</a> — one source, so the two pages cannot disagree.</p>
+<p style="font-size:0.75rem;color:#8e95a2;max-width:760px;margin:10px auto 0;line-height:1.5;"><span id="hist-prov">—</span> The latest-12-month column of every series is the live MLS PIN trailing-12-month window, refreshed daily. Active inventory and months supply are current-period only: MLS records a listing's status now, not its status on a past date, so prior years are shown empty rather than estimated. The Essex County and Massachusetts benchmark lines are the same series published on the <a href="ma-housing-dashboard.html" style="color:inherit;">MA Housing dashboard</a> — one source, so the two pages cannot disagree.</p>
 <p class="footer-date">—</p>
 </footer>
 
@@ -516,7 +516,7 @@ var kF=function(v){return'$'+(v/1000)+'K'};
 var sf={price:[283671.26,297516.15,316950.36,333193.00,349789.92,367674.20,431251.02,484862.48,525407.35,551173.87,588968.65,614351.13,638338.41],sqft:[151.90,161.75,168.96,187.19,193.94,204.08,222.58,262.78,289.64,298.35,319.04,334.49,336.97],dom:[84.00,73.10,58.80,39.10,40.10,39.10,28.20,21.50,21.90,24.80,21.80,28.60,32.10],sold:[384,456,488,480,491,455,468,480,375,283,300,355,341],inv:[null,null,null,null,null,null,null,null,null,null,null,null,45],supply:[null,null,null,null,null,null,null,null,null,null,null,null,1.58],splp:[97.79,98.27,98.82,99.79,99.85,100.21,101.66,105.33,104.40,103.60,104.27,101.80,101.56]};
 
 // Year labels come from the data, never typed: one per slot, starting at 2014.
-var Y = sf.price.map(function (_, i) { return "'" + String(2014 + i).slice(2); });
+var Y = sf.price.map(function (_, i, a) { return i === a.length - 1 ? '12 mo' : "'" + String(2014 + i).slice(2); });  // the last point is a rolling window, not a calendar year
 
 // Haverhill condo months supply. No historical series exists for it — the updater
 // derives it live from active condo listings over trailing-12mo closings, so it is a
@@ -716,7 +716,7 @@ var MEDIAN_SRC = 'ACS 2024 (5-yr)';
   // calendar year; iCur is the trailing twelve months. iFirst survives only for
   // the two cards that are explicitly labelled as long-run growth.
   var iPrev = iCur - 1;
-  var yrFirst = '20' + Y[iFirst].replace("'", ''), yrCur = '20' + Y[iCur].replace("'", '');
+  var yrFirst = '20' + Y[iFirst].replace("'", ''), yrCur = 'latest 12 mo';
   var yrPrev = '20' + Y[iPrev].replace("'", '');
 
   var money = function (v) { return v == null ? '—' : '$' + Math.round(v / 1000) + 'K'; };

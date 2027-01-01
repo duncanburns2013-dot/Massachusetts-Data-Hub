@@ -441,6 +441,18 @@ Machine-readable copy lives in [`data/bls-release-schedule.json`](data/bls-relea
 | September 2026 | Oct 02, 2026 | BLS Employment Situation schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
 | October 2026 | Nov 06, 2026 | BLS Employment Situation schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
 | November 2026 | Dec 04, 2026 | BLS Employment Situation schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| December 2026 | Jan 08, 2027 | BLS Employment Situation schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| January 2027 | Feb 05, 2027 | BLS Employment Situation schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| February 2027 | Mar 05, 2027 | BLS Employment Situation schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| March 2027 | Apr 02, 2027 | BLS Employment Situation schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| April 2027 | May 07, 2027 | BLS Employment Situation schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| May 2027 | Jun 04, 2027 | BLS Employment Situation schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| June 2027 | Jul 02, 2027 | BLS Employment Situation schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| July 2027 | Aug 06, 2027 | BLS Employment Situation schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| August 2027 | Sep 03, 2027 | BLS Employment Situation schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| September 2027 | Oct 08, 2027 | BLS Employment Situation schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| October 2027 | Nov 05, 2027 | BLS Employment Situation schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| November 2027 | Dec 03, 2027 | BLS Employment Situation schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
 
 - **Not a first-Friday rule.** April 2026 went out on the *second* Friday (May 8) and June 2026 on a *Thursday* (Jul 2, moved for July 4). These dates cannot be computed — they must be read from the published schedule.
 - **Source URL:** https://www.bls.gov/schedule/news_release/empsit.htm
@@ -464,6 +476,18 @@ The MA vintage. Lands ~3 weeks after the national release, which is why the MA b
 | September 2026 | Oct 20, 2026 | BLS State Employment and Unemployment schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
 | October 2026 | Nov 20, 2026 | BLS State Employment and Unemployment schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
 | November 2026 | Dec 18, 2026 | BLS State Employment and Unemployment schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| December 2026 | Jan 26, 2027 | BLS State Employment and Unemployment schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| January 2027 | Mar 15, 2027 | BLS State Employment and Unemployment schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| February 2027 | Mar 26, 2027 | BLS State Employment and Unemployment schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| March 2027 | Apr 20, 2027 | BLS State Employment and Unemployment schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| April 2027 | May 21, 2027 | BLS State Employment and Unemployment schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| May 2027 | Jun 22, 2027 | BLS State Employment and Unemployment schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| June 2027 | Jul 20, 2027 | BLS State Employment and Unemployment schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| July 2027 | Aug 20, 2027 | BLS State Employment and Unemployment schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| August 2027 | Sep 21, 2027 | BLS State Employment and Unemployment schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| September 2027 | Oct 22, 2027 | BLS State Employment and Unemployment schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| October 2027 | Nov 19, 2027 | BLS State Employment and Unemployment schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
+| November 2027 | Dec 17, 2027 | BLS State Employment and Unemployment schedule | 🔄 written by `scripts/stamp-bls-schedule.py` |
 
 - **Even less regular than the national schedule.** The January 2026 reference month did not appear until **April 8, 2026**.
 - **Source URL:** https://www.bls.gov/schedule/news_release/laus.htm
@@ -1617,7 +1641,7 @@ so TY2022 being the newest is the source's cadence, not neglect.
 
 | Metric | Value | Period | Source |
 |--------|-------|--------|--------|
-| RGGI carbon-auction cost to MA ratepayers, cumulative | $1.62B | since 2008, through Auction 73 (Sept 2026) | RGGI Inc. auction results (MA proceeds by auction) |
+| RGGI carbon-auction cost to MA ratepayers, cumulative | $1.72B | since 2008, through Auction 74 (2 Dec 2026) | RGGI Inc. auction results (MA proceeds by auction) |
 | Mass Save cost per MMBtu saved (lifetime, all fuels), table 2019-2025 | $22.42 | 2025 (2025 Annual Report, June 1, 2026) | EEAC statewide data tables, evaluated, Statewide Electric + Gas; CPI-U for 2025 dollars |
 
 Cumulative, so it grows with every quarterly auction — the one figure in this
